@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import { supabase } from '@/integrations/supabase/client';
 import { MapPin, Loader2, Sparkles, Navigation, Store, Building2 } from 'lucide-react';
 
@@ -19,7 +19,7 @@ interface SearchResult {
 }
 
 interface SmartSearchFormProps {
-  onSearch?: (query: string, isAISearch?: boolean) => void;
+  onSearch?: ((query: string, isAISearch?: boolean) => void) | undefined;
 }
 
 const SmartSearchForm: React.FC<SmartSearchFormProps> = ({ onSearch }) => {
@@ -29,7 +29,7 @@ const SmartSearchForm: React.FC<SmartSearchFormProps> = ({ onSearch }) => {
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null);
-  const debounceRef = useRef<ReturnType<typeof setTimeout>>();
+  const debounceRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const inputRef = useRef<HTMLInputElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
@@ -207,9 +207,9 @@ const SmartSearchForm: React.FC<SmartSearchFormProps> = ({ onSearch }) => {
             </label>
             <div className="relative w-full flex items-center gap-2">
               {isNaturalLanguageQuery ? (
-                <Sparkles className="w-5 h-5 text-primary flex-shrink-0" />
+                <Sparkles className="w-5 h-5 text-primary shrink-0" />
               ) : (
-                <MapPin className="w-5 h-5 text-white/50 flex-shrink-0" />
+                <MapPin className="w-5 h-5 text-white/50 shrink-0" />
               )}
               <input
                 ref={inputRef}
@@ -218,11 +218,11 @@ const SmartSearchForm: React.FC<SmartSearchFormProps> = ({ onSearch }) => {
                 value={displayText}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onFocus={handleFocus}
-                className="w-full text-white text-xl leading-[1.4] bg-transparent border-none outline-none max-md:text-lg max-sm:text-base placeholder:text-white/70"
+                className="w-full text-white text-xl leading-[1.4] bg-transparent border-none outline-hidden max-md:text-lg max-sm:text-base placeholder:text-white/70"
                 placeholder={placeholderText}
               />
               {isLoading && (
-                <Loader2 className="w-5 h-5 text-white/50 animate-spin flex-shrink-0" />
+                <Loader2 className="w-5 h-5 text-white/50 animate-spin shrink-0" />
               )}
             </div>
           </div>
@@ -278,7 +278,7 @@ const SmartSearchForm: React.FC<SmartSearchFormProps> = ({ onSearch }) => {
                   <p className="text-sm text-white/50 truncate">{suggestion.displayContext || suggestion.address}</p>
                 </div>
                 <div className="flex flex-col items-end gap-1">
-                  <span className="text-xs text-muted-foreground bg-white/5 px-2 py-1 rounded-full flex-shrink-0">
+                  <span className="text-xs text-muted-foreground bg-white/5 px-2 py-1 rounded-full shrink-0">
                     {getTypeLabel(suggestion.type, suggestion)}
                   </span>
                   {suggestion.distance && (

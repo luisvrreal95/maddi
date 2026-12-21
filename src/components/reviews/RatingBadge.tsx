@@ -4,7 +4,7 @@ import { Star } from 'lucide-react';
 interface RatingBadgeProps {
   averageRating: number;
   totalReviews: number;
-  size?: 'sm' | 'md';
+  size?: 'sm' | 'md' | undefined;
 }
 
 const RatingBadge: React.FC<RatingBadgeProps> = ({ averageRating, totalReviews, size = 'sm' }) => {

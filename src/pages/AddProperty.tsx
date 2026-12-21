@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -81,7 +81,7 @@ const AddProperty: React.FC = () => {
   const [addressSuggestions, setAddressSuggestions] = useState<LocationSuggestion[]>([]);
   const [showAddressSuggestions, setShowAddressSuggestions] = useState(false);
   const [isLoadingSuggestions, setIsLoadingSuggestions] = useState(false);
-  const debounceRef = useRef<ReturnType<typeof setTimeout>>();
+  const debounceRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const addressInputRef = useRef<HTMLInputElement>(null);
   const isUserTypingRef = useRef(false);
   
@@ -365,7 +365,7 @@ const AddProperty: React.FC = () => {
     } else {
       const parts = suggestion.place_name.split(', ');
       if (parts.length >= 2) {
-        setCity(parts[parts.length - 3] || parts[0]);
+        setCity(parts[parts.length - 3] || parts[0] || '');
         setState(parts[parts.length - 2] || '');
       }
     }
@@ -543,7 +543,7 @@ const AddProperty: React.FC = () => {
         height_m: parseFloat(height),
         width_m: parseFloat(width),
         is_available: availability === 'immediate',
-        owner_id: user?.id,
+        owner_id: user?.id ?? '',
         latitude,
         longitude,
         billboard_type: billboardType,
@@ -592,7 +592,7 @@ const AddProperty: React.FC = () => {
   };
 
   const getPlaceTypeLabel = (types: string[]) => {
-    const type = types[0];
+    const type = types[0] ?? '';
     const labels: Record<string, string> = {
       country: 'País',
       region: 'Estado',
@@ -611,7 +611,7 @@ const AddProperty: React.FC = () => {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       {/* Header */}
-      <header className="bg-card border-b border-white/10 px-6 py-4 flex-shrink-0">
+      <header className="bg-card border-b border-white/10 px-6 py-4 shrink-0">
         <div className="max-w-3xl mx-auto flex items-center justify-between">
           <button 
             onClick={() => navigate('/owner?tab=propiedades')}
@@ -632,7 +632,7 @@ const AddProperty: React.FC = () => {
       {/* Quick info block */}
       <div className="max-w-xl mx-auto px-6 pt-6 pb-0">
         <div className="flex items-center gap-3 bg-primary/10 border border-primary/20 rounded-xl px-5 py-3">
-          <CheckCircle className="w-5 h-5 text-primary flex-shrink-0" />
+          <CheckCircle className="w-5 h-5 text-primary shrink-0" />
           <div>
             <p className="text-white font-medium text-sm">Paso {step} de 5 — Publica tu ubicación</p>
             <p className="text-muted-foreground text-xs">Te tomará menos de 3 minutos</p>
@@ -748,12 +748,12 @@ const AddProperty: React.FC = () => {
                           onClick={() => handleSelectAddress(suggestion)}
                           className="w-full px-4 py-3 flex items-start gap-3 text-left hover:bg-white/5 transition-colors"
                         >
-                          <MapPin className="w-4 h-4 mt-0.5 text-primary flex-shrink-0" />
+                          <MapPin className="w-4 h-4 mt-0.5 text-primary shrink-0" />
                           <div className="flex-1 min-w-0">
                             <p className="font-medium text-white truncate">{suggestion.text}</p>
                             <p className="text-sm text-white/50 truncate">{suggestion.place_name}</p>
                           </div>
-                          <span className="text-xs text-muted-foreground bg-white/5 px-2 py-1 rounded-full flex-shrink-0">
+                          <span className="text-xs text-muted-foreground bg-white/5 px-2 py-1 rounded-full shrink-0">
                             {getPlaceTypeLabel(suggestion.place_type)}
                           </span>
                         </button>
@@ -1025,7 +1025,7 @@ const AddProperty: React.FC = () => {
                   
                   <div className="bg-primary/5 border border-primary/20 rounded-xl p-3 mb-3">
                     <div className="flex items-start gap-2">
-                      <Info className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
+                      <Info className="w-4 h-4 text-primary mt-0.5 shrink-0" />
                       <p className="text-sm text-white/70">
                         Los puntos de interés se <span className="text-primary font-medium">detectan automáticamente</span> según la ubicación. 
                         Puedes agregar más o quitar los que no apliquen.
@@ -1171,7 +1171,7 @@ const AddProperty: React.FC = () => {
                 {/* Min Campaign Days */}
                 <div className="bg-card rounded-xl p-6 border border-white/10">
                   <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
+                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
                       <CalendarIcon className="w-6 h-6 text-primary" />
                     </div>
                     <div className="flex-1">
@@ -1196,7 +1196,7 @@ const AddProperty: React.FC = () => {
                 {/* Min Advance Booking Days */}
                 <div className="bg-card rounded-xl p-6 border border-white/10">
                   <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center flex-shrink-0">
+                    <div className="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center shrink-0">
                       <Clock className="w-6 h-6 text-blue-400" />
                     </div>
                     <div className="flex-1">
@@ -1221,7 +1221,7 @@ const AddProperty: React.FC = () => {
                 {/* Ownership Type */}
                 <div className="bg-card rounded-xl p-6 border border-white/10">
                   <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center flex-shrink-0">
+                    <div className="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center shrink-0">
                       <CheckCircle className="w-6 h-6 text-purple-400" />
                     </div>
                     <div className="flex-1">
@@ -1286,7 +1286,7 @@ const AddProperty: React.FC = () => {
       </div>
 
       {/* Footer Navigation */}
-      <footer className="bg-card border-t border-white/10 px-6 py-4 flex-shrink-0">
+      <footer className="bg-card border-t border-white/10 px-6 py-4 shrink-0">
         <div className="max-w-3xl mx-auto flex items-center justify-between">
           <Button
             variant="ghost"

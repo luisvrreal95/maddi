@@ -280,7 +280,7 @@ const VerificationManagement = () => {
 
       // Notify owner — fire-and-forget
       const notifData: Record<string, string | number | boolean> = {};
-      if (status === "rejected" && reviewNotes) notifData.reason = reviewNotes;
+      if (status === "rejected" && reviewNotes) notifData["reason"] = reviewNotes;
       supabase.functions.invoke("send-notification-email", {
         body: {
           email: "",

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
-import { useSearchParams, Link, useNavigate } from 'react-router-dom';
+import { useSearchParams, Link, useNavigate } from '@/lib/router-compat';
 import { ArrowLeft, MapPin, List, Map, BarChart2, X } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { MapLayers, POICategories } from '@/components/search/SearchFilters';
@@ -24,8 +24,8 @@ import { structureKey, normalizeFaceLabel } from '@/lib/billboardFaces';
 
 // INEGI data type for cards
 interface INEGICardData {
-  socioeconomicLevel?: string;
-  nearbyBusinessesCount?: number;
+  socioeconomicLevel?: string | undefined;
+  nearbyBusinessesCount?: number | undefined;
 }
 
 // Property type used in map components
@@ -50,14 +50,14 @@ interface MapProperty {
     company_name: string | null;
     phone: string | null;
     avatar_url: string | null;
-  };
-  averageRating?: number;
-  totalReviews?: number;
-  groupKey?: string;
-  faceLabel?: string;
-  facing?: string | null;
+  } | undefined;
+  averageRating?: number | undefined;
+  totalReviews?: number | undefined;
+  groupKey?: string | undefined;
+  faceLabel?: string | undefined;
+  facing?: string | null | undefined;
   /** Otras caras de la misma estructura (ya filtradas por disponibilidad/filtros) */
-  siblings?: MapProperty[];
+  siblings?: MapProperty[] | undefined;
 }
 
 function getPeakHours(illumination: string | null | undefined): string {
@@ -353,60 +353,60 @@ const SearchPage: React.FC = () => {
   const properties = useMemo(() => {
     let filtered = [...allProperties];
 
-    if (filters.traffic?.length > 0) {
+    if (filters["traffic"]?.length > 0) {
       filtered = filtered.filter(p => {
         const views = parseInt(p.viewsPerDay.replace(/[^0-9]/g, '')) || 0;
-        if (filters.traffic.includes('high') && views >= 30000) return true;
-        if (filters.traffic.includes('medium') && views >= 15000 && views < 30000) return true;
-        if (filters.traffic.includes('low') && views < 15000) return true;
+        if (filters["traffic"].includes('high') && views >= 30000) return true;
+        if (filters["traffic"].includes('medium') && views >= 15000 && views < 30000) return true;
+        if (filters["traffic"].includes('low') && views < 15000) return true;
         return false;
       });
     }
 
-    if (filters.size?.length > 0) {
+    if (filters["size"]?.length > 0) {
       filtered = filtered.filter(p => {
         const sizeParts = p.size.match(/(\d+\.?\d*)/g);
         if (!sizeParts || sizeParts.length < 2) return false;
-        const area = parseFloat(sizeParts[0]) * parseFloat(sizeParts[1]);
-        if (filters.size.includes('small') && area < 20) return true;
-        if (filters.size.includes('medium') && area >= 20 && area < 50) return true;
-        if (filters.size.includes('large') && area >= 50) return true;
+        const area = parseFloat(sizeParts[0] ?? '') * parseFloat(sizeParts[1] ?? '');
+        if (filters["size"].includes('small') && area < 20) return true;
+        if (filters["size"].includes('medium') && area >= 20 && area < 50) return true;
+        if (filters["size"].includes('large') && area >= 50) return true;
         return false;
       });
     }
 
-    if (filters.priceRange?.length > 0) {
+    if (filters["priceRange"]?.length > 0) {
       filtered = filtered.filter(p => {
         const price = parseInt(p.price.replace(/[^0-9]/g, '')) || 0;
-        if (filters.priceRange.includes('budget') && price < 10000) return true;
-        if (filters.priceRange.includes('standard') && price >= 10000 && price < 25000) return true;
-        if (filters.priceRange.includes('premium') && price >= 25000 && price < 50000) return true;
-        if (filters.priceRange.includes('exclusive') && price >= 50000) return true;
+        if (filters["priceRange"].includes('budget') && price < 10000) return true;
+        if (filters["priceRange"].includes('standard') && price >= 10000 && price < 25000) return true;
+        if (filters["priceRange"].includes('premium') && price >= 25000 && price < 50000) return true;
+        if (filters["priceRange"].includes('exclusive') && price >= 50000) return true;
         return false;
       });
     }
 
-    if (filters.illumination?.length > 0) {
+    if (filters["illumination"]?.length > 0) {
       filtered = filtered.filter(p => {
         const billboard = billboards.find(b => b.id === p.id);
         if (!billboard) return false;
-        if (filters.illumination.includes('led') && billboard.illumination === 'led') return true;
-        if (filters.illumination.includes('traditional') && billboard.illumination === 'tradicional') return true;
-        if (filters.illumination.includes('none') && billboard.illumination === 'ninguna') return true;
+        if (filters["illumination"].includes('led') && billboard.illumination === 'led') return true;
+        if (filters["illumination"].includes('traditional') && billboard.illumination === 'tradicional') return true;
+        if (filters["illumination"].includes('none') && billboard.illumination === 'ninguna') return true;
         return false;
       });
     }
 
-    if (filters.billboardType?.length > 0) {
+    if (filters["billboardType"]?.length > 0) {
       filtered = filtered.filter(p => {
         const billboard = billboards.find(b => b.id === p.id);
         if (!billboard) return false;
-        return filters.billboardType.includes(billboard.billboard_type);
+        return filters["billboardType"].includes(billboard.billboard_type);
       });
     }
 
     // "Disponible" quick filter — only show billboards available right now
-    if (filters.availability?.includes('available')) {
+    if (filters["availability"]?.includes('available')) {
       filtered = filtered.filter(p => {
         const billboard = billboards.find(b => b.id === p.id);
         if (!billboard) return false;
@@ -414,14 +414,14 @@ const SearchPage: React.FC = () => {
       });
     }
 
-    if (filters.socioeconomicLevel?.length > 0) {
+    if (filters["socioeconomicLevel"]?.length > 0) {
       filtered = filtered.filter(p => {
         const inegiData = inegiDataMap[p.id];
         if (!inegiData?.socioeconomicLevel) return false;
         
         const nse = inegiData.socioeconomicLevel.toLowerCase();
         
-        for (const filterValue of filters.socioeconomicLevel) {
+        for (const filterValue of filters["socioeconomicLevel"]) {
           if (filterValue === 'alto' && nse.includes('alto') && !nse.includes('medio')) return true;
           if (filterValue === 'medio-alto' && (nse.includes('medio-alto') || nse.includes('medio alto'))) return true;
           if (filterValue === 'medio' && nse === 'medio') return true;
@@ -435,8 +435,8 @@ const SearchPage: React.FC = () => {
       filtered = filtered.filter(p => !unavailableBillboardIds.has(p.id));
     }
 
-    if (filters.order?.length > 0) {
-      const order = filters.order[0];
+    if (filters["order"]?.length > 0) {
+      const order = filters["order"][0];
       if (order === 'price_asc') {
         filtered.sort((a, b) => {
           const priceA = parseInt(a.price.replace(/[^0-9]/g, '')) || 0;
@@ -472,7 +472,7 @@ const SearchPage: React.FC = () => {
     });
     const meta = (id: string) => billboards.find(b => b.id === id);
     Object.keys(byGroup).forEach((key) => {
-      byGroup[key] = [...byGroup[key]]
+      byGroup[key] = [...(byGroup[key] ?? [])]
         .sort((a, b) => {
           const la = meta(a.id)?.face_label || '';
           const lb = meta(b.id)?.face_label || '';
@@ -492,7 +492,7 @@ const SearchPage: React.FC = () => {
       if (seen.has(key)) return;
       seen.add(key);
       const faces = facedProperties[key] || [p];
-      const active = faces.find(f => f.id === activeFaceByGroup[key]) || faces[0];
+      const active = faces.find(f => f.id === activeFaceByGroup[key]) || faces[0] || p;
       out.push({ ...active, siblings: faces.length > 1 ? faces : undefined });
     });
     return out;
@@ -510,8 +510,8 @@ const SearchPage: React.FC = () => {
   const handleFaceChange = (id: string) => setSelectedPropertyId(id);
 
   const handleFiltersChange = (newFilters: Record<string, any>) => {
-    if (newFilters.dateRange) {
-      setDateFilter(newFilters.dateRange);
+    if (newFilters["dateRange"]) {
+      setDateFilter(newFilters["dateRange"]);
     } else {
       setDateFilter(undefined);
     }
@@ -521,59 +521,59 @@ const SearchPage: React.FC = () => {
   const handleFiltersPreview = useCallback((previewFilters: Record<string, any>): number => {
     let filtered = [...allProperties];
 
-    if (previewFilters.traffic?.length > 0) {
+    if (previewFilters["traffic"]?.length > 0) {
       filtered = filtered.filter(p => {
         const views = parseInt(p.viewsPerDay.replace(/[^0-9]/g, '')) || 0;
-        if (previewFilters.traffic.includes('high') && views >= 30000) return true;
-        if (previewFilters.traffic.includes('medium') && views >= 15000 && views < 30000) return true;
-        if (previewFilters.traffic.includes('low') && views < 15000) return true;
+        if (previewFilters["traffic"].includes('high') && views >= 30000) return true;
+        if (previewFilters["traffic"].includes('medium') && views >= 15000 && views < 30000) return true;
+        if (previewFilters["traffic"].includes('low') && views < 15000) return true;
         return false;
       });
     }
 
-    if (previewFilters.size?.length > 0) {
+    if (previewFilters["size"]?.length > 0) {
       filtered = filtered.filter(p => {
         const sizeParts = p.size.match(/(\d+\.?\d*)/g);
         if (!sizeParts || sizeParts.length < 2) return false;
-        const area = parseFloat(sizeParts[0]) * parseFloat(sizeParts[1]);
-        if (previewFilters.size.includes('small') && area < 20) return true;
-        if (previewFilters.size.includes('medium') && area >= 20 && area < 50) return true;
-        if (previewFilters.size.includes('large') && area >= 50) return true;
+        const area = parseFloat(sizeParts[0] ?? '') * parseFloat(sizeParts[1] ?? '');
+        if (previewFilters["size"].includes('small') && area < 20) return true;
+        if (previewFilters["size"].includes('medium') && area >= 20 && area < 50) return true;
+        if (previewFilters["size"].includes('large') && area >= 50) return true;
         return false;
       });
     }
 
-    if (previewFilters.priceRange?.length > 0) {
+    if (previewFilters["priceRange"]?.length > 0) {
       filtered = filtered.filter(p => {
         const price = parseInt(p.price.replace(/[^0-9]/g, '')) || 0;
-        if (previewFilters.priceRange.includes('budget') && price < 10000) return true;
-        if (previewFilters.priceRange.includes('standard') && price >= 10000 && price < 25000) return true;
-        if (previewFilters.priceRange.includes('premium') && price >= 25000 && price < 50000) return true;
-        if (previewFilters.priceRange.includes('exclusive') && price >= 50000) return true;
+        if (previewFilters["priceRange"].includes('budget') && price < 10000) return true;
+        if (previewFilters["priceRange"].includes('standard') && price >= 10000 && price < 25000) return true;
+        if (previewFilters["priceRange"].includes('premium') && price >= 25000 && price < 50000) return true;
+        if (previewFilters["priceRange"].includes('exclusive') && price >= 50000) return true;
         return false;
       });
     }
 
-    if (previewFilters.illumination?.length > 0) {
+    if (previewFilters["illumination"]?.length > 0) {
       filtered = filtered.filter(p => {
         const billboard = billboards.find(b => b.id === p.id);
         if (!billboard) return false;
-        if (previewFilters.illumination.includes('led') && billboard.illumination === 'led') return true;
-        if (previewFilters.illumination.includes('traditional') && billboard.illumination === 'tradicional') return true;
-        if (previewFilters.illumination.includes('none') && billboard.illumination === 'ninguna') return true;
+        if (previewFilters["illumination"].includes('led') && billboard.illumination === 'led') return true;
+        if (previewFilters["illumination"].includes('traditional') && billboard.illumination === 'tradicional') return true;
+        if (previewFilters["illumination"].includes('none') && billboard.illumination === 'ninguna') return true;
         return false;
       });
     }
 
-    if (previewFilters.billboardType?.length > 0) {
+    if (previewFilters["billboardType"]?.length > 0) {
       filtered = filtered.filter(p => {
         const billboard = billboards.find(b => b.id === p.id);
         if (!billboard) return false;
-        return previewFilters.billboardType.includes(billboard.billboard_type);
+        return previewFilters["billboardType"].includes(billboard.billboard_type);
       });
     }
 
-    if (previewFilters.availability?.includes('available')) {
+    if (previewFilters["availability"]?.includes('available')) {
       filtered = filtered.filter(p => {
         const billboard = billboards.find(b => b.id === p.id);
         if (!billboard) return false;
@@ -602,7 +602,7 @@ const SearchPage: React.FC = () => {
     setTrafficHour(hour);
   };
 
-  const handleReserveClick = (property: MapProperty) => {
+  const handleReserveClick = (property: Pick<MapProperty, 'id'>) => {
     if (!user) {
       toast.error('Debes iniciar sesión para reservar');
       navigate('/auth');
@@ -708,9 +708,9 @@ const SearchPage: React.FC = () => {
     <div className="theme-light h-screen bg-background text-foreground flex flex-col overflow-hidden">
       <BusinessHeader />
 
-      <div className="bg-card border-b border-border flex-shrink-0 px-4 py-2">
+      <div className="bg-card border-b border-border shrink-0 px-4 py-2">
         <div className="flex items-center gap-3">
-          <Link to="/" className="text-foreground hover:text-primary transition-colors flex-shrink-0">
+          <Link to="/" className="text-foreground hover:text-primary transition-colors shrink-0">
             <ArrowLeft className="w-5 h-5" />
           </Link>
 
@@ -727,7 +727,7 @@ const SearchPage: React.FC = () => {
             className="flex-1 max-w-md"
           />
           
-          <Badge variant="secondary" className="hidden sm:flex flex-shrink-0">
+          <Badge variant="secondary" className="hidden sm:flex shrink-0">
             {isLoadingBillboards ? '...' : displayProperties.length} resultados
           </Badge>
 
@@ -740,7 +740,7 @@ const SearchPage: React.FC = () => {
       </div>
 
       <main className="flex-1 flex min-h-0 relative">
-        <div ref={listRef} className="w-[480px] flex-shrink-0 h-full overflow-y-auto p-4">
+        <div ref={listRef} className="w-[480px] shrink-0 h-full overflow-y-auto p-4">
           {displayProperties.length === 0 && !isLoadingBillboards ? (
             <div className="flex flex-col items-center justify-center h-full text-center py-12">
               <MapPin className="w-12 h-12 text-primary mb-4" />

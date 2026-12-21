@@ -16,8 +16,8 @@ interface Property {
   availability: string;
   lat: number;
   lng: number;
-  imageUrl?: string | null;
-  siblings?: Array<{ id: string; faceLabel?: string }>;
+  imageUrl?: string | null | undefined;
+  siblings?: Array<{ id: string; faceLabel?: string | undefined }> | undefined;
 }
 
 interface CategoryDistribution {
@@ -27,24 +27,24 @@ interface CategoryDistribution {
 }
 
 interface INEGIData {
-  socioeconomicLevel?: string;
-  nearbyBusinessesCount?: number;
-  dominantSector?: string;
-  audienceProfile?: string;
-  commercialEnvironment?: string;
-  businessSectors?: Record<string, number>;
+  socioeconomicLevel?: string | undefined;
+  nearbyBusinessesCount?: number | undefined;
+  dominantSector?: string | undefined;
+  audienceProfile?: string | undefined;
+  commercialEnvironment?: string | undefined;
+  businessSectors?: Record<string, number> | undefined;
   rawDenueData?: {
-    distribution?: CategoryDistribution[];
-    known_brands?: string[];
-    interpretation?: string;
-    zone_type?: 'mixed' | 'specialized' | 'limited';
-  };
+    distribution?: CategoryDistribution[] | undefined;
+    known_brands?: string[] | undefined;
+    interpretation?: string | undefined;
+    zone_type?: 'mixed' | 'specialized' | 'limited' | undefined;
+  } | undefined;
 }
 
 interface TrafficData {
-  currentSpeed?: number;
-  freeFlowSpeed?: number;
-  confidence?: number;
+  currentSpeed?: number | undefined;
+  freeFlowSpeed?: number | undefined;
+  confidence?: number | undefined;
 }
 
 interface MapPopupPortalProps {
@@ -52,16 +52,16 @@ interface MapPopupPortalProps {
   coordinates: [number, number];
   property: Property;
   nearbyPOIs: Array<{ name: string; category: string; distance: number }>;
-  inegiData?: INEGIData | null;
-  isLoadingInegi?: boolean;
-  trafficData?: TrafficData | null;
-  isLoadingTraffic?: boolean;
+  inegiData?: INEGIData | null | undefined;
+  isLoadingInegi?: boolean | undefined;
+  trafficData?: TrafficData | null | undefined;
+  isLoadingTraffic?: boolean | undefined;
   onClose: () => void;
   onReserve: () => void;
   onViewDetails: () => void;
   onAddToCompare: () => void;
   isInCompare: boolean;
-  onFaceChange?: (id: string) => void;
+  onFaceChange?: ((id: string) => void) | undefined;
 }
 
 const MapPopupPortal: React.FC<MapPopupPortalProps> = ({

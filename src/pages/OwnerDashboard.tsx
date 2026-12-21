@@ -1,6 +1,6 @@
 import EvidenceTodoBanner from '@/components/booking/EvidenceTodoBanner';
 import React, { useState, useEffect, useMemo } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from '@/lib/router-compat';
 import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
@@ -59,7 +59,7 @@ const OwnerDashboard: React.FC = () => {
   // Auto-select first billboard when billboards load, and sync selectedBillboard data
   useEffect(() => {
     if (billboards.length > 0 && !selectedBillboard) {
-      setSelectedBillboard(billboards[0]);
+      setSelectedBillboard(billboards[0] ?? null);
     } else if (selectedBillboard) {
       // Re-sync selectedBillboard with latest data from fetched billboards
       const updated = billboards.find(b => b.id === selectedBillboard.id);
@@ -118,7 +118,7 @@ const OwnerDashboard: React.FC = () => {
       const { data, error } = await supabase
         .from('billboards')
         .select('*')
-        .eq('owner_id', user?.id)
+        .eq('owner_id', user?.id ?? '')
         .order('created_at', { ascending: false });
 
       if (error) throw error;

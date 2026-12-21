@@ -217,7 +217,7 @@ export interface ValuationInput {
   trafficDaily: number;
   structureType: StructureType;
   zoneCategory: ZoneCategory;
-  rentedStatus?: string;
+  rentedStatus?: string | undefined;
 }
 
 export interface ValuationResult {

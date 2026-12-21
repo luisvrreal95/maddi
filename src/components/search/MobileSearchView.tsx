@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import { ChevronUp, ChevronDown, X, MapPin, Star, ChevronLeft, ChevronRight, Eye } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -27,15 +27,15 @@ interface MapProperty {
   lng: number;
   imageUrl: string | null;
   imageUrls: string[] | null;
-  averageRating?: number;
-  totalReviews?: number;
-  faceLabel?: string;
-  siblings?: MapProperty[];
+  averageRating?: number | undefined;
+  totalReviews?: number | undefined;
+  faceLabel?: string | undefined;
+  siblings?: MapProperty[] | undefined;
 }
 
 interface INEGICardData {
-  socioeconomicLevel?: string;
-  nearbyBusinessesCount?: number;
+  socioeconomicLevel?: string | undefined;
+  nearbyBusinessesCount?: number | undefined;
 }
 
 interface MobileSearchViewProps {
@@ -43,7 +43,7 @@ interface MobileSearchViewProps {
   selectedPropertyId: string | null;
   onPropertySelect: (id: string | null) => void;
   onFiltersChange: (filters: Record<string, any>) => void;
-  onFiltersPreview?: (filters: Record<string, any>) => number;
+  onFiltersPreview?: ((filters: Record<string, any>) => number) | undefined;
   resultsCount: number;
   isLoading: boolean;
   inegiDataMap: Record<string, INEGICardData>;
@@ -61,7 +61,7 @@ type ListingState = 'collapsed' | 'expanded';
 const ImageCarousel: React.FC<{ 
   images: string[]; 
   name: string;
-  onClose?: () => void;
+  onClose?: (() => void) | undefined;
 }> = ({ images, name, onClose }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   
@@ -96,13 +96,13 @@ const ImageCarousel: React.FC<{
         <>
           <button
             onClick={handlePrev}
-            className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 bg-background/80 backdrop-blur-sm rounded-full flex items-center justify-center shadow-lg"
+            className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 bg-background/80 backdrop-blur-xs rounded-full flex items-center justify-center shadow-lg"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
           <button
             onClick={handleNext}
-            className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 bg-background/80 backdrop-blur-sm rounded-full flex items-center justify-center shadow-lg"
+            className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 bg-background/80 backdrop-blur-xs rounded-full flex items-center justify-center shadow-lg"
           >
             <ChevronRight className="w-5 h-5" />
           </button>
@@ -167,12 +167,12 @@ const MobileSearchView: React.FC<MobileSearchViewProps> = ({
 
   // Swipe handlers for bottom sheet
   const handleTouchStart = useCallback((e: React.TouchEvent) => {
-    startY.current = e.touches[0].clientY;
+    startY.current = e.touches[0]?.clientY ?? null;
   }, []);
 
   const handleTouchMove = useCallback((e: React.TouchEvent) => {
     if (startY.current === null) return;
-    currentY.current = e.touches[0].clientY;
+    currentY.current = e.touches[0]?.clientY ?? null;
   }, []);
 
   const handleTouchEnd = useCallback(() => {
@@ -279,7 +279,7 @@ const MobileSearchView: React.FC<MobileSearchViewProps> = ({
 
       {/* Results Badge */}
       <div className="absolute top-16 left-3 z-30">
-        <Badge variant="secondary" className="bg-card/95 backdrop-blur-sm shadow-lg px-3 py-1.5">
+        <Badge variant="secondary" className="bg-card/95 backdrop-blur-xs shadow-lg px-3 py-1.5">
           {isLoading ? '...' : resultsCount} resultados
         </Badge>
       </div>
@@ -338,7 +338,7 @@ const MobileSearchView: React.FC<MobileSearchViewProps> = ({
               className="flex gap-3 p-3 bg-secondary/50 rounded-xl cursor-pointer hover:bg-secondary active:bg-secondary/80 transition-colors"
             >
               {/* Image */}
-              <div className="w-24 h-20 rounded-lg overflow-hidden flex-shrink-0 bg-muted">
+              <div className="w-24 h-20 rounded-lg overflow-hidden shrink-0 bg-muted">
                 {property.imageUrl ? (
                   <img 
                     src={property.imageUrl} 
@@ -372,7 +372,7 @@ const MobileSearchView: React.FC<MobileSearchViewProps> = ({
                 </div>
                 {inegiDataMap[property.id]?.socioeconomicLevel && (
                   <Badge variant="outline" className="mt-1 text-xs py-0 px-1.5">
-                    NSE: {inegiDataMap[property.id].socioeconomicLevel}
+                    NSE: {inegiDataMap[property.id]?.socioeconomicLevel}
                   </Badge>
                 )}
               </div>
@@ -418,7 +418,7 @@ const MobileSearchView: React.FC<MobileSearchViewProps> = ({
           ) : (
             <div className="flex flex-col min-h-0">
               {/* Image Carousel */}
-              <div className="relative h-44 flex-shrink-0">
+              <div className="relative h-44 shrink-0">
                 <ImageCarousel 
                   images={getPropertyImages(detailProperty)} 
                   name={detailProperty.name}
@@ -431,7 +431,7 @@ const MobileSearchView: React.FC<MobileSearchViewProps> = ({
                 
                 <button
                   onClick={handleCloseDetail}
-                  className="absolute top-3 left-3 w-8 h-8 bg-background/80 backdrop-blur-sm rounded-full flex items-center justify-center shadow-md"
+                  className="absolute top-3 left-3 w-8 h-8 bg-background/80 backdrop-blur-xs rounded-full flex items-center justify-center shadow-md"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -514,7 +514,7 @@ const MobileSearchView: React.FC<MobileSearchViewProps> = ({
               </div>
 
               {/* Fixed CTAs at bottom */}
-              <div className="flex-shrink-0 p-4 border-t border-border bg-card">
+              <div className="shrink-0 p-4 border-t border-border bg-card">
                 <div className="flex gap-3">
                   <Button 
                     className="flex-[1.4] h-11 rounded-full bg-primary text-primary-foreground hover:bg-primary-hover"

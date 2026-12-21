@@ -24,13 +24,13 @@ interface CampaignCardProps {
       address: string;
       city: string;
       image_url: string | null;
-      daily_impressions?: number | null;
-    };
-    ad_design_url?: string | null;
+      daily_impressions?: number | null | undefined;
+    } | undefined;
+    ad_design_url?: string | null | undefined;
   };
   onSelect: (id: string) => void;
-  isActive?: boolean;
-  onCancel?: (id: string) => void;
+  isActive?: boolean | undefined;
+  onCancel?: ((id: string) => void) | undefined;
 }
 
 const CampaignCard: React.FC<CampaignCardProps> = ({ booking, onSelect, isActive = false, onCancel }) => {
@@ -118,7 +118,7 @@ const CampaignCard: React.FC<CampaignCardProps> = ({ booking, onSelect, isActive
         <button onClick={() => onSelect(booking.id)} className="w-full text-left">
           <div className="flex flex-col md:flex-row">
             {/* Image */}
-            <div className="w-full md:w-40 h-32 md:h-auto flex-shrink-0 relative">
+            <div className="w-full md:w-40 h-32 md:h-auto shrink-0 relative">
               {booking.billboard?.image_url ? (
                 <img
                   src={booking.billboard.image_url}
@@ -185,7 +185,7 @@ const CampaignCard: React.FC<CampaignCardProps> = ({ booking, onSelect, isActive
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="h-8 w-8 rounded-full bg-background/80 backdrop-blur-sm hover:bg-background"
+                  className="h-8 w-8 rounded-full bg-background/80 backdrop-blur-xs hover:bg-background"
                   onClick={(e) => e.stopPropagation()}
                 >
                   <MoreVertical className="w-4 h-4" />

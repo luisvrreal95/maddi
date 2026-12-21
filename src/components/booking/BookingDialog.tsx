@@ -12,7 +12,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { Billboard } from '@/hooks/useBillboards';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import type { DateRange } from 'react-day-picker';
 import { useMapboxToken } from '@/contexts/MapboxTokenContext';
 import { structureKey, normalizeFaceLabel } from '@/lib/billboardFaces';
@@ -23,7 +23,7 @@ import BookingSuccessScreen from './BookingSuccessScreen';
 interface BookingDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  billboard: Billboard & { is_digital?: boolean };
+  billboard: Billboard & { is_digital?: boolean | undefined };
 }
 
 interface ExistingBooking {
@@ -223,6 +223,7 @@ const BookingDialog: React.FC<BookingDialogProps> = ({
 
   const handleRemoveImage = async (index: number) => {
     const pathToRemove = designPaths[index];
+    if (!pathToRemove) return;
     // Delete from storage
     await supabase.storage.from('campaign-designs').remove([pathToRemove]);
     setDesignPaths(prev => prev.filter((_, i) => i !== index));
@@ -278,7 +279,7 @@ const BookingDialog: React.FC<BookingDialogProps> = ({
         .from('conversations')
         .select('id')
         .eq('billboard_id', billboard.id)
-        .eq('business_id', user?.id)
+        .eq('business_id', user?.id ?? '')
         .eq('owner_id', billboard.owner_id)
         .maybeSingle();
 
@@ -291,7 +292,7 @@ const BookingDialog: React.FC<BookingDialogProps> = ({
           .from('conversations')
           .insert({
             billboard_id: billboard.id,
-            business_id: user?.id,
+            business_id: user?.id ?? '',
             owner_id: billboard.owner_id,
           })
           .select('id')
@@ -314,14 +315,14 @@ const BookingDialog: React.FC<BookingDialogProps> = ({
       
       await supabase.from('messages').insert({
         conversation_id: conversationId,
-        sender_id: user?.id,
+        sender_id: user?.id ?? '',
         content: systemContent,
       });
 
       // Send the user's message text
       await supabase.from('messages').insert({
         conversation_id: conversationId,
-        sender_id: user?.id,
+        sender_id: user?.id ?? '',
         content: message.trim(),
       });
     } catch (chatError) {
@@ -339,7 +340,7 @@ const BookingDialog: React.FC<BookingDialogProps> = ({
       const { data: businessProfile } = await supabase
         .from('profiles')
         .select('full_name, company_name')
-        .eq('user_id', user?.id)
+        .eq('user_id', user?.id ?? '')
         .maybeSingle();
 
       const formattedStart = format(startDate, 'd MMM yyyy', { locale: es });
@@ -370,7 +371,7 @@ const BookingDialog: React.FC<BookingDialogProps> = ({
         body: {
           type: 'booking_request_confirmation',
           recipientName: businessProfile?.full_name || 'Anunciante',
-          userId: user?.id,
+          userId: user?.id ?? '',
           entityId: bookingData.id,
           data: {
             billboardTitle: billboard.title,
@@ -432,7 +433,7 @@ const BookingDialog: React.FC<BookingDialogProps> = ({
         .from('bookings')
         .insert({
           billboard_id: billboard.id,
-          business_id: user?.id,
+          business_id: user?.id ?? '',
           start_date: format(startDate, 'yyyy-MM-dd'),
           end_date: format(endDate, 'yyyy-MM-dd'),
           total_price: totalPrice,
@@ -586,14 +587,14 @@ const BookingDialog: React.FC<BookingDialogProps> = ({
 
               {dateConflict && (
                 <div className="flex items-center gap-2 bg-red-500/20 text-red-400 p-3 rounded-lg">
-                  <AlertCircle className="w-4 h-4 flex-shrink-0" />
+                  <AlertCircle className="w-4 h-4 shrink-0" />
                   <span className="text-sm">Las fechas seleccionadas ya están reservadas</span>
                 </div>
               )}
               
               {durationError && !dateConflict && (
                 <div className="flex items-center gap-2 bg-orange-500/20 text-orange-400 p-3 rounded-lg">
-                  <AlertCircle className="w-4 h-4 flex-shrink-0" />
+                  <AlertCircle className="w-4 h-4 shrink-0" />
                   <span className="text-sm">La duración mínima de la campaña es {minCampaignDays} días</span>
                 </div>
               )}
@@ -634,12 +635,12 @@ const BookingDialog: React.FC<BookingDialogProps> = ({
                       const fileName = decodeURIComponent(item.path.split('/').pop() || `imagen-${index + 1}.png`).replace(/^\d+-[a-z0-9]+\./, '');
                       return (
                         <div key={item.path} className="flex items-center gap-2 bg-card rounded-lg px-3 py-2 border border-white/10">
-                          <img src={item.url} alt={fileName} className="w-8 h-8 rounded object-cover flex-shrink-0" />
+                          <img src={item.url} alt={fileName} className="w-8 h-8 rounded object-cover shrink-0" />
                           <span className="text-white text-xs truncate flex-1">{fileName}</span>
                           <button
                             type="button"
                             onClick={() => handleRemoveImage(index)}
-                            className="text-muted-foreground hover:text-red-400 transition-colors flex-shrink-0"
+                            className="text-muted-foreground hover:text-red-400 transition-colors shrink-0"
                           >
                             <X className="w-3.5 h-3.5" />
                           </button>

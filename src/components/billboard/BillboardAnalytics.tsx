@@ -48,7 +48,7 @@ interface BillboardAnalyticsProps {
   longitude: number;
   dailyImpressions: number | null;
   city: string;
-  pricePerMonth?: number;
+  pricePerMonth?: number | undefined;
 }
 
 interface TrafficDataRecord {
@@ -66,9 +66,9 @@ interface INEGIData {
   commercial_environment: string | null;
   audience_profile: string | null;
   raw_denue_data?: {
-    distribution?: Array<{ label: string; percentage: number; count: number }>;
-    known_brands?: string[];
-  };
+    distribution?: Array<{ label: string; percentage: number; count: number }> | undefined;
+    known_brands?: string[] | undefined;
+  } | undefined;
 }
 
 interface POICategory {
@@ -341,7 +341,7 @@ const BillboardAnalytics: React.FC<BillboardAnalyticsProps> = ({
         {/* Traffic level & peak hours inline */}
         <div className="grid grid-cols-2 gap-3 mt-3">
           <div className="flex items-center gap-3 bg-secondary/40 rounded-xl p-3">
-            <Clock className="w-5 h-5 text-orange-500 flex-shrink-0" />
+            <Clock className="w-5 h-5 text-orange-500 shrink-0" />
             <div>
               <p className="text-xs text-muted-foreground">Horas pico</p>
               <p className="text-sm font-semibold text-foreground">{peakHoursLabel}</p>
@@ -349,7 +349,7 @@ const BillboardAnalytics: React.FC<BillboardAnalyticsProps> = ({
           </div>
           {trafficLevel && (
             <div className={`flex items-center gap-3 ${trafficLevel.bg} rounded-xl p-3`}>
-              <Car className="w-5 h-5 flex-shrink-0 text-primary" />
+              <Car className="w-5 h-5 shrink-0 text-primary" />
               <div>
                 <p className="text-xs text-muted-foreground">Nivel de tráfico</p>
                 <p className={`text-sm font-semibold ${trafficLevel.color}`}>{trafficLevel.label}</p>
@@ -544,10 +544,10 @@ const BillboardAnalytics: React.FC<BillboardAnalyticsProps> = ({
               {poiDistribution.map((cat, idx) => (
                 <div key={cat.name} className="flex items-center gap-3 p-2.5 bg-secondary/20 rounded-lg">
                   <div
-                    className="w-3 h-3 rounded-full flex-shrink-0"
+                    className="w-3 h-3 rounded-full shrink-0"
                     style={{ backgroundColor: CHART_COLORS[idx % CHART_COLORS.length] }}
                   />
-                  <div className="w-7 h-7 rounded-lg bg-secondary/50 flex items-center justify-center text-primary flex-shrink-0">
+                  <div className="w-7 h-7 rounded-lg bg-secondary/50 flex items-center justify-center text-primary shrink-0">
                     {categoryIcons[cat.name] || <Store className="w-3.5 h-3.5" />}
                   </div>
                   <span className="text-sm text-foreground flex-1 truncate">{cat.name}</span>

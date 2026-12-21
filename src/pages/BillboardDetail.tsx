@@ -1,7 +1,7 @@
 import { structureKey, normalizeFaceLabel } from '@/lib/billboardFaces';
 import { costPerThousand } from '@/components/search/MaddiScorePopup';
 import React, { useState, useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate } from '@/lib/router-compat';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { Button } from '@/components/ui/button';
@@ -261,7 +261,7 @@ const BillboardDetail: React.FC = () => {
                   <h1 className="text-2xl md:text-3xl font-bold text-foreground">{billboard.title}</h1>
                   <Badge
                     variant={billboard.is_available ? 'default' : 'destructive'}
-                    className="flex-shrink-0 mt-1"
+                    className="shrink-0 mt-1"
                   >
                     {billboard.is_available ? 'Disponible' : 'No disponible'}
                   </Badge>
@@ -304,7 +304,7 @@ const BillboardDetail: React.FC = () => {
                   </div>
                 )}
                 <p className="text-muted-foreground mt-2 flex items-center gap-1.5">
-                  <MapPin className="w-4 h-4 flex-shrink-0" />
+                  <MapPin className="w-4 h-4 shrink-0" />
                   {locationLine}
                 </p>
                 {isPausedByAdmin && isOwner && (

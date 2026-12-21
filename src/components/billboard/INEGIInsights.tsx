@@ -58,12 +58,12 @@ interface DemographicsData {
   ai_summary: string;
   last_updated: string;
   raw_denue_data?: {
-    distribution?: CategoryDistribution[];
-    known_brands?: string[];
-    interpretation?: string;
-    zone_type?: 'mixed' | 'specialized' | 'limited';
-    urban_zone?: UrbanZoneData;
-  };
+    distribution?: CategoryDistribution[] | undefined;
+    known_brands?: string[] | undefined;
+    interpretation?: string | undefined;
+    zone_type?: 'mixed' | 'specialized' | 'limited' | undefined;
+    urban_zone?: UrbanZoneData | undefined;
+  } | undefined;
 }
 
 // Display configuration for categories

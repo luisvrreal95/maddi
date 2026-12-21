@@ -3,8 +3,8 @@ import React from 'react';
 interface EnhancedPropertyMarkerProps {
   viewsPerDay: number;
   isSelected: boolean;
-  isCompareMode?: boolean;
-  isInCompare?: boolean;
+  isCompareMode?: boolean | undefined;
+  isInCompare?: boolean | undefined;
 }
 
 // Get traffic level based on views per day

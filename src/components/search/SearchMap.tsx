@@ -14,17 +14,17 @@ interface CategoryDistribution {
 }
 
 interface INEGIData {
-  socioeconomicLevel?: string;
-  nearbyBusinessesCount?: number;
-  dominantSector?: string;
-  audienceProfile?: string;
-  commercialEnvironment?: string;
+  socioeconomicLevel?: string | undefined;
+  nearbyBusinessesCount?: number | undefined;
+  dominantSector?: string | undefined;
+  audienceProfile?: string | undefined;
+  commercialEnvironment?: string | undefined;
   rawDenueData?: {
-    distribution?: CategoryDistribution[];
-    known_brands?: string[];
-    interpretation?: string;
-    zone_type?: 'mixed' | 'specialized' | 'limited';
-  };
+    distribution?: CategoryDistribution[] | undefined;
+    known_brands?: string[] | undefined;
+    interpretation?: string | undefined;
+    zone_type?: 'mixed' | 'specialized' | 'limited' | undefined;
+  } | undefined;
 }
 
 interface Property {
@@ -40,9 +40,9 @@ interface Property {
   availability: string;
   lat: number;
   lng: number;
-  imageUrl?: string | null;
-  siblings?: Array<Property>;
-  faceLabel?: string;
+  imageUrl?: string | null | undefined;
+  siblings?: Array<Property> | undefined;
+  faceLabel?: string | undefined;
 }
 
 interface POI {
@@ -51,7 +51,7 @@ interface POI {
   category: string;
   lat: number;
   lng: number;
-  distance?: number;
+  distance?: number | undefined;
 }
 
 interface Incident {
@@ -59,7 +59,7 @@ interface Incident {
   category: string;
   description: string;
   coordinates: number[];
-  delay?: number;
+  delay?: number | undefined;
 }
 
 interface FlowData {
@@ -69,9 +69,9 @@ interface FlowData {
 }
 
 interface TrafficData {
-  currentSpeed?: number;
-  freeFlowSpeed?: number;
-  confidence?: number;
+  currentSpeed?: number | undefined;
+  freeFlowSpeed?: number | undefined;
+  confidence?: number | undefined;
 }
 
 export interface MapLayers {
@@ -93,21 +93,21 @@ interface SearchMapProps {
   properties: Property[];
   selectedPropertyId: string | null;
   onPropertySelect: (id: string | null) => void;
-  onFaceChange?: (id: string) => void;
+  onFaceChange?: ((id: string) => void) | undefined;
   mapboxToken: string;
-  searchLocation?: string;
-  selectedBounds?: [number, number, number, number]; // [minLng, minLat, maxLng, maxLat]
-  selectedCenter?: [number, number]; // [lng, lat] for when no bbox is available
-  selectedPlaceType?: string; // place type for appropriate zoom level
+  searchLocation?: string | undefined;
+  selectedBounds?: [number, number, number, number] | undefined; // [minLng, minLat, maxLng, maxLat]
+  selectedCenter?: [number, number] | undefined; // [lng, lat] for when no bbox is available
+  selectedPlaceType?: string | undefined; // place type for appropriate zoom level
   onReserveClick: (property: Property) => void;
   layers: MapLayers;
   poiCategories: POICategories;
   trafficHour: number;
-  onLoadingChange?: (loading: boolean) => void;
+  onLoadingChange?: ((loading: boolean) => void) | undefined;
   compareIds: string[];
   onToggleCompare: (id: string) => void;
   isCompareMode: boolean;
-  hidePopup?: boolean; // For mobile - hide popup and just trigger selection
+  hidePopup?: boolean | undefined; // For mobile - hide popup and just trigger selection
 }
 
 // Cache for TomTom tile URLs fetched from edge function
@@ -283,8 +283,9 @@ const SearchMap = forwardRef<SearchMapRef, SearchMapProps>(({
     if (!isBroad) return;
     const m = map.current;
     const run = () => {
-      if (properties.length === 1) {
-        m.flyTo({ center: [properties[0].lng, properties[0].lat], zoom: 14, duration: 1000 });
+      const only = properties[0];
+      if (properties.length === 1 && only) {
+        m.flyTo({ center: [only.lng, only.lat], zoom: 14, duration: 1000 });
         return;
       }
       const b = new mapboxgl.LngLatBounds();
@@ -379,7 +380,7 @@ const SearchMap = forwardRef<SearchMapRef, SearchMapProps>(({
     });
 
     properties.forEach((property) => {
-      const groupIds = groups[`${property.lat.toFixed(4)},${property.lng.toFixed(4)}`];
+      const groupIds = groups[`${property.lat.toFixed(4)},${property.lng.toFixed(4)}`] ?? [];
       const fanOffset: [number, number] = groupIds.length > 1
         ? [(groupIds.indexOf(property.id) - (groupIds.length - 1) / 2) * 64, 0]
         : [0, 0];
@@ -536,10 +537,10 @@ const SearchMap = forwardRef<SearchMapRef, SearchMapProps>(({
           },
         });
       } else {
-        if (map.current.getLayer(trafficLayerId)) {
+        if (map.current?.getLayer(trafficLayerId)) {
           map.current.removeLayer(trafficLayerId);
         }
-        if (map.current.getSource(trafficSourceId)) {
+        if (map.current?.getSource(trafficSourceId)) {
           map.current.removeSource(trafficSourceId);
         }
       }
@@ -592,10 +593,10 @@ const SearchMap = forwardRef<SearchMapRef, SearchMapProps>(({
           },
         });
       } else {
-        if (map.current.getLayer(historyLayerId)) {
+        if (map.current?.getLayer(historyLayerId)) {
           map.current.removeLayer(historyLayerId);
         }
-        if (map.current.getSource(historySourceId)) {
+        if (map.current?.getSource(historySourceId)) {
           map.current.removeSource(historySourceId);
         }
       }
@@ -791,7 +792,7 @@ const SearchMap = forwardRef<SearchMapRef, SearchMapProps>(({
 
       {/* Flow Data Display */}
       {flowData && layers.flow && (
-        <div className="absolute top-4 left-4 z-10 bg-muted/95 backdrop-blur-sm rounded-lg border border-white/10 p-3">
+        <div className="absolute top-4 left-4 z-10 bg-muted/95 backdrop-blur-xs rounded-lg border border-white/10 p-3">
           <h5 className="text-white/70 text-xs font-medium mb-2">Flujo vehicular actual</h5>
           <div className="flex items-center gap-4">
             <div>
@@ -809,7 +810,7 @@ const SearchMap = forwardRef<SearchMapRef, SearchMapProps>(({
 
       {/* Traffic Hour Indicator */}
       {layers.trafficHistory && (
-        <div className="absolute top-4 left-4 z-10 bg-indigo-500/90 backdrop-blur-sm rounded-lg px-3 py-2">
+        <div className="absolute top-4 left-4 z-10 bg-indigo-500/90 backdrop-blur-xs rounded-lg px-3 py-2">
           <p className="text-white text-sm font-medium flex items-center gap-2">
             <span>🕐</span>
             Patrón típico: {trafficHour === 0 ? '12:00 AM' : trafficHour === 12 ? '12:00 PM' : trafficHour < 12 ? `${trafficHour}:00 AM` : `${trafficHour - 12}:00 PM`}

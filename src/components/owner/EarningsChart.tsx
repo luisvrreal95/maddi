@@ -19,7 +19,7 @@ const monthlyData = [
 ];
 
 interface EarningsChartProps {
-  totalEarnings?: number;
+  totalEarnings?: number | undefined;
 }
 
 const EarningsChart: React.FC<EarningsChartProps> = ({ totalEarnings = 35000 }) => {

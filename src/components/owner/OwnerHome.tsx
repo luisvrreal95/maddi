@@ -7,7 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Calendar, Clock, TrendingUp, ChevronRight, MapPin, User, MessageSquare, AlertTriangle } from 'lucide-react';
 import { format, differenceInDays, isToday, isBefore, isAfter } from 'date-fns';
 import { es } from 'date-fns/locale';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import { useUnreadMessages } from '@/hooks/useUnreadMessages';
 
 interface Booking {
@@ -19,11 +19,11 @@ interface Booking {
   status: string;
   total_price: number;
   created_at: string;
-  billboard?: Billboard;
+  billboard?: Billboard | undefined;
   profile?: {
     full_name: string;
-    company_name?: string;
-  };
+    company_name?: string | null | undefined;
+  } | undefined;
 }
 
 interface OwnerHomeProps {
@@ -108,37 +108,37 @@ const OwnerHome: React.FC<OwnerHomeProps> = ({ billboards, userId }) => {
     }
 
     if (isBefore(startDate, new Date()) && isAfter(endDate, new Date()) && booking.status === 'approved') {
-      acc.today.push(booking);
+      acc["today"].push(booking);
     }
     
     if (daysUntilStart > 0 && booking.status === 'approved') {
-      acc.upcoming.push(booking);
+      acc["upcoming"].push(booking);
     }
     
     if (daysUntilEnd > 0 && daysUntilEnd <= 14 && booking.status === 'approved' && isBefore(startDate, new Date())) {
-      acc.expiring.push(booking);
+      acc["expiring"].push(booking);
     }
     
     if (booking.status === 'pending') {
-      acc.pending.push(booking);
+      acc["pending"].push(booking);
     }
 
     if (isBefore(startDate, new Date()) && isAfter(endDate, new Date()) && booking.status === 'approved') {
-      acc.active.push(booking);
+      acc["active"].push(booking);
     }
     
     if (isBefore(endDate, new Date()) && booking.status === 'approved') {
-      acc.concluded.push(booking);
+      acc["concluded"].push(booking);
     }
 
     if (booking.status === 'cancelled') {
-      acc.cancelled.push(booking);
+      acc["cancelled"].push(booking);
     }
 
     return acc;
-  }, { today: [], upcoming: [], expiring: [], pending: [], active: [], concluded: [], cancelled: [] } as Record<string, Booking[]>);
+  }, { today: [], upcoming: [], expiring: [], pending: [], active: [], concluded: [], cancelled: [] } as Record<'today' | 'upcoming' | 'expiring' | 'pending' | 'active' | 'concluded' | 'cancelled', Booking[]>);
 
-  const billboardsWithActiveBookings = new Set(categorizedBookings.active.map(b => b.billboard_id));
+  const billboardsWithActiveBookings = new Set(categorizedBookings["active"].map(b => b.billboard_id));
   const occupancyRate = billboards.length > 0 
     ? Math.round((billboardsWithActiveBookings.size / billboards.length) * 100) 
     : 0;
@@ -152,15 +152,15 @@ const OwnerHome: React.FC<OwnerHomeProps> = ({ billboards, userId }) => {
     
     switch (filter) {
       case 'today':
-        return categorizedBookings.today;
+        return categorizedBookings["today"];
       case 'upcoming':
-        return categorizedBookings.upcoming;
+        return categorizedBookings["upcoming"];
       case 'expiring':
-        return categorizedBookings.expiring;
+        return categorizedBookings["expiring"];
       case 'pending':
-        return categorizedBookings.pending;
+        return categorizedBookings["pending"];
       case 'cancelled':
-        return categorizedBookings.cancelled;
+        return categorizedBookings["cancelled"];
       case 'all':
       default:
         return billboardFiltered
@@ -213,23 +213,23 @@ const OwnerHome: React.FC<OwnerHomeProps> = ({ billboards, userId }) => {
   return (
     <div className="space-y-8">
       {/* Prominent alert cards (urgent actions) */}
-      {(categorizedBookings.pending.length > 0 || unreadCount > 0 || categorizedBookings.expiring.length > 0) && (
+      {(categorizedBookings["pending"].length > 0 || unreadCount > 0 || categorizedBookings["expiring"].length > 0) && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-          {categorizedBookings.pending.length > 0 && (
+          {categorizedBookings["pending"].length > 0 && (
             <button
               onClick={() => navigate('/owner?tab=reservas')}
               className="bg-red-500/10 border border-red-500/30 rounded-xl p-4 flex items-center gap-3 hover:bg-red-500/15 transition-colors text-left"
             >
-              <div className="w-10 h-10 rounded-lg bg-red-500/20 flex items-center justify-center flex-shrink-0">
+              <div className="w-10 h-10 rounded-lg bg-red-500/20 flex items-center justify-center shrink-0">
                 <AlertTriangle className="w-5 h-5 text-red-400" />
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-white font-semibold text-sm">
-                  {categorizedBookings.pending.length} solicitud{categorizedBookings.pending.length === 1 ? '' : 'es'} por aprobar
+                  {categorizedBookings["pending"].length} solicitud{categorizedBookings["pending"].length === 1 ? '' : 'es'} por aprobar
                 </p>
                 <p className="text-white/60 text-xs">Acción urgente requerida</p>
               </div>
-              <ChevronRight className="w-5 h-5 text-muted-foreground flex-shrink-0" />
+              <ChevronRight className="w-5 h-5 text-muted-foreground shrink-0" />
             </button>
           )}
           {unreadCount > 0 && (
@@ -237,7 +237,7 @@ const OwnerHome: React.FC<OwnerHomeProps> = ({ billboards, userId }) => {
               onClick={() => navigate('/messages?from=owner')}
               className="bg-amber-500/10 border border-amber-500/30 rounded-xl p-4 flex items-center gap-3 hover:bg-amber-500/15 transition-colors text-left"
             >
-              <div className="w-10 h-10 rounded-lg bg-amber-500/20 flex items-center justify-center flex-shrink-0">
+              <div className="w-10 h-10 rounded-lg bg-amber-500/20 flex items-center justify-center shrink-0">
                 <MessageSquare className="w-5 h-5 text-amber-400" />
               </div>
               <div className="flex-1 min-w-0">
@@ -246,37 +246,37 @@ const OwnerHome: React.FC<OwnerHomeProps> = ({ billboards, userId }) => {
                 </p>
                 <p className="text-white/60 text-xs">Responde a tus anunciantes</p>
               </div>
-              <ChevronRight className="w-5 h-5 text-muted-foreground flex-shrink-0" />
+              <ChevronRight className="w-5 h-5 text-muted-foreground shrink-0" />
             </button>
           )}
-          {categorizedBookings.expiring.length > 0 && (
+          {categorizedBookings["expiring"].length > 0 && (
             <button
               onClick={() => { setFilter('expiring'); }}
               className="bg-amber-500/10 border border-amber-500/30 rounded-xl p-4 flex items-center gap-3 hover:bg-amber-500/15 transition-colors text-left"
             >
-              <div className="w-10 h-10 rounded-lg bg-amber-500/20 flex items-center justify-center flex-shrink-0">
+              <div className="w-10 h-10 rounded-lg bg-amber-500/20 flex items-center justify-center shrink-0">
                 <Clock className="w-5 h-5 text-amber-400" />
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-white font-semibold text-sm">
-                  {categorizedBookings.expiring.length} reserva{categorizedBookings.expiring.length === 1 ? '' : 's'} por vencer
+                  {categorizedBookings["expiring"].length} reserva{categorizedBookings["expiring"].length === 1 ? '' : 's'} por vencer
                 </p>
                 <p className="text-white/60 text-xs">Próximas a finalizar</p>
               </div>
-              <ChevronRight className="w-5 h-5 text-muted-foreground flex-shrink-0" />
+              <ChevronRight className="w-5 h-5 text-muted-foreground shrink-0" />
             </button>
           )}
         </div>
       )}
 
       {/* Consolidated Pending Requests Block */}
-      {categorizedBookings.pending.length > 0 && (
+      {categorizedBookings["pending"].length > 0 && (
         <div className="bg-yellow-500/5 border border-yellow-500/20 rounded-2xl p-5">
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2">
               <Clock className="w-5 h-5 text-yellow-400" />
               <h2 className="text-white font-semibold">
-                Solicitudes pendientes ({categorizedBookings.pending.length})
+                Solicitudes pendientes ({categorizedBookings["pending"].length})
               </h2>
             </div>
             <Button
@@ -289,13 +289,13 @@ const OwnerHome: React.FC<OwnerHomeProps> = ({ billboards, userId }) => {
             </Button>
           </div>
           <div className="space-y-2">
-            {categorizedBookings.pending.slice(0, 3).map((booking) => (
+            {categorizedBookings["pending"].slice(0, 3).map((booking) => (
               <div
                 key={booking.id}
                 className="bg-card rounded-xl p-3 flex items-center gap-3 cursor-pointer hover:bg-secondary transition-colors"
                 onClick={() => navigate('/owner?tab=reservas')}
               >
-                <div className="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0 bg-muted">
+                <div className="w-10 h-10 rounded-lg overflow-hidden shrink-0 bg-muted">
                   <img
                     src={booking.billboard?.image_url || '/placeholder.svg'}
                     alt={booking.billboard?.title}
@@ -308,7 +308,7 @@ const OwnerHome: React.FC<OwnerHomeProps> = ({ billboards, userId }) => {
                     {booking.profile?.company_name || booking.profile?.full_name || 'Anunciante'}
                   </p>
                 </div>
-                <span className="text-primary text-sm font-semibold flex-shrink-0">
+                <span className="text-primary text-sm font-semibold shrink-0">
                   ${Number(booking.total_price).toLocaleString()}
                 </span>
               </div>
@@ -359,18 +359,18 @@ const OwnerHome: React.FC<OwnerHomeProps> = ({ billboards, userId }) => {
         <div className="flex gap-2 overflow-x-auto pb-2 sm:pb-0 scrollbar-hide">
           {[
             { id: 'all', label: 'Todos' },
-            { id: 'today', label: 'Hoy', count: categorizedBookings.today.length },
-            { id: 'upcoming', label: 'Próximos', count: categorizedBookings.upcoming.length },
-            { id: 'expiring', label: 'Por vencer', count: categorizedBookings.expiring.length },
-            { id: 'pending', label: 'Pendientes', count: categorizedBookings.pending.length },
-            { id: 'cancelled', label: 'Canceladas', count: categorizedBookings.cancelled.length },
+            { id: 'today', label: 'Hoy', count: categorizedBookings["today"].length },
+            { id: 'upcoming', label: 'Próximos', count: categorizedBookings["upcoming"].length },
+            { id: 'expiring', label: 'Por vencer', count: categorizedBookings["expiring"].length },
+            { id: 'pending', label: 'Pendientes', count: categorizedBookings["pending"].length },
+            { id: 'cancelled', label: 'Canceladas', count: categorizedBookings["cancelled"].length },
           ].map((f) => (
             <Button
               key={f.id}
               variant={filter === f.id ? 'default' : 'outline'}
               size="sm"
               onClick={() => setFilter(f.id as FilterType)}
-              className={`whitespace-nowrap flex-shrink-0 ${filter === f.id 
+              className={`whitespace-nowrap shrink-0 ${filter === f.id 
                 ? 'bg-white text-background' 
                 : 'border-white/20 text-white/70 hover:text-white hover:bg-white/10'
               }`}
@@ -425,7 +425,7 @@ const OwnerHome: React.FC<OwnerHomeProps> = ({ billboards, userId }) => {
                 onClick={() => navigate(`/owner?tab=reservas`)}
               >
                 <div className="flex items-center gap-4">
-                  <div className="w-16 h-16 rounded-lg overflow-hidden flex-shrink-0">
+                  <div className="w-16 h-16 rounded-lg overflow-hidden shrink-0">
                     <img 
                       src={booking.billboard?.image_url || '/placeholder.svg'} 
                       alt={booking.billboard?.title}
@@ -484,7 +484,7 @@ const OwnerHome: React.FC<OwnerHomeProps> = ({ billboards, userId }) => {
                     )}
                   </div>
                   
-                  <div className="text-right flex-shrink-0">
+                  <div className="text-right shrink-0">
                     <p className="text-primary font-bold">
                       ${Number(booking.total_price).toLocaleString()}
                     </p>

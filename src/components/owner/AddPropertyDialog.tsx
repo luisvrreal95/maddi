@@ -21,7 +21,7 @@ import { useMapboxToken } from '@/contexts/MapboxTokenContext';
 interface AddPropertyDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  billboard?: Billboard | null;
+  billboard?: Billboard | null | undefined;
   onSave: () => void;
 }
 
@@ -82,7 +82,7 @@ const AddPropertyDialog: React.FC<AddPropertyDialogProps> = ({
   const [addressSuggestions, setAddressSuggestions] = useState<LocationSuggestion[]>([]);
   const [showAddressSuggestions, setShowAddressSuggestions] = useState(false);
   const [isLoadingSuggestions, setIsLoadingSuggestions] = useState(false);
-  const debounceRef = useRef<ReturnType<typeof setTimeout>>();
+  const debounceRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const addressInputRef = useRef<HTMLInputElement>(null);
   const isUserTypingRef = useRef(false);
   const sessionTokenRef = useRef<string>(crypto.randomUUID());
@@ -432,7 +432,7 @@ const AddPropertyDialog: React.FC<AddPropertyDialogProps> = ({
     } else {
       const parts = suggestion.place_name.split(', ');
       if (parts.length >= 2) {
-        setCity(parts[parts.length - 3] || parts[0]);
+        setCity(parts[parts.length - 3] || parts[0] || '');
         setState(parts[parts.length - 2] || '');
       }
     }
@@ -592,14 +592,14 @@ const AddPropertyDialog: React.FC<AddPropertyDialogProps> = ({
   };
 
   const handleRemoveImage = async (index: number) => {
-    const urlToRemove = imageUrls[index];
+    const urlToRemove = imageUrls[index] ?? '';
     
     // Try to delete from storage
     try {
       const url = new URL(urlToRemove);
       const pathParts = url.pathname.split('/billboard-images/');
       if (pathParts.length > 1) {
-        const filePath = decodeURIComponent(pathParts[1]);
+        const filePath = decodeURIComponent(pathParts[1] ?? '');
         await supabase.storage.from('billboard-images').remove([filePath]);
       }
     } catch (error) {
@@ -628,7 +628,7 @@ const AddPropertyDialog: React.FC<AddPropertyDialogProps> = ({
         height_m: parseFloat(height),
         width_m: parseFloat(width),
         is_available: availability === 'immediate',
-        owner_id: user?.id,
+        owner_id: user?.id ?? '',
         latitude,
         longitude,
         billboard_type: billboardType,
@@ -702,7 +702,7 @@ const AddPropertyDialog: React.FC<AddPropertyDialogProps> = ({
   };
 
   const getPlaceTypeLabel = (types: string[]) => {
-    const type = types[0];
+    const type = types[0] ?? '';
     const labels: Record<string, string> = {
       country: 'País',
       region: 'Estado',
@@ -720,7 +720,7 @@ const AddPropertyDialog: React.FC<AddPropertyDialogProps> = ({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="bg-card border-white/10 text-white max-w-2xl p-0 gap-0 overflow-hidden h-[90vh] flex flex-col">
         {/* Header with Step Indicator */}
-        <div className="flex items-center justify-between p-6 pb-4 border-b border-white/10 flex-shrink-0">
+        <div className="flex items-center justify-between p-6 pb-4 border-b border-white/10 shrink-0">
           <div className="flex items-center gap-3">
             {step === 2 && (
               <button onClick={handleBack} className="text-white hover:text-primary transition-colors">
@@ -747,7 +747,7 @@ const AddPropertyDialog: React.FC<AddPropertyDialogProps> = ({
           >
             {/* Contexto inicial solo para nuevas propiedades */}
             {!billboard && (
-              <div className="px-6 pt-4 flex-shrink-0">
+              <div className="px-6 pt-4 shrink-0">
                 <div className="bg-primary/10 border border-primary/20 rounded-xl p-4">
                   <p className="text-white/80 text-sm">
                     ✨ Completa estos pasos para publicar tu espectacular y comenzar a recibir contactos de anunciantes.
@@ -792,7 +792,7 @@ const AddPropertyDialog: React.FC<AddPropertyDialogProps> = ({
                     if (e.target.value.length <= 800) setDescription(e.target.value);
                   }}
                   rows={3}
-                  className="mt-1 w-full rounded-md bg-muted border border-white/10 text-white placeholder:text-muted-foreground px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none"
+                  className="mt-1 w-full rounded-md bg-muted border border-white/10 text-white placeholder:text-muted-foreground px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-primary/30 resize-none"
                   placeholder="Describe tu espectacular: ubicación estratégica, visibilidad, tráfico..."
                 />
               </div>
@@ -832,12 +832,12 @@ const AddPropertyDialog: React.FC<AddPropertyDialogProps> = ({
                         onClick={() => handleSelectAddress(suggestion)}
                         className="w-full px-4 py-3 flex items-start gap-3 text-left hover:bg-white/5 transition-colors"
                       >
-                        <MapPin className="w-4 h-4 mt-0.5 text-primary flex-shrink-0" />
+                        <MapPin className="w-4 h-4 mt-0.5 text-primary shrink-0" />
                         <div className="flex-1 min-w-0">
                           <p className="font-medium text-white truncate">{suggestion.text}</p>
                           <p className="text-sm text-white/50 truncate">{suggestion.place_name}</p>
                         </div>
-                        <span className="text-xs text-muted-foreground bg-white/5 px-2 py-1 rounded-full flex-shrink-0">
+                        <span className="text-xs text-muted-foreground bg-white/5 px-2 py-1 rounded-full shrink-0">
                           {getPlaceTypeLabel(suggestion.place_type)}
                         </span>
                       </button>
@@ -1003,7 +1003,7 @@ const AddPropertyDialog: React.FC<AddPropertyDialogProps> = ({
             </div>
 
             {/* Fixed Footer Buttons - Step 1 */}
-            <div className="flex gap-3 px-6 py-4 border-t border-white/10 bg-card flex-shrink-0">
+            <div className="flex gap-3 px-6 py-4 border-t border-white/10 bg-card shrink-0">
               <Button
                 variant="outline"
                 onClick={() => onOpenChange(false)}

@@ -1,11 +1,11 @@
 import React from 'react';
 import { X, MapPin, GitCompare } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 
 interface TrafficData {
-  currentSpeed?: number;
-  freeFlowSpeed?: number;
-  confidence?: number;
+  currentSpeed?: number | undefined;
+  freeFlowSpeed?: number | undefined;
+  confidence?: number | undefined;
 }
 
 interface CategoryDistribution {
@@ -16,18 +16,18 @@ interface CategoryDistribution {
 
 
 interface INEGIData {
-  socioeconomicLevel?: string;
-  nearbyBusinessesCount?: number;
-  dominantSector?: string;
-  businessSectors?: Record<string, number>;
-  audienceProfile?: string;
-  commercialEnvironment?: string;
+  socioeconomicLevel?: string | undefined;
+  nearbyBusinessesCount?: number | undefined;
+  dominantSector?: string | undefined;
+  businessSectors?: Record<string, number> | undefined;
+  audienceProfile?: string | undefined;
+  commercialEnvironment?: string | undefined;
   rawDenueData?: {
-    distribution?: CategoryDistribution[];
-    known_brands?: string[];
-    interpretation?: string;
-    zone_type?: 'mixed' | 'specialized' | 'limited';
-  };
+    distribution?: CategoryDistribution[] | undefined;
+    known_brands?: string[] | undefined;
+    interpretation?: string | undefined;
+    zone_type?: 'mixed' | 'specialized' | 'limited' | undefined;
+  } | undefined;
 }
 
 interface MaddiScorePopupProps {
@@ -37,23 +37,23 @@ interface MaddiScorePopupProps {
     address: string;
     city: string;
     price_per_month: number;
-    image_url?: string;
-    daily_impressions?: number;
-    billboard_type?: string;
-    size?: string;
-    peak_hours?: string;
-    availability?: string;
+    image_url?: string | undefined;
+    daily_impressions?: number | undefined;
+    billboard_type?: string | undefined;
+    size?: string | undefined;
+    peak_hours?: string | undefined;
+    availability?: string | undefined;
   };
-  faces?: Array<{ id: string; label: string }>;
-  activeFaceId?: string;
-  onFaceChange?: (id: string) => void;
-  trafficData?: TrafficData;
-  inegiData?: INEGIData;
-  isLoadingTraffic?: boolean;
-  isLoadingInegi?: boolean;
+  faces?: Array<{ id: string; label: string }> | undefined;
+  activeFaceId?: string | undefined;
+  onFaceChange?: ((id: string) => void) | undefined;
+  trafficData?: TrafficData | undefined;
+  inegiData?: INEGIData | undefined;
+  isLoadingTraffic?: boolean | undefined;
+  isLoadingInegi?: boolean | undefined;
   onClose: () => void;
-  onCompare?: (id: string) => void;
-  isSelected?: boolean;
+  onCompare?: ((id: string) => void) | undefined;
+  isSelected?: boolean | undefined;
 }
 
 /** Costo por 1,000 vistas (mensual: vistas/día × 30). null si falta algún dato. */
@@ -70,14 +70,14 @@ const MaddiScorePopup: React.FC<MaddiScorePopupProps> = ({ property, onClose, on
   return (
     <div className="flex w-[460px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-border bg-card shadow-2xl">
       {/* Photo */}
-      <div className="relative w-[140px] flex-shrink-0 bg-secondary">
+      <div className="relative w-[140px] shrink-0 bg-secondary">
         {property.image_url ? (
           <img src={property.image_url} alt={property.title} className="h-full w-full object-cover" />
         ) : (
           <div className="flex h-full w-full items-center justify-center"><MapPin className="h-6 w-6 text-muted-foreground" /></div>
         )}
         {size && (
-          <span className="absolute left-2 top-2 rounded-full bg-card/95 px-2.5 py-1 text-[10.5px] font-semibold text-foreground shadow-sm">{size}</span>
+          <span className="absolute left-2 top-2 rounded-full bg-card/95 px-2.5 py-1 text-[10.5px] font-semibold text-foreground shadow-xs">{size}</span>
         )}
       </div>
 

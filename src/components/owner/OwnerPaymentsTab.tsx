@@ -18,13 +18,13 @@ interface Row {
   total_price: number;
   status: string;
   payment_status: string;
-  payout_status?: string;
-  payout_released_at?: string | null;
+  payout_status?: string | undefined;
+  payout_released_at?: string | null | undefined;
   platform_fee: number | null;
   owner_payout: number | null;
   payment_expires_at: string | null;
   created_at: string;
-  updated_at?: string | null;
+  updated_at?: string | null | undefined;
 }
 
 type Kind = 'held' | 'validating' | 'captured' | 'released';

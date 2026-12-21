@@ -15,7 +15,7 @@ interface BillboardSelectorProps {
   billboards: Billboard[];
   selectedId: string | null;
   onSelect: (billboard: Billboard) => void;
-  isLoading?: boolean;
+  isLoading?: boolean | undefined;
 }
 
 const BillboardSelector: React.FC<BillboardSelectorProps> = ({
@@ -56,7 +56,7 @@ const BillboardSelector: React.FC<BillboardSelectorProps> = ({
           <SelectValue placeholder="Selecciona un espectacular">
             {selectedBillboard && (
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-md overflow-hidden flex-shrink-0">
+                <div className="w-8 h-8 rounded-md overflow-hidden shrink-0">
                   <img
                     src={selectedBillboard.image_url || '/placeholder.svg'}
                     alt={selectedBillboard.title}
@@ -79,7 +79,7 @@ const BillboardSelector: React.FC<BillboardSelectorProps> = ({
               className="text-white hover:bg-white/10 cursor-pointer focus:bg-white/10 focus:text-white"
             >
               <div className="flex items-center gap-3 py-1">
-                <div className="w-10 h-10 rounded-md overflow-hidden flex-shrink-0">
+                <div className="w-10 h-10 rounded-md overflow-hidden shrink-0">
                   <img
                     src={billboard.image_url || '/placeholder.svg'}
                     alt={billboard.title}

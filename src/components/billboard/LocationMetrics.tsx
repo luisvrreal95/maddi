@@ -4,13 +4,13 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 
 interface LocationMetricsProps {
-  dailyImpressions?: number | null;
-  nearbyBusinessesCount?: number | null;
-  socioeconomicLevel?: string | null;
-  dominantSector?: string | null;
-  commercialEnvironment?: string | null;
-  isLoadingTraffic?: boolean;
-  isLoadingInegi?: boolean;
+  dailyImpressions?: number | null | undefined;
+  nearbyBusinessesCount?: number | null | undefined;
+  socioeconomicLevel?: string | null | undefined;
+  dominantSector?: string | null | undefined;
+  commercialEnvironment?: string | null | undefined;
+  isLoadingTraffic?: boolean | undefined;
+  isLoadingInegi?: boolean | undefined;
 }
 
 function getTrafficLabel(impressions?: number | null): { label: string; color: string } {
@@ -160,7 +160,7 @@ const LocationMetrics: React.FC<LocationMetricsProps> = ({
         <div className="bg-muted/50 rounded-lg p-4 space-y-2">
           {dominantSector && (
             <div className="flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-muted-foreground flex-shrink-0" />
+              <TrendingUp className="w-4 h-4 text-muted-foreground shrink-0" />
               <span className="text-sm">
                 <strong className="text-foreground">Sector dominante:</strong>{' '}
                 <span className="text-muted-foreground">{dominantSector}</span>
@@ -169,7 +169,7 @@ const LocationMetrics: React.FC<LocationMetricsProps> = ({
           )}
           {commercialEnvironment && (
             <div className="flex items-center gap-2">
-              <Users className="w-4 h-4 text-muted-foreground flex-shrink-0" />
+              <Users className="w-4 h-4 text-muted-foreground shrink-0" />
               <span className="text-sm text-muted-foreground">{commercialEnvironment}</span>
             </div>
           )}

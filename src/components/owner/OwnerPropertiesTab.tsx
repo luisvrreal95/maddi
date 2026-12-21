@@ -53,12 +53,12 @@ const OwnerPropertiesTab: React.FC<Props> = (p) => {
     p.billboards.forEach((b) => {
       const k = structureKey(b);
       if (!m[k]) { m[k] = []; order.push(k); }
-      m[k].push(b);
+      (m[k] ??= []).push(b);
     });
     return order.map((k) => {
-      const faces = m[k].slice().sort((a, b) => (a.face_label || '').localeCompare(b.face_label || '') || a.created_at.localeCompare(b.created_at));
+      const faces = (m[k] ?? []).slice().sort((a, b) => (a.face_label || '').localeCompare(b.face_label || '') || a.created_at.localeCompare(b.created_at));
       const f = faces[0];
-      return { key: k, title: f.title, address: f.address, city: f.city, faces };
+      return { key: k, title: f?.title ?? '', address: f?.address ?? '', city: f?.city ?? '', faces };
     });
   }, [p.billboards]);
 
@@ -78,7 +78,7 @@ const OwnerPropertiesTab: React.FC<Props> = (p) => {
       return true;
     });
     if (sort === 'name') list.sort((a, b) => a.title.localeCompare(b.title));
-    if (sort === 'price') list.sort((a, b) => Number(b.faces[0].price_per_month) - Number(a.faces[0].price_per_month));
+    if (sort === 'price') list.sort((a, b) => Number(b.faces[0]?.price_per_month) - Number(a.faces[0]?.price_per_month));
     return list;
   }, [structures, q, city, status, sort, p.bookings]);
 

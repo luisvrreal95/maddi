@@ -3,7 +3,7 @@
  * This avoids timezone issues when comparing dates.
  */
 export function parseDateOnlyStart(dateStr: string): Date {
-  const [year, month, day] = dateStr.split('-').map(Number);
+  const [year = 0, month = 1, day = 1] = dateStr.split('-').map(Number);
   return new Date(year, month - 1, day, 0, 0, 0, 0);
 }
 
@@ -12,7 +12,7 @@ export function parseDateOnlyStart(dateStr: string): Date {
  * This avoids timezone issues when comparing dates.
  */
 export function parseDateOnlyEnd(dateStr: string): Date {
-  const [year, month, day] = dateStr.split('-').map(Number);
+  const [year = 0, month = 1, day = 1] = dateStr.split('-').map(Number);
   return new Date(year, month - 1, day, 23, 59, 59, 999);
 }
 

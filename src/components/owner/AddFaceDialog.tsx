@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Switch } from '@/components/ui/switch';
 import { supabase } from '@/integrations/supabase/client';
+import type { TablesInsert, TablesUpdate } from '@/integrations/supabase/types';
 import { useAuth } from '@/hooks/useAuth';
 import { useMapboxToken } from '@/contexts/MapboxTokenContext';
 import { toast } from 'sonner';
@@ -63,7 +64,7 @@ const AddFaceDialog: React.FC<AddFaceDialogProps> = ({ open, onOpenChange, faces
   if (!source) return null;
 
   const f = getFacing(facing);
-  const effectiveFirst = getFacing(first.facing);
+  const effectiveFirst = getFacing(first?.facing);
   const priceNum = Number(price.replace(/[^0-9.]/g, ''));
   const canSave = !!facing && !!photo && priceNum > 0 && (copySpecs || (Number(w) > 0 && Number(h) > 0)) && !saving;
 
@@ -79,12 +80,12 @@ const AddFaceDialog: React.FC<AddFaceDialogProps> = ({ open, onOpenChange, faces
 
       // La estructura necesita un structure_id compartido
       const structureId = source.structure_id || crypto.randomUUID();
-      if (!source.structure_id || !first.face_label || needsFirstFacing) {
+      if (!source.structure_id || !first?.face_label || needsFirstFacing) {
         const patch: Record<string, string> = {};
-        if (!source.structure_id) patch.structure_id = structureId;
-        if (!first.face_label) patch.face_label = 'A';
-        if (needsFirstFacing && getFacing(facing)) patch.facing = getFacing(facing)!.opposite;
-        const { error: e1 } = await supabase.from('billboards').update(patch).eq('id', source.id);
+        if (!source.structure_id) patch["structure_id"] = structureId;
+        if (!first?.face_label) patch["face_label"] = 'A';
+        if (needsFirstFacing && getFacing(facing)) patch["facing"] = getFacing(facing)!.opposite;
+        const { error: e1 } = await supabase.from('billboards').update(patch as TablesUpdate<'billboards'>).eq('id', source.id);
         if (e1) throw e1;
       }
 
@@ -116,7 +117,7 @@ const AddFaceDialog: React.FC<AddFaceDialogProps> = ({ open, onOpenChange, faces
         structure_id: structureId,
         face_label: label.replace('Cara ', ''),
         facing,
-      });
+      } as TablesInsert<'billboards'>);
       if (error) throw error;
       toast.success(`${label} publicada`);
       onSaved();

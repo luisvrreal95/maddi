@@ -1,5 +1,5 @@
 import React from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from '@/lib/router-compat';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { MessageSquare } from 'lucide-react';
@@ -9,7 +9,7 @@ import { toast } from 'sonner';
 interface StartChatButtonProps {
   billboardId: string;
   ownerId: string;
-  className?: string;
+  className?: string | undefined;
 }
 
 const StartChatButton: React.FC<StartChatButtonProps> = ({ 

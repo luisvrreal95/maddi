@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 
 interface SearchFormProps {
-  onSearch?: (query: string) => void;
+  onSearch?: ((query: string) => void) | undefined;
 }
 
 const SearchForm: React.FC<SearchFormProps> = ({ onSearch }) => {
@@ -48,7 +48,7 @@ const SearchForm: React.FC<SearchFormProps> = ({ onSearch }) => {
             value={displayText}
             onChange={(e) => setSearchQuery(e.target.value)}
             onFocus={handleFocus}
-            className="w-full text-white text-xl leading-[1.4] bg-transparent border-none outline-none max-md:text-lg max-sm:text-base placeholder:text-white/70"
+            className="w-full text-white text-xl leading-[1.4] bg-transparent border-none outline-hidden max-md:text-lg max-sm:text-base placeholder:text-white/70"
             placeholder={placeholderText}
           />
         </div>

@@ -6,7 +6,7 @@ import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import { FaceStatus, StatusChip } from './OwnerStructureCard';
 
-export interface ShareItem { id: string; title: string; label: string; status: FaceStatus; price: number; until?: Date }
+export interface ShareItem { id: string; title: string; label: string; status: FaceStatus; price: number; until?: Date | undefined }
 
 interface Props {
   open: boolean;
@@ -14,7 +14,7 @@ interface Props {
   userId: string;
   items: ShareItem[];
   /** Caras ya marcadas en la Lista (si hay, empieza en modo personalizado) */
-  preselected?: string[];
+  preselected?: string[] | undefined;
 }
 
 type Mode = 'all' | 'free' | 'custom';

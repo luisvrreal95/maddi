@@ -12,7 +12,7 @@ import 'mapbox-gl/dist/mapbox-gl.css';
 import CampaignMetrics from './CampaignMetrics';
 import CampaignZoneProfile from './CampaignZoneProfile';
 import CampaignTrendChart from './CampaignTrendChart';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { parseDateOnlyStart, parseDateOnlyEnd, getTodayStart } from '@/lib/dateUtils';
 import { toast } from 'sonner';
 import { parseDesignPaths, resolveDesignImageUrls } from '@/lib/designImageUtils';
@@ -54,11 +54,11 @@ interface CampaignDetailProps {
     end_date: string;
     total_price: number;
     status: string;
-    ad_design_url?: string | null;
-    notes?: string | null;
+    ad_design_url?: string | null | undefined;
+    notes?: string | null | undefined;
   };
   onBack: () => void;
-  onRefresh?: () => void;
+  onRefresh?: (() => void) | undefined;
 }
 
 const CampaignDetail: React.FC<CampaignDetailProps> = ({ booking, onBack, onRefresh }) => {

@@ -4,10 +4,10 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 
 interface NearbyBrandsProps {
-  knownBrands?: string[];
-  shoppingCenters?: string[];
-  topBusinesses?: Array<{ name: string; category: string; size?: string }>;
-  totalBusinesses?: number;
+  knownBrands?: string[] | undefined;
+  shoppingCenters?: string[] | undefined;
+  topBusinesses?: Array<{ name: string; category: string; size?: string }> | undefined;
+  totalBusinesses?: number | undefined;
 }
 
 // Brand icon colors for visual distinction
@@ -117,7 +117,7 @@ const NearbyBrands: React.FC<NearbyBrandsProps> = ({
           <div className="space-y-1.5">
             {topBusinesses.slice(0, 5).map((business, idx) => (
               <div key={idx} className="flex items-center gap-2 text-sm">
-                <MapPin className="w-3 h-3 text-muted-foreground flex-shrink-0" />
+                <MapPin className="w-3 h-3 text-muted-foreground shrink-0" />
                 <span className="text-foreground truncate">{business.name}</span>
                 <span className="text-xs text-muted-foreground">({business.category})</span>
               </div>

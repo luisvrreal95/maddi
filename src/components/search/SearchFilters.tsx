@@ -11,7 +11,7 @@ interface FilterProps {
   options: FilterOption[];
   selectedValues: string[];
   onSelect: (values: string[]) => void;
-  multiSelect?: boolean;
+  multiSelect?: boolean | undefined;
 }
 
 const FilterDropdown: React.FC<FilterProps> = ({
@@ -114,13 +114,13 @@ export interface POICategories {
 interface SearchFiltersProps {
   onFiltersChange: (filters: Record<string, string[]>) => void;
   // Map layer props
-  mapLayers?: MapLayers;
-  poiCategories?: POICategories;
-  trafficHour?: number;
-  onMapLayerChange?: (layer: keyof MapLayers, enabled: boolean) => void;
-  onPOICategoryChange?: (category: keyof POICategories, enabled: boolean) => void;
-  onTrafficHourChange?: (hour: number) => void;
-  isLoadingLayers?: boolean;
+  mapLayers?: MapLayers | undefined;
+  poiCategories?: POICategories | undefined;
+  trafficHour?: number | undefined;
+  onMapLayerChange?: ((layer: keyof MapLayers, enabled: boolean) => void) | undefined;
+  onPOICategoryChange?: ((category: keyof POICategories, enabled: boolean) => void) | undefined;
+  onTrafficHourChange?: ((hour: number) => void) | undefined;
+  isLoadingLayers?: boolean | undefined;
 }
 
 const SearchFilters: React.FC<SearchFiltersProps> = ({ 
@@ -182,7 +182,7 @@ const SearchFilters: React.FC<SearchFiltersProps> = ({
           { label: 'Premium ($25,000-$50,000)', value: 'premium' },
           { label: 'Exclusivo (+$50,000)', value: 'exclusive' },
         ]}
-        selectedValues={filters.priceRange}
+        selectedValues={filters["priceRange"] ?? []}
         onSelect={(values) => updateFilter('priceRange', values)}
         multiSelect
       />
@@ -194,7 +194,7 @@ const SearchFilters: React.FC<SearchFiltersProps> = ({
           { label: 'Medio (15,000-30,000)', value: 'medium' },
           { label: 'Bajo (-15,000)', value: 'low' },
         ]}
-        selectedValues={filters.traffic}
+        selectedValues={filters["traffic"] ?? []}
         onSelect={(values) => updateFilter('traffic', values)}
         multiSelect
       />
@@ -206,7 +206,7 @@ const SearchFilters: React.FC<SearchFiltersProps> = ({
           { label: 'Mediano (20-50m²)', value: 'medium' },
           { label: 'Grande (+50m²)', value: 'large' },
         ]}
-        selectedValues={filters.size}
+        selectedValues={filters["size"] ?? []}
         onSelect={(values) => updateFilter('size', values)}
         multiSelect
       />
@@ -234,7 +234,7 @@ const SearchFilters: React.FC<SearchFiltersProps> = ({
           { label: 'Puente', value: 'bridge' },
           { label: 'Digital', value: 'digital' },
         ]}
-        selectedValues={filters.billboardType}
+        selectedValues={filters["billboardType"] ?? []}
         onSelect={(values) => updateFilter('billboardType', values)}
         multiSelect
       />
@@ -247,7 +247,7 @@ const SearchFilters: React.FC<SearchFiltersProps> = ({
           { label: 'Tradicional', value: 'traditional' },
           { label: 'Sin iluminación', value: 'none' },
         ]}
-        selectedValues={filters.illumination}
+        selectedValues={filters["illumination"] ?? []}
         onSelect={(values) => updateFilter('illumination', values)}
         multiSelect
       />
@@ -259,7 +259,7 @@ const SearchFilters: React.FC<SearchFiltersProps> = ({
           { label: 'Precio: Mayor a Menor', value: 'price_desc' },
           { label: 'Más visitas', value: 'views_desc' },
         ]}
-        selectedValues={filters.order}
+        selectedValues={filters["order"] ?? []}
         onSelect={(values) => updateFilter('order', values)}
       />
 

@@ -3,8 +3,8 @@ import { cn } from '@/lib/utils';
 
 interface RevealProps {
   children: React.ReactNode;
-  delay?: number;
-  className?: string;
+  delay?: number | undefined;
+  className?: string | undefined;
 }
 
 /** Fades + lifts its children into view the first time they enter the viewport. */
@@ -22,7 +22,7 @@ const Reveal: React.FC<RevealProps> = ({ children, delay = 0, className }) => {
     }
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        if (entry?.isIntersecting) {
           setVisible(true);
           io.disconnect();
         }

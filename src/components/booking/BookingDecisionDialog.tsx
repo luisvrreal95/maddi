@@ -19,11 +19,11 @@ export interface DecisionBooking {
   start_date: string;
   end_date: string;
   total_price: number;
-  stripe_payment_intent_id?: string | null;
-  platform_fee?: number | null;
-  owner_payout?: number | null;
-  billboard?: { title: string } | null;
-  profile?: { full_name?: string | null; company_name?: string | null } | null;
+  stripe_payment_intent_id?: string | null | undefined;
+  platform_fee?: number | null | undefined;
+  owner_payout?: number | null | undefined;
+  billboard?: { title: string } | null | undefined;
+  profile?: { full_name?: string | null; company_name?: string | null } | null | undefined;
 }
 
 export const bookingFees = (b: DecisionBooking) => {
@@ -120,7 +120,7 @@ const BookingDecisionDialog: React.FC<Props> = ({ booking, mode, onClose, onDone
             data: {
               billboardTitle: title, startDate: new Date(booking.start_date).toLocaleDateString('es-MX'),
               endDate: new Date(booking.end_date).toLocaleDateString('es-MX'), totalPrice: booking.total_price,
-              ownerName: user?.user_metadata?.full_name || 'Propietario',
+              ownerName: user?.user_metadata?.["full_name"] || 'Propietario',
             },
           },
         });
@@ -129,7 +129,7 @@ const BookingDecisionDialog: React.FC<Props> = ({ booking, mode, onClose, onDone
         try {
           await supabase.functions.invoke('send-notification-email', {
             body: {
-              type: 'evidence_request', recipientName: user?.user_metadata?.full_name || 'Propietario',
+              type: 'evidence_request', recipientName: user?.user_metadata?.["full_name"] || 'Propietario',
               userId: user.id, entityId: booking.id,
               data: {
                 billboardTitle: title, bookingId: booking.id,

@@ -22,8 +22,8 @@ interface BlockedDate {
 
 interface AvailabilityCalendarProps {
   billboardId: string;
-  isDigital?: boolean;
-  className?: string;
+  isDigital?: boolean | undefined;
+  className?: string | undefined;
   onRangeSelect?: (range: DateRange | undefined) => void;
 }
 

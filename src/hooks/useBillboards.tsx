@@ -24,33 +24,33 @@ export interface Billboard {
   billboard_type: string;
   illumination: string;
   faces: number;
-  structure_id?: string | null;
-  face_label?: string | null;
-  facing?: string | null;
+  structure_id?: string | null | undefined;
+  face_label?: string | null | undefined;
+  facing?: string | null | undefined;
   daily_impressions: number | null;
   price_per_month: number;
   image_url: string | null;
   image_urls: string[] | null;
   is_available: boolean;
   pause_reason: string | null;
-  is_digital?: boolean;
+  is_digital?: boolean | undefined;
   points_of_interest: string[] | null;
   min_campaign_days: number | null;
   min_advance_booking_days: number | null;
   created_at: string;
   updated_at: string;
-  owner?: BillboardOwner;
+  owner?: BillboardOwner | undefined;
 }
 
 export interface BillboardFilters {
-  location?: string;
-  city?: string;
-  state?: string;
-  minPrice?: number;
-  maxPrice?: number;
-  billboardType?: string;
-  illumination?: string;
-  bbox?: [number, number, number, number]; // [minLng, minLat, maxLng, maxLat]
+  location?: string | undefined;
+  city?: string | undefined;
+  state?: string | undefined;
+  minPrice?: number | undefined;
+  maxPrice?: number | undefined;
+  billboardType?: string | undefined;
+  illumination?: string | undefined;
+  bbox?: [number, number, number, number] | undefined; // [minLng, minLat, maxLng, maxLat]
 }
 
 export function useBillboards(filters?: BillboardFilters) {

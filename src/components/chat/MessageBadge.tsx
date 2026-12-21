@@ -1,11 +1,11 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { MessageSquare } from 'lucide-react';
 import { useUnreadMessages } from '@/hooks/useUnreadMessages';
 import { cn } from '@/lib/utils';
 
 interface MessageBadgeProps {
-  className?: string;
+  className?: string | undefined;
 }
 
 const MessageBadge: React.FC<MessageBadgeProps> = ({ className }) => {

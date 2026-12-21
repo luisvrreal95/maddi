@@ -143,7 +143,7 @@ const AdminCharts = () => {
           Object.entries(statusCount).map(([status, value]) => ({
             name: statusLabels[status] || status,
             value,
-            color: STATUS_COLORS[status] || COLORS[0]
+            color: STATUS_COLORS[status] || COLORS[0] || ''
           }))
         );
 

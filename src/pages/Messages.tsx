@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useSearchParams, Link, useNavigate } from 'react-router-dom';
+import { useSearchParams, Link, useNavigate } from '@/lib/router-compat';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { MessageSquare, Send, User, Search, Check, CheckCheck, MoreVertical, Trash2, Mail, MailOpen, Pin, MapPin, ExternalLink, ArrowLeft, CalendarDays, CreditCard, ShieldCheck, ChevronDown } from 'lucide-react';
@@ -38,24 +38,24 @@ interface Conversation {
   business_id: string;
   owner_id: string;
   last_message_at: string;
-  is_pinned?: boolean;
-  is_manually_unread?: boolean;
+  is_pinned?: boolean | undefined;
+  is_manually_unread?: boolean | undefined;
   billboard?: {
     title: string;
     image_url: string | null;
-    price_per_month?: number;
-    city?: string;
-    state?: string;
-  };
+    price_per_month?: number | undefined;
+    city?: string | undefined;
+    state?: string | undefined;
+  } | undefined;
   other_user?: {
     full_name: string;
-  };
+  } | undefined;
   last_message?: {
     content: string;
     sender_id: string;
     is_read: boolean;
-  };
-  unread_count?: number;
+  } | undefined;
+  unread_count?: number | undefined;
 }
 
 interface ConvBooking {
@@ -66,11 +66,11 @@ interface ConvBooking {
   end_date: string;
   total_price: number;
   status: string;
-  payment_status?: string | null;
-  stripe_payment_intent_id?: string | null;
-  platform_fee?: number | null;
-  owner_payout?: number | null;
-  payment_expires_at?: string | null;
+  payment_status?: string | null | undefined;
+  stripe_payment_intent_id?: string | null | undefined;
+  platform_fee?: number | null | undefined;
+  owner_payout?: number | null | undefined;
+  payment_expires_at?: string | null | undefined;
   created_at: string;
 }
 
@@ -141,6 +141,7 @@ const Messages: React.FC = () => {
         supabase.removeChannel(channel);
       };
     }
+    return undefined;
   }, [selectedConversation, user]);
 
   useEffect(() => {
@@ -195,7 +196,7 @@ const Messages: React.FC = () => {
           return {
             ...conv,
             other_user: profile || { full_name: 'Usuario' },
-            last_message: lastMessage || null,
+            last_message: lastMessage || undefined,
             unread_count: unreadCount || 0
           };
         })
@@ -354,7 +355,7 @@ const Messages: React.FC = () => {
         userId: recipientId,
         entityId: selectedConversation.id,
         data: {
-          senderName: user.user_metadata?.full_name || 'Usuario',
+          senderName: user.user_metadata?.["full_name"] || 'Usuario',
           messagePreview: preview,
           billboardTitle: selectedConversation.billboard?.title || '',
           conversationId: selectedConversation.id,
@@ -422,9 +423,9 @@ const Messages: React.FC = () => {
           <p className="text-muted-foreground text-xs mb-2">Conversación sobre:</p>
           <Link to={`/billboard/${selectedConversation.billboard_id}`} className="flex gap-3">
             {selectedConversation.billboard.image_url ? (
-              <img src={selectedConversation.billboard.image_url} alt="" className="w-20 h-20 rounded-xl object-cover flex-shrink-0" />
+              <img src={selectedConversation.billboard.image_url} alt="" className="w-20 h-20 rounded-xl object-cover shrink-0" />
             ) : (
-              <div className="w-20 h-20 rounded-xl bg-secondary flex items-center justify-center flex-shrink-0"><MapPin className="w-8 h-8 text-muted-foreground" /></div>
+              <div className="w-20 h-20 rounded-xl bg-secondary flex items-center justify-center shrink-0"><MapPin className="w-8 h-8 text-muted-foreground" /></div>
             )}
             <div className="min-w-0">
               <h4 className="font-semibold truncate">{selectedConversation.billboard.title}</h4>
@@ -440,7 +441,7 @@ const Messages: React.FC = () => {
         const isMine = msg.sender_id === user?.id;
         const isLastInGroup = idx === messages.length - 1 || messages[idx + 1]?.sender_id !== msg.sender_id;
         const dayKey = (m: Message) => new Date(m.created_at).toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' });
-        const showDate = idx === 0 || dayKey(msg) !== dayKey(messages[idx - 1]);
+        const showDate = idx === 0 || dayKey(msg) !== dayKey(messages[idx - 1] ?? msg);
 
         let meta: { bookingId: string; billboardTitle: string; startDate: string; endDate: string; totalPrice: number } | null = null;
         if (msg.content.startsWith('__SYSTEM_BOOKING__')) {
@@ -588,7 +589,7 @@ const Messages: React.FC = () => {
   // ---------- Lista de conversaciones ----------
   const listColumn = (
     <div className="flex flex-col min-h-0 h-full bg-background">
-      <div className="p-4 pb-3 space-y-3 flex-shrink-0">
+      <div className="p-4 pb-3 space-y-3 shrink-0">
         <h2 className="text-2xl font-bold tracking-tight">Mensajes</h2>
         <div className="relative">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
@@ -621,14 +622,14 @@ const Messages: React.FC = () => {
               return (
                 <div key={conv.id} className={`relative group rounded-2xl transition-colors ${active ? 'bg-muted' : 'hover:bg-muted/60'}`}>
                   <button onClick={() => setSelectedConversation(conv)} className="w-full p-3 text-left flex gap-3">
-                    <div className="relative w-12 h-12 rounded-xl bg-muted flex-shrink-0 overflow-hidden flex items-center justify-center">
+                    <div className="relative w-12 h-12 rounded-xl bg-muted shrink-0 overflow-hidden flex items-center justify-center">
                       {conv.billboard?.image_url ? <img src={conv.billboard.image_url} alt="" className="w-full h-full object-cover" /> : <User className="w-5 h-5 text-muted-foreground" />}
                       {conv.is_pinned && <div className="absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-foreground flex items-center justify-center"><Pin className="w-2.5 h-2.5 text-background" /></div>}
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between gap-2">
                         <p className={`truncate text-sm ${hasUnread ? 'font-bold' : 'font-medium'}`}>{conv.other_user?.full_name}</p>
-                        <span className="text-[11px] text-muted-foreground flex-shrink-0">{format(new Date(conv.last_message_at), 'd MMM', { locale: es })}</span>
+                        <span className="text-[11px] text-muted-foreground shrink-0">{format(new Date(conv.last_message_at), 'd MMM', { locale: es })}</span>
                       </div>
                       <p className="text-xs text-muted-foreground truncate">{conv.billboard?.title}</p>
                       <div className="flex items-center gap-2 mt-1">
@@ -665,7 +666,7 @@ const Messages: React.FC = () => {
   );
 
   const chatHeader = selectedConversation && (
-    <div className="px-4 py-3 border-b border-border flex items-center gap-3 flex-shrink-0 bg-background">
+    <div className="px-4 py-3 border-b border-border flex items-center gap-3 shrink-0 bg-background">
       {isMobile && (
         <button onClick={() => { setSelectedConversation(null); setMessages([]); setPanelOpen(false); }} className="w-8 h-8 flex items-center justify-center"><ArrowLeft className="w-5 h-5" /></button>
       )}
@@ -690,9 +691,9 @@ const Messages: React.FC = () => {
       return (
         <div className="theme-light h-screen bg-background text-foreground flex flex-col">
           {chatHeader}
-          {panelOpen && <div className="border-b border-border bg-muted/40 max-h-[55vh] overflow-y-auto flex-shrink-0">{bookingPanel(true)}</div>}
+          {panelOpen && <div className="border-b border-border bg-muted/40 max-h-[55vh] overflow-y-auto shrink-0">{bookingPanel(true)}</div>}
           {!panelOpen && selectedBooking?.status === 'pending' && isOwner && (
-            <div className="px-4 py-2 border-b border-border bg-amber-50 flex items-center justify-between gap-2 flex-shrink-0">
+            <div className="px-4 py-2 border-b border-border bg-amber-50 flex items-center justify-between gap-2 shrink-0">
               <span className="text-xs text-amber-900">Solicitud · {money(selectedBooking.total_price)}</span>
               <button onClick={() => setPanelOpen(true)} className="text-xs font-semibold underline">Revisar</button>
             </div>

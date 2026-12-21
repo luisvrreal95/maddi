@@ -66,9 +66,11 @@ const EvidencePanel: React.FC<Props> = ({ booking, role, onChanged }) => {
     try {
       const uploaded: string[] = [];
       for (let i = 0; i < files.length; i++) {
-        const ext = (files[i].name.split('.').pop() || 'jpg').toLowerCase();
+        const file = files[i];
+        if (!file) continue;
+        const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
         const path = `${user.id}/${booking.id}/${Date.now()}-${i}.${ext}`;
-        const { error } = await supabase.storage.from('campaign-evidence').upload(path, files[i], { contentType: files[i].type });
+        const { error } = await supabase.storage.from('campaign-evidence').upload(path, file, { contentType: file.type });
         if (error) throw error;
         uploaded.push(path);
       }

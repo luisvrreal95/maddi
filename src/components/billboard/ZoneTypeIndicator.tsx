@@ -101,11 +101,11 @@ const ZONE_CONFIGS: Record<UrbanZoneType, ZoneTypeConfig> = {
 
 interface ZoneTypeIndicatorProps {
   zoneType: UrbanZoneType;
-  confidence?: number;
-  variant?: 'full' | 'compact' | 'badge';
-  showTooltip?: boolean;
-  showCampaigns?: boolean;
-  className?: string;
+  confidence?: number | undefined;
+  variant?: 'full' | 'compact' | 'badge' | undefined;
+  showTooltip?: boolean | undefined;
+  showCampaigns?: boolean | undefined;
+  className?: string | undefined;
 }
 
 export const ZoneTypeIndicator = ({
@@ -188,7 +188,7 @@ export const ZoneTypeIndicator = ({
           <TooltipProvider>
             <Tooltip>
               <TooltipTrigger asChild>
-                <Info className="h-4 w-4 text-muted-foreground cursor-help flex-shrink-0" />
+                <Info className="h-4 w-4 text-muted-foreground cursor-help shrink-0" />
               </TooltipTrigger>
               <TooltipContent side="left" className="max-w-xs">
                 <p className="text-xs">

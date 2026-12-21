@@ -19,10 +19,10 @@ import { toast } from "sonner";
 
 interface ShareDialogProps {
   title: string;
-  subtitle?: string;
-  imageUrl?: string | null;
+  subtitle?: string | undefined;
+  imageUrl?: string | null | undefined;
   shareUrl: string;
-  trigger?: React.ReactNode;
+  trigger?: React.ReactNode | undefined;
 }
 
 // WhatsApp icon component

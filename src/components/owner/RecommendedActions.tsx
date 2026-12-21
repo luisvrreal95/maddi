@@ -26,8 +26,8 @@ interface Recommendation {
   type: 'price' | 'opportunity' | 'promote' | 'review';
   title: string;
   description: string;
-  billboardId?: string;
-  billboardTitle?: string;
+  billboardId?: string | undefined;
+  billboardTitle?: string | undefined;
   icon: React.ReactNode;
   color: string;
   bgColor: string;
@@ -63,11 +63,11 @@ const RecommendedActions: React.FC<RecommendedActionsProps> = ({ billboards, use
 
       // Calculate city average price
       if (billboards.length > 0) {
-        const city = billboards[0].city;
+        const city = billboards[0]?.city;
         const { data: cityBillboards } = await supabase
           .from('billboards')
           .select('price_per_month')
-          .eq('city', city)
+          .eq('city', city ?? '')
           .eq('is_available', true);
         
         if (cityBillboards && cityBillboards.length > 0) {
@@ -245,7 +245,7 @@ const RecommendedActions: React.FC<RecommendedActionsProps> = ({ billboards, use
               className="bg-muted rounded-xl p-4 border border-white/5 hover:border-white/10 transition-colors"
             >
               <div className="flex items-start gap-3">
-                <div className={`w-10 h-10 rounded-lg ${rec.bgColor} flex items-center justify-center flex-shrink-0`}>
+                <div className={`w-10 h-10 rounded-lg ${rec.bgColor} flex items-center justify-center shrink-0`}>
                   <span className={rec.color}>{rec.icon}</span>
                 </div>
                 <div className="flex-1 min-w-0">

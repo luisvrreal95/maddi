@@ -1,5 +1,5 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import { X, MapPin, Eye, Users, Clock, ExternalLink } from 'lucide-react';
 
 interface PropertyPopupProps {
@@ -14,7 +14,7 @@ interface PropertyPopupProps {
     size: string;
     status: string;
     availability: string;
-    imageUrl?: string | null;
+    imageUrl?: string | null | undefined;
   };
   onClose: () => void;
   onReserve: () => void;
@@ -53,7 +53,7 @@ const PropertyPopup: React.FC<PropertyPopupProps> = ({ property, onClose, onRese
         {/* Close button */}
         <button
           onClick={onClose}
-          className="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center text-white/70 hover:text-white hover:bg-black/70 transition-colors"
+          className="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/50 backdrop-blur-xs flex items-center justify-center text-white/70 hover:text-white hover:bg-black/70 transition-colors"
         >
           <X className="w-4 h-4" />
         </button>

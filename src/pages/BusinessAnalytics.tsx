@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from '@/lib/router-compat';
 import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/integrations/supabase/client';
 import { TrendingUp, Users, DollarSign, Calendar, MapPin, BarChart3, Loader2, RefreshCw, ArrowUpRight, Clock } from 'lucide-react';
@@ -31,7 +31,7 @@ interface BookingWithBillboard {
     latitude: number;
     longitude: number;
     image_url: string | null;
-  };
+  } | undefined;
 }
 
 const CHART_COLORS = ['#9BFF43', '#43FF9B', '#43B5FF', '#FF9B43', '#FF4393'];
@@ -57,7 +57,7 @@ const BusinessAnalytics: React.FC = () => {
   const fetchData = async () => {
     try {
       const { data: bookingsData, error } = await supabase
-        .from('bookings').select('*').eq('business_id', user?.id).eq('status', 'approved').order('start_date', { ascending: false });
+        .from('bookings').select('*').eq('business_id', user?.id ?? '').eq('status', 'approved').order('start_date', { ascending: false });
       if (error) throw error;
       const enriched = await Promise.all(
         (bookingsData || []).map(async (booking) => {
@@ -277,9 +277,9 @@ const BusinessAnalytics: React.FC = () => {
                   return (
                     <div key={booking.id} onClick={() => navigate(`/business?booking=${booking.id}`)} className="flex items-center gap-4 p-4 hover:bg-white/[0.02] transition-colors cursor-pointer">
                       {booking.billboard?.image_url ? (
-                        <img src={booking.billboard.image_url} alt="" className="w-14 h-14 rounded-xl object-cover flex-shrink-0" />
+                        <img src={booking.billboard.image_url} alt="" className="w-14 h-14 rounded-xl object-cover shrink-0" />
                       ) : (
-                        <div className="w-14 h-14 rounded-xl bg-card flex items-center justify-center flex-shrink-0">
+                        <div className="w-14 h-14 rounded-xl bg-card flex items-center justify-center shrink-0">
                           <MapPin className="w-5 h-5 text-white/20" />
                         </div>
                       )}

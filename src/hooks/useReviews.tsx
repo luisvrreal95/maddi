@@ -15,7 +15,7 @@ export interface Review {
     title: string;
     city: string;
     image_url: string | null;
-  };
+  } | undefined;
 }
 
 export interface ReceivedReview {
@@ -244,7 +244,7 @@ export function useBillboardReviewStats() {
           if (!grouped[review.billboard_id]) {
             grouped[review.billboard_id] = [];
           }
-          grouped[review.billboard_id].push(review.rating);
+          (grouped[review.billboard_id] ??= []).push(review.rating);
         });
 
         const stats: Record<string, ReviewStats> = {};

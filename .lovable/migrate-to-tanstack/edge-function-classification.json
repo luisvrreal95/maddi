@@ -1,0 +1,166 @@
+{
+ "functions": [
+  {
+   "name": "accept-admin-invite",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file; kept at its URL for the upcoming iPhone/Android app",
+   "outcome": "left"
+  },
+  {
+   "name": "ai-search",
+   "classification": "unknown",
+   "signal": "no internal call sites, no signature",
+   "outcome": "left"
+  },
+  {
+   "name": "analyze-inegi-data",
+   "classification": "internal-only",
+   "signal": "called from 3 src/ files; kept at its URL for the upcoming iPhone/Android app",
+   "outcome": "left"
+  },
+  {
+   "name": "analyze-nearby-poi",
+   "classification": "internal-only",
+   "signal": "called from 5 src/ files; kept at its URL for the upcoming iPhone/Android app",
+   "outcome": "left"
+  },
+  {
+   "name": "auth-email-hook",
+   "classification": "webhook receiver",
+   "signal": "auth email hook; verifies standardwebhooks signature",
+   "outcome": "left"
+  },
+  {
+   "name": "campaign-lifecycle-notifications",
+   "classification": "cron target",
+   "signal": "daily pg_cron job (8:00 AM lifecycle updates); no internal call sites",
+   "outcome": "left"
+  },
+  {
+   "name": "delete-user-account",
+   "classification": "internal-only",
+   "signal": "called from 2 src/ files; kept at its URL for the upcoming iPhone/Android app",
+   "outcome": "left"
+  },
+  {
+   "name": "get-admin-user-details",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file; kept at its URL for the upcoming iPhone/Android app",
+   "outcome": "left"
+  },
+  {
+   "name": "get-mapbox-token",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file; kept at its URL for the upcoming iPhone/Android app",
+   "outcome": "left"
+  },
+  {
+   "name": "get-poi-overview",
+   "classification": "internal-only",
+   "signal": "called from 2 src/ files; kept at its URL for the upcoming iPhone/Android app",
+   "outcome": "left"
+  },
+  {
+   "name": "get-tomtom-layers",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file; kept at its URL for the upcoming iPhone/Android app",
+   "outcome": "left"
+  },
+  {
+   "name": "get-tomtom-tile-url",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file; kept at its URL for the upcoming iPhone/Android app",
+   "outcome": "left"
+  },
+  {
+   "name": "get-traffic-data",
+   "classification": "internal-only",
+   "signal": "called from 6 src/ files; kept at its URL for the upcoming iPhone/Android app",
+   "outcome": "left"
+  },
+  {
+   "name": "get-traffic-estimate",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file; kept at its URL for the upcoming iPhone/Android app",
+   "outcome": "left"
+  },
+  {
+   "name": "owner-activation-reminder",
+   "classification": "cron target",
+   "signal": "scheduled 24h reminder job; no internal call sites",
+   "outcome": "left"
+  },
+  {
+   "name": "process-email-queue",
+   "classification": "cron target",
+   "signal": "referenced in supabase/migrations/20260313211206_email_infra.sql (pg_cron + net.http_post)",
+   "outcome": "left"
+  },
+  {
+   "name": "search-poi",
+   "classification": "internal-only",
+   "signal": "called from 4 src/ files; kept at its URL for the upcoming iPhone/Android app",
+   "outcome": "left"
+  },
+  {
+   "name": "send-admin-invite",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file; kept at its URL for the upcoming iPhone/Android app",
+   "outcome": "left"
+  },
+  {
+   "name": "send-notification-email",
+   "classification": "unknown",
+   "signal": "called from 11 src/ files but also fetched by URL from owner-activation-reminder and stripe-booking-evidence; URL is load-bearing",
+   "outcome": "left"
+  },
+  {
+   "name": "send-verification-email",
+   "classification": "unknown",
+   "signal": "no internal call sites, no signature",
+   "outcome": "left"
+  },
+  {
+   "name": "stripe-booking-action",
+   "classification": "internal-only",
+   "signal": "called from 4 src/ files; kept at its URL for the upcoming iPhone/Android app",
+   "outcome": "left"
+  },
+  {
+   "name": "stripe-booking-evidence",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file; kept at its URL for the upcoming iPhone/Android app",
+   "outcome": "left"
+  },
+  {
+   "name": "stripe-connect-onboard",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file; kept at its URL for the upcoming iPhone/Android app",
+   "outcome": "left"
+  },
+  {
+   "name": "stripe-connect-status",
+   "classification": "internal-only",
+   "signal": "called from 2 src/ files; kept at its URL for the upcoming iPhone/Android app",
+   "outcome": "left"
+  },
+  {
+   "name": "stripe-create-payment",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file; kept at its URL for the upcoming iPhone/Android app",
+   "outcome": "left"
+  },
+  {
+   "name": "stripe-webhook",
+   "classification": "webhook receiver",
+   "signal": "verifies stripe-signature header",
+   "outcome": "left"
+  },
+  {
+   "name": "validate-admin-invite",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file; kept at its URL for the upcoming iPhone/Android app",
+   "outcome": "left"
+  }
+ ]
+}

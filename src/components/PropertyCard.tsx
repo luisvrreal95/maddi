@@ -12,8 +12,8 @@ interface PropertyCardProps {
   price: string;
   features: Feature[];
   availability: string;
-  imageUrl?: string;
-  onSelect?: () => void;
+  imageUrl?: string | undefined;
+  onSelect?: (() => void) | undefined;
 }
 
 const PropertyCard: React.FC<PropertyCardProps> = ({

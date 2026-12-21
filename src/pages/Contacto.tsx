@@ -90,7 +90,7 @@ const Contacto: React.FC = () => {
                     className="bg-background border-white/10 text-white"
                     placeholder="Tu nombre"
                   />
-                  {errors.name && <p className="text-red-400 text-xs mt-1">{errors.name}</p>}
+                  {errors["name"] && <p className="text-red-400 text-xs mt-1">{errors["name"]}</p>}
                 </div>
 
                 <div>
@@ -104,7 +104,7 @@ const Contacto: React.FC = () => {
                     className="bg-background border-white/10 text-white"
                     placeholder="tu@correo.com"
                   />
-                  {errors.email && <p className="text-red-400 text-xs mt-1">{errors.email}</p>}
+                  {errors["email"] && <p className="text-red-400 text-xs mt-1">{errors["email"]}</p>}
                 </div>
 
                 <div>
@@ -119,8 +119,8 @@ const Contacto: React.FC = () => {
                     placeholder="Cuéntanos en qué podemos ayudarte..."
                   />
                   <div className="flex justify-between mt-1">
-                    {errors.message ? (
-                      <p className="text-red-400 text-xs">{errors.message}</p>
+                    {errors["message"] ? (
+                      <p className="text-red-400 text-xs">{errors["message"]}</p>
                     ) : <span />}
                     <span className="text-muted-foreground text-xs">{form.message.length}/2000</span>
                   </div>

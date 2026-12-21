@@ -40,10 +40,10 @@ interface TrafficAnalyticsProps {
 }
 
 interface TrafficDataRecord {
-  estimated_daily_impressions: number;
-  recorded_at: string;
-  confidence: number;
-  free_flow_speed: number;
+  estimated_daily_impressions: number | null;
+  recorded_at: string | null;
+  confidence: number | null;
+  free_flow_speed: number | null;
 }
 
 // Generate simulated hourly traffic data based on road type with peak highlighting
@@ -209,7 +209,9 @@ const TrafficAnalytics: React.FC<TrafficAnalyticsProps> = ({ billboard }) => {
   const monthlyImpressions = dailyImpressions * 30;
   
   const peakHour = useMemo(() => {
-    const peak = hourlyData.reduce((max, h) => h.traffic > max.traffic ? h : max, hourlyData[0]);
+    const first = hourlyData[0];
+    if (!first) return 0;
+    const peak = hourlyData.reduce((max, h) => h.traffic > max.traffic ? h : max, first);
     return peak.hour;
   }, [hourlyData]);
 

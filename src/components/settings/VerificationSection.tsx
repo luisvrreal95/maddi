@@ -8,7 +8,7 @@ import { CheckCircle, Clock, XCircle, Upload, Loader2, AlertCircle, FileText } f
 import { toast } from 'sonner';
 
 interface VerificationSectionProps {
-  onVerificationChange?: () => void;
+  onVerificationChange?: (() => void) | undefined;
 }
 
 interface ProfileVerification {
@@ -19,10 +19,10 @@ interface ProfileVerification {
 
 interface FileFieldProps {
   label: string;
-  required?: boolean;
+  required?: boolean | undefined;
   file: File | null;
   onChange: (file: File | null) => void;
-  disabled?: boolean;
+  disabled?: boolean | undefined;
 }
 
 const FileField = ({ label, required, file, onChange, disabled }: FileFieldProps) => {
@@ -106,7 +106,7 @@ const VerificationSection = ({ onVerificationChange }: VerificationSectionProps)
       const { data, error } = await supabase
         .from('profiles')
         .select('is_verified, verification_status, verification_notes')
-        .eq('user_id', user?.id)
+        .eq('user_id', user?.id ?? '')
         .single();
       if (error) throw error;
       setProfile(data as ProfileVerification);

@@ -6,19 +6,19 @@ export interface SearchBoxSuggestion {
   id: string;
   mapbox_id: string;
   name: string;
-  name_preferred?: string;
-  place_formatted?: string;
-  full_address?: string;
+  name_preferred?: string | undefined;
+  place_formatted?: string | undefined;
+  full_address?: string | undefined;
   feature_type: string;
-  poi_category?: string[];
-  poi_category_ids?: string[];
+  poi_category?: string[] | undefined;
+  poi_category_ids?: string[] | undefined;
   context?: {
-    country?: { name: string; country_code: string };
-    region?: { name: string };
-    place?: { name: string };
-    locality?: { name: string };
-    neighborhood?: { name: string };
-  };
+    country?: { name: string; country_code: string } | undefined;
+    region?: { name: string } | undefined;
+    place?: { name: string } | undefined;
+    locality?: { name: string } | undefined;
+    neighborhood?: { name: string } | undefined;
+  } | undefined;
 }
 
 export interface SearchBoxFeature {
@@ -30,18 +30,18 @@ export interface SearchBoxFeature {
   properties: {
     mapbox_id: string;
     name: string;
-    name_preferred?: string;
-    full_address?: string;
-    place_formatted?: string;
+    name_preferred?: string | undefined;
+    full_address?: string | undefined;
+    place_formatted?: string | undefined;
     feature_type: string;
-    poi_category?: string[];
+    poi_category?: string[] | undefined;
     context?: {
-      country?: { name: string; country_code: string };
-      region?: { name: string };
-      place?: { name: string };
-      locality?: { name: string };
-      neighborhood?: { name: string };
-    };
+      country?: { name: string; country_code: string } | undefined;
+      region?: { name: string } | undefined;
+      place?: { name: string } | undefined;
+      locality?: { name: string } | undefined;
+      neighborhood?: { name: string } | undefined;
+    } | undefined;
   };
 }
 
@@ -52,16 +52,16 @@ export interface LocationSuggestion {
   text: string;
   place_type: string[];
   center: [number, number];
-  bbox?: [number, number, number, number];
-  context?: Array<{ id: string; text: string; short_code?: string }>;
+  bbox?: [number, number, number, number] | undefined;
+  context?: Array<{ id: string; text: string; short_code?: string }> | undefined;
 }
 
 export interface SelectedLocation {
   placeName: string;
   center: [number, number];
-  bbox?: [number, number, number, number];
-  city?: string;
-  state?: string;
+  bbox?: [number, number, number, number] | undefined;
+  city?: string | undefined;
+  state?: string | undefined;
   placeType: string;
 }
 
@@ -70,8 +70,8 @@ interface LocationAutocompleteProps {
   onChange: (value: string) => void;
   onSelect: (location: LocationSuggestion, structured: SelectedLocation) => void;
   mapboxToken: string;
-  placeholder?: string;
-  className?: string;
+  placeholder?: string | undefined;
+  className?: string | undefined;
 }
 
 const LocationAutocomplete: React.FC<LocationAutocompleteProps> = ({
@@ -91,7 +91,7 @@ const LocationAutocomplete: React.FC<LocationAutocompleteProps> = ({
   const [sessionToken, setSessionToken] = useState<string>('');
   const inputRef = useRef<HTMLInputElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
-  const debounceRef = useRef<ReturnType<typeof setTimeout>>();
+  const debounceRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   // Generate a session token for the Search Box API
   useEffect(() => {
@@ -230,7 +230,7 @@ const LocationAutocomplete: React.FC<LocationAutocompleteProps> = ({
       if (e.key === 'Enter') {
         e.preventDefault();
         // If there are suggestions available (dropdown just closed or loading finished), select the first one
-        if (suggestions.length > 0) {
+        if (suggestions[0]) {
           handleSelect(suggestions[0]);
         }
         // Otherwise do nothing — don't send [0,0] coords
@@ -253,7 +253,7 @@ const LocationAutocomplete: React.FC<LocationAutocompleteProps> = ({
         e.preventDefault();
         if (selectedIndex >= 0 && suggestions[selectedIndex]) {
           handleSelect(suggestions[selectedIndex]);
-        } else if (suggestions.length > 0) {
+        } else if (suggestions[0]) {
           // Select the first suggestion when Enter is pressed without arrow key selection
           handleSelect(suggestions[0]);
         }
@@ -335,7 +335,7 @@ const LocationAutocomplete: React.FC<LocationAutocompleteProps> = ({
             // Delay to allow click on dropdown items
             setTimeout(() => setIsFocused(false), 200);
           }}
-          className="w-full pl-12 pr-12 py-3 bg-muted border border-white/10 rounded-full text-white placeholder-white/50 focus:outline-none focus:border-primary/50"
+          className="w-full pl-12 pr-12 py-3 bg-muted border border-white/10 rounded-full text-white placeholder-white/50 focus:outline-hidden focus:border-primary/50"
           placeholder={placeholder || 'Busca una plaza o negocio (ej. Costco, Plaza Centenario)'}
         />
         <div className="absolute right-2 top-1/2 -translate-y-1/2">
@@ -347,7 +347,7 @@ const LocationAutocomplete: React.FC<LocationAutocompleteProps> = ({
             <button
               type="button"
               onClick={() => {
-                if (suggestions.length > 0) {
+                if (suggestions[0]) {
                   handleSelect(suggestions[0]);
                 }
               }}
@@ -392,7 +392,7 @@ const LocationAutocomplete: React.FC<LocationAutocompleteProps> = ({
                         : 'hover:bg-white/5'
                     }`}
                   >
-                    <div className={`mt-0.5 flex-shrink-0 ${index === selectedIndex ? 'text-primary' : 'text-muted-foreground'}`}>
+                    <div className={`mt-0.5 shrink-0 ${index === selectedIndex ? 'text-primary' : 'text-muted-foreground'}`}>
                       {getFeatureIcon(suggestion.feature_type, suggestion.poi_category)}
                     </div>
                     <div className="flex-1 min-w-0">
@@ -410,7 +410,7 @@ const LocationAutocomplete: React.FC<LocationAutocompleteProps> = ({
                         </p>
                       )}
                     </div>
-                    <span className="text-xs text-muted-foreground bg-white/5 px-2 py-1 rounded-full flex-shrink-0">
+                    <span className="text-xs text-muted-foreground bg-white/5 px-2 py-1 rounded-full shrink-0">
                       {getFeatureTypeLabel(suggestion.feature_type)}
                     </span>
                   </button>

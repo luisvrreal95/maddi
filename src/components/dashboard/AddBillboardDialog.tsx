@@ -6,6 +6,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { supabase } from '@/integrations/supabase/client';
+import type { TablesInsert, TablesUpdate } from '@/integrations/supabase/types';
 import { useAuth } from '@/hooks/useAuth';
 import { Billboard } from '@/hooks/useBillboards';
 import { toast } from 'sonner';
@@ -35,7 +36,7 @@ const billboardSchema = z.object({
 interface AddBillboardDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  billboard?: Billboard | null;
+  billboard?: Billboard | null | undefined;
   onSave: () => void;
 }
 
@@ -144,7 +145,7 @@ const AddBillboardDialog: React.FC<AddBillboardDialogProps> = ({
     try {
       const billboardData = {
         ...formData,
-        owner_id: user?.id,
+        owner_id: user?.id ?? '',
         daily_impressions: formData.daily_impressions || null,
         image_url: formData.image_url || null,
         description: formData.description || null,
@@ -155,7 +156,7 @@ const AddBillboardDialog: React.FC<AddBillboardDialogProps> = ({
       if (billboard) {
         const { error } = await supabase
           .from('billboards')
-          .update(billboardData)
+          .update(billboardData as TablesUpdate<'billboards'>)
           .eq('id', billboard.id);
 
         if (error) throw error;
@@ -163,7 +164,7 @@ const AddBillboardDialog: React.FC<AddBillboardDialogProps> = ({
       } else {
         const { error } = await supabase
           .from('billboards')
-          .insert(billboardData);
+          .insert(billboardData as TablesInsert<'billboards'>);
 
         if (error) throw error;
         toast.success('Espectacular agregado');
@@ -209,7 +210,7 @@ const AddBillboardDialog: React.FC<AddBillboardDialogProps> = ({
                 className="bg-card border-white/10"
                 placeholder="Plaza Juárez Premium"
               />
-              {errors.title && <p className="text-red-400 text-sm mt-1">{errors.title}</p>}
+              {errors["title"] && <p className="text-red-400 text-sm mt-1">{errors["title"]}</p>}
             </div>
 
             <div className="col-span-2">
@@ -236,7 +237,7 @@ const AddBillboardDialog: React.FC<AddBillboardDialogProps> = ({
                 className="bg-card border-white/10"
                 placeholder="Blvd. Benito Juárez 2151"
               />
-              {errors.address && <p className="text-red-400 text-sm mt-1">{errors.address}</p>}
+              {errors["address"] && <p className="text-red-400 text-sm mt-1">{errors["address"]}</p>}
             </div>
 
             <div>
@@ -248,7 +249,7 @@ const AddBillboardDialog: React.FC<AddBillboardDialogProps> = ({
                 className="bg-card border-white/10"
                 placeholder="Mexicali"
               />
-              {errors.city && <p className="text-red-400 text-sm mt-1">{errors.city}</p>}
+              {errors["city"] && <p className="text-red-400 text-sm mt-1">{errors["city"]}</p>}
             </div>
 
             <div>
@@ -260,7 +261,7 @@ const AddBillboardDialog: React.FC<AddBillboardDialogProps> = ({
                 className="bg-card border-white/10"
                 placeholder="Baja California"
               />
-              {errors.state && <p className="text-red-400 text-sm mt-1">{errors.state}</p>}
+              {errors["state"] && <p className="text-red-400 text-sm mt-1">{errors["state"]}</p>}
             </div>
 
             <div>
@@ -385,7 +386,7 @@ const AddBillboardDialog: React.FC<AddBillboardDialogProps> = ({
               onChange={(e) => setFormData({ ...formData, price_per_month: parseFloat(e.target.value) || 0 })}
               className="bg-card border-white/10"
             />
-            {errors.price_per_month && <p className="text-red-400 text-sm mt-1">{errors.price_per_month}</p>}
+            {errors["price_per_month"] && <p className="text-red-400 text-sm mt-1">{errors["price_per_month"]}</p>}
           </div>
 
           {/* Booking Constraints */}
@@ -456,8 +457,8 @@ const AddBillboardDialog: React.FC<AddBillboardDialogProps> = ({
                     Declaro que tengo autorización para comercializar esta ubicación.
                   </Label>
                 </div>
-                {errors.authorization_confirmed && (
-                  <p className="text-red-400 text-sm mt-2">{errors.authorization_confirmed}</p>
+                {errors["authorization_confirmed"] && (
+                  <p className="text-red-400 text-sm mt-2">{errors["authorization_confirmed"]}</p>
                 )}
               </div>
             )}

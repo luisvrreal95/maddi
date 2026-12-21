@@ -12,8 +12,8 @@ interface PropertyFiltersProps {
   onStatusChange: (status: string) => void;
   onClearFilters: () => void;
   hasActiveFilters: boolean;
-  searchQuery?: string;
-  onSearchChange?: (query: string) => void;
+  searchQuery?: string | undefined;
+  onSearchChange?: ((query: string) => void) | undefined;
 }
 
 const PropertyFilters: React.FC<PropertyFiltersProps> = ({

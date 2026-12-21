@@ -44,8 +44,8 @@ interface Booking {
 interface OwnerCalendarProps {
   billboards: Billboard[];
   userId: string;
-  onBillboardsRefresh?: () => void;
-  onNavigateToBooking?: (bookingId: string) => void;
+  onBillboardsRefresh?: (() => void) | undefined;
+  onNavigateToBooking?: ((bookingId: string) => void) | undefined;
 }
 
 type ViewMode = 'week' | 'month' | 'year';
@@ -70,7 +70,7 @@ const OwnerCalendar: React.FC<OwnerCalendarProps> = ({ billboards, userId, onBil
 
   useEffect(() => {
     if (billboards.length > 0 && !selectedBillboard) {
-      setSelectedBillboard(billboards[0]);
+      setSelectedBillboard(billboards[0] ?? null);
     }
   }, [billboards]);
 
@@ -239,6 +239,7 @@ const OwnerCalendar: React.FC<OwnerCalendarProps> = ({ billboards, userId, onBil
     try {
       const startDate = selectedDates[0];
       const endDate = selectedDates[selectedDates.length - 1];
+      if (!startDate || !endDate) return;
       
       const { error } = await supabase
         .from('pricing_overrides')
@@ -268,6 +269,7 @@ const OwnerCalendar: React.FC<OwnerCalendarProps> = ({ billboards, userId, onBil
     try {
       const startDate = selectedDates[0];
       const endDate = selectedDates[selectedDates.length - 1];
+      if (!startDate || !endDate) return;
       
       const { error } = await supabase
         .from('blocked_dates')
@@ -722,9 +724,9 @@ const OwnerCalendar: React.FC<OwnerCalendarProps> = ({ billboards, userId, onBil
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="text-white/60 text-sm">
-                {format(selectedDates[0], 'dd MMM yyyy', { locale: es })}
+                {format(selectedDates[0] ?? new Date(), 'dd MMM yyyy', { locale: es })}
                 {selectedDates.length > 1 && (
-                  <> - {format(selectedDates[selectedDates.length - 1], 'dd MMM yyyy', { locale: es })}</>
+                  <> - {format(selectedDates[selectedDates.length - 1] ?? new Date(), 'dd MMM yyyy', { locale: es })}</>
                 )}
               </div>
               

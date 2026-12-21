@@ -39,7 +39,7 @@ const LiveStatsSection: React.FC = () => {
   useEffect(() => {
     if (!sectionRef.current) return;
     const obs = new IntersectionObserver(
-      ([entry]) => entry.isIntersecting && setInView(true),
+      ([entry]) => entry?.isIntersecting && setInView(true),
       { threshold: 0.3 }
     );
     obs.observe(sectionRef.current);

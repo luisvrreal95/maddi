@@ -46,8 +46,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // triggers: creates the profile/role rows if they're missing, using the
   // same full_name/role that were passed as signup metadata.
   const ensureProfileAndRole = async (authUser: User) => {
-    const fullName = (authUser.user_metadata?.full_name as string) ?? '';
-    const role = authUser.user_metadata?.role as UserRole;
+    const fullName = (authUser.user_metadata?.["full_name"] as string) ?? '';
+    const role = authUser.user_metadata?.["role"] as UserRole;
 
     const { data: existingProfile } = await supabase
       .from('profiles')

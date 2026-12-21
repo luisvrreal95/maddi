@@ -9,7 +9,7 @@ export interface FaceOption {
   label: string;
   facing: string | null;
   price: number;
-  image_url?: string | null;
+  image_url?: string | null | undefined;
   available: boolean;
 }
 
@@ -84,14 +84,14 @@ const FaceSelector: React.FC<Props> = ({ latitude, longitude, mapboxToken, faces
     <div className="space-y-3">
       <div className="relative h-[280px] rounded-2xl overflow-hidden border border-white/10 bg-secondary">
         <div className="absolute inset-0"><div ref={el} className="w-full h-full" /></div>
-        <div className="absolute left-3 top-3 w-9 h-9 rounded-full bg-white border border-[#CBD6CF] shadow-sm flex flex-col items-center justify-center pointer-events-none" aria-label="Norte">
+        <div className="absolute left-3 top-3 w-9 h-9 rounded-full bg-white border border-[#CBD6CF] shadow-xs flex flex-col items-center justify-center pointer-events-none" aria-label="Norte">
           <svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 0 L10 11 L6 8.5 L2 11 Z" fill="#111" /></svg>
           <span className="text-[9px] font-bold text-[#111] leading-none">N</span>
         </div>
         {noFacing && (
           <div className="absolute left-3 bottom-3 right-16 text-[11px] bg-white/95 border border-[#CBD6CF] rounded-lg px-2.5 py-1.5 text-[#33413a]">El propietario aún no marca hacia dónde ve cada cara.</div>
         )}
-        <div className="absolute right-3 bottom-3 flex flex-col rounded-xl overflow-hidden border border-[#CBD6CF] bg-white shadow-sm">
+        <div className="absolute right-3 bottom-3 flex flex-col rounded-xl overflow-hidden border border-[#CBD6CF] bg-white shadow-xs">
           <button type="button" aria-label="Acercar" onClick={() => map.current?.zoomIn({ duration: 250 })} className="w-9 h-9 text-lg font-semibold text-[#111] hover:bg-[#EEF3F0]">+</button>
           <button type="button" aria-label="Alejar" onClick={() => map.current?.zoomOut({ duration: 250 })} className="w-9 h-9 text-lg font-semibold text-[#111] border-t border-[#CBD6CF] hover:bg-[#EEF3F0]">−</button>
         </div>
@@ -103,12 +103,12 @@ const FaceSelector: React.FC<Props> = ({ latitude, longitude, mapboxToken, faces
             <button key={f.id} type="button" onClick={() => onSelect(f.id)}
               className={cn('rounded-xl border p-2.5 text-left transition-colors', sel ? 'border-primary bg-primary/10' : 'border-white/10 hover:bg-white/5')}>
               <div className="flex items-center gap-2">
-                <span className="w-9 h-9 rounded-full border flex-shrink-0 flex items-center justify-center bg-white" style={{ borderColor: sel ? '#4FA800' : '#CBD6CF' }}>
+                <span className="w-9 h-9 rounded-full border shrink-0 flex items-center justify-center bg-white" style={{ borderColor: sel ? '#4FA800' : '#CBD6CF' }}>
                   {getFacing(f.facing) ? (
                     <svg width="18" height="18" viewBox="0 0 12 12" style={{ transform: `rotate(${getFacing(f.facing)!.bearing}deg)` }}><path d="M6 0 L10 11 L6 8.5 L2 11 Z" fill={sel ? '#2F7A00' : '#33413a'} /></svg>
                   ) : <span className="text-[10px] text-[#5B6B62]">?</span>}
                 </span>
-                {f.image_url ? <img src={f.image_url} alt="" className="w-10 h-10 rounded-lg object-cover flex-shrink-0" /> : null}
+                {f.image_url ? <img src={f.image_url} alt="" className="w-10 h-10 rounded-lg object-cover shrink-0" /> : null}
                 <div className="min-w-0">
                   <p className="text-white text-sm font-semibold truncate">{f.label}</p>
                   <p className="text-white/50 text-[11px] truncate">{facingText(f.facing) || 'Orientación por confirmar'}</p>

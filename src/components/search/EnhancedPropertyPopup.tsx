@@ -6,7 +6,7 @@ interface INEGIData {
   socioeconomicLevel: 'bajo' | 'medio' | 'medio-alto' | 'alto';
   nearbyBusinessesCount: number;
   dominantSector: string;
-  audienceProfile?: string;
+  audienceProfile?: string | undefined;
 }
 
 interface EnhancedPropertyPopupProps {
@@ -21,22 +21,22 @@ interface EnhancedPropertyPopupProps {
     size: string;
     status: string;
     availability: string;
-    imageUrl?: string | null;
+    imageUrl?: string | null | undefined;
   };
   trafficData?: {
     avgFlow: number;
     currentSpeed: number;
     freeFlowSpeed: number;
     congestionLevel: number;
-  };
-  nearbyPOIs?: Array<{ name: string; category: string; distance: number }>;
-  inegiData?: INEGIData | null;
-  isLoadingInegi?: boolean;
+  } | undefined;
+  nearbyPOIs?: Array<{ name: string; category: string; distance: number }> | undefined;
+  inegiData?: INEGIData | null | undefined;
+  isLoadingInegi?: boolean | undefined;
   onClose: () => void;
   onReserve: () => void;
   onViewDetails: () => void;
   onAddToCompare: () => void;
-  isInCompare?: boolean;
+  isInCompare?: boolean | undefined;
 }
 
 const SOCIOECONOMIC_COLORS: Record<string, string> = {
@@ -113,7 +113,7 @@ const EnhancedPropertyPopup: React.FC<EnhancedPropertyPopupProps> = ({
         
         <button
           onClick={onClose}
-          className="absolute top-3 right-3 w-7 h-7 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center !text-white hover:bg-black/70 transition-colors"
+          className="absolute top-3 right-3 w-7 h-7 rounded-full bg-black/50 backdrop-blur-xs flex items-center justify-center !text-white hover:bg-black/70 transition-colors"
         >
           <X className="w-4 h-4" />
         </button>

@@ -1,6 +1,6 @@
 import EvidenceTodoBanner from '@/components/booking/EvidenceTodoBanner';
 import React, { useState, useEffect, useMemo } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from '@/lib/router-compat';
 import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
@@ -30,7 +30,7 @@ interface Booking {
     city: string;
     image_url: string | null;
     daily_impressions: number | null;
-  };
+  } | undefined;
 }
 
 const BusinessDashboard: React.FC = () => {
@@ -79,6 +79,7 @@ const BusinessDashboard: React.FC = () => {
         supabase.removeChannel(channel);
       };
     }
+    return undefined;
   }, [user]);
 
   const fetchBookings = async () => {
@@ -86,7 +87,7 @@ const BusinessDashboard: React.FC = () => {
       const { data: bookingsData, error } = await supabase
         .from('bookings')
         .select('*')
-        .eq('business_id', user?.id)
+        .eq('business_id', user?.id ?? '')
         .order('created_at', { ascending: false });
 
       if (error) throw error;

@@ -15,7 +15,7 @@ interface TrafficEstimateProps {
   billboardId: string;
   latitude: number;
   longitude: number;
-  city?: string;
+  city?: string | undefined;
 }
 
 interface TrafficData {

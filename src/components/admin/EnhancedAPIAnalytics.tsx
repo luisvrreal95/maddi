@@ -49,9 +49,9 @@ const API_COLORS: Record<string, string> = {
 };
 
 const chartConfig = {
-  tomtom: { label: "TomTom", color: API_COLORS.tomtom },
-  mapbox: { label: "Mapbox", color: API_COLORS.mapbox },
-  inegi: { label: "INEGI", color: API_COLORS.inegi },
+  tomtom: { label: "TomTom", color: API_COLORS["tomtom"] ?? "" },
+  mapbox: { label: "Mapbox", color: API_COLORS["mapbox"] ?? "" },
+  inegi: { label: "INEGI", color: API_COLORS["inegi"] ?? "" },
   total: { label: "Total", color: "hsl(var(--primary))" },
 } satisfies ChartConfig;
 
@@ -128,7 +128,7 @@ const EnhancedAPIAnalytics = () => {
           screenData[screen].apis[apiName] = (screenData[screen].apis[apiName] || 0) + 1;
 
           // Daily counts
-          const day = format(new Date(log.request_timestamp), 'yyyy-MM-dd');
+          const day = format(new Date(log.request_timestamp ?? ''), 'yyyy-MM-dd');
           if (!dailyCounts[day]) {
             dailyCounts[day] = { tomtom: 0, mapbox: 0, inegi: 0 };
           }
@@ -137,7 +137,7 @@ const EnhancedAPIAnalytics = () => {
           }
 
           // Hourly distribution
-          const hour = new Date(log.request_timestamp).getHours();
+          const hour = new Date(log.request_timestamp ?? '').getHours();
           hourlyCounts[hour] = (hourlyCounts[hour] || 0) + 1;
 
           // Billboard counts
@@ -184,9 +184,9 @@ const EnhancedAPIAnalytics = () => {
         const dailyRequests = Object.entries(dailyCounts)
           .map(([date, counts]) => ({
             date: format(new Date(date), 'dd/MM', { locale: es }),
-            tomtom: counts.tomtom || 0,
-            mapbox: counts.mapbox || 0,
-            inegi: counts.inegi || 0,
+            tomtom: counts["tomtom"] || 0,
+            mapbox: counts["mapbox"] || 0,
+            inegi: counts["inegi"] || 0,
             total: Object.values(counts).reduce((a, b) => a + b, 0),
           }))
           .slice(-14);
@@ -214,7 +214,7 @@ const EnhancedAPIAnalytics = () => {
             return {
               id,
               title: billboard?.title || 'Desconocido',
-              requests: billboardCounts[id],
+              requests: billboardCounts[id] ?? 0,
             };
           });
         }
@@ -401,24 +401,24 @@ const EnhancedAPIAnalytics = () => {
                   type="monotone" 
                   dataKey="tomtom" 
                   stackId="1"
-                  stroke={API_COLORS.tomtom} 
-                  fill={API_COLORS.tomtom}
+                  stroke={API_COLORS["tomtom"]} 
+                  fill={API_COLORS["tomtom"]}
                   fillOpacity={0.6}
                 />
                 <Area 
                   type="monotone" 
                   dataKey="mapbox" 
                   stackId="1"
-                  stroke={API_COLORS.mapbox} 
-                  fill={API_COLORS.mapbox}
+                  stroke={API_COLORS["mapbox"]} 
+                  fill={API_COLORS["mapbox"]}
                   fillOpacity={0.6}
                 />
                 <Area 
                   type="monotone" 
                   dataKey="inegi" 
                   stackId="1"
-                  stroke={API_COLORS.inegi} 
-                  fill={API_COLORS.inegi}
+                  stroke={API_COLORS["inegi"]} 
+                  fill={API_COLORS["inegi"]}
                   fillOpacity={0.6}
                 />
               </AreaChart>

@@ -194,7 +194,7 @@ const POIOverview: React.FC<POIOverviewProps> = ({ billboardId, latitude, longit
             </div>
             {categoryData.topItems.length > 0 && (
               <p className="text-muted-foreground text-xs truncate">
-                {categoryData.topItems[0].name}
+                {categoryData.topItems[0]?.name}
                 {categoryData.count > 1 && ` +${categoryData.count - 1} más`}
               </p>
             )}

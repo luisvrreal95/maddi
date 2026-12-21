@@ -58,7 +58,7 @@ interface POICategory {
   items: Array<{
     name: string;
     distance: number;
-    address?: string;
+    address?: string | undefined;
   }>;
 }
 

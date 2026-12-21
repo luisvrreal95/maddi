@@ -62,7 +62,7 @@ interface POICategory {
   items: Array<{
     name: string;
     distance: number;
-    address?: string;
+    address?: string | undefined;
   }>;
 }
 
@@ -86,7 +86,7 @@ interface DENUEResult {
     type: string;
     confidence: number;
     signals: string[];
-  };
+  } | undefined;
 }
 
 // Map category IDs to icons
@@ -236,8 +236,7 @@ const NearbyPlaces: React.FC<NearbyPlacesProps> = ({ billboard }) => {
         setDenueResult({
           distribution: businessSectors,
           totalBusinesses: cached.nearby_businesses_count || 0,
-          knownBrands: (rawData?.known_brands as string[]) || [],
-          urbanZone: undefined
+          knownBrands: (rawData?.["known_brands"] as string[]) || [],
         });
       } else {
         // Fetch fresh data

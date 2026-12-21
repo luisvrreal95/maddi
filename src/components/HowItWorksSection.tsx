@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import { Search, GitCompareArrows, Rocket, Camera, BellRing, Wallet, ArrowRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -47,7 +47,7 @@ const StepsTimeline: React.FC<{ steps: Step[] }> = ({ steps }) => {
     }
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        if (entry?.isIntersecting) {
           setActive(true);
           io.disconnect();
         }
@@ -81,7 +81,7 @@ const StepsTimeline: React.FC<{ steps: Step[] }> = ({ steps }) => {
             <div
               style={{ transitionDelay: active ? `${i * 650}ms` : '0ms' }}
               className={cn(
-                'relative z-10 flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-full border transition-all duration-500 motion-reduce:transition-none',
+                'relative z-10 flex h-16 w-16 shrink-0 items-center justify-center rounded-full border transition-all duration-500 motion-reduce:transition-none',
                 active
                   ? 'border-primary bg-primary text-primary-foreground shadow-[0_0_30px_hsl(var(--primary)/0.35)]'
                   : 'border-border bg-card text-primary'

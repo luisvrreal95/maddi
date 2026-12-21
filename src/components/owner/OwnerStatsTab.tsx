@@ -14,8 +14,8 @@ interface OwnerStatsTabProps {
 
 interface CommissionRow {
   owner_payout: number;
-  payment_status: string;
-  created_at: string;
+  payment_status: string | null;
+  created_at: string | null;
   booking_id: string;
   booking?: {
     billboard_id: string;
@@ -23,7 +23,7 @@ interface CommissionRow {
     start_date: string;
     end_date: string;
     status: string;
-  };
+  } | undefined;
 }
 
 const monthLabel = (d: Date) =>
@@ -111,7 +111,7 @@ const OwnerStatsTab: React.FC<OwnerStatsTabProps> = ({ billboards, userId }) => 
   startOfMonth.setDate(1);
   startOfMonth.setHours(0, 0, 0, 0);
   const monthPaid = commissions
-    .filter(c => c.payment_status === 'paid' && new Date(c.created_at) >= startOfMonth)
+    .filter(c => c.payment_status === 'paid' && new Date(c.created_at ?? '') >= startOfMonth)
     .reduce((sum, c) => sum + Number(c.owner_payout || 0), 0);
 
   // Occupancy
@@ -131,7 +131,7 @@ const OwnerStatsTab: React.FC<OwnerStatsTabProps> = ({ billboards, userId }) => 
     const next = new Date(now.getFullYear(), now.getMonth() - i + 1, 1);
     const total = commissions
       .filter(c => {
-        const cd = new Date(c.created_at);
+        const cd = new Date(c.created_at ?? '');
         return cd >= d && cd < next;
       })
       .reduce((s, c) => s + Number(c.owner_payout || 0), 0);
@@ -257,7 +257,7 @@ const OwnerStatsTab: React.FC<OwnerStatsTabProps> = ({ billboards, userId }) => 
       {topBillboard && (
         <Card className="bg-gradient-to-r from-primary/10 to-transparent border-primary/20 p-6">
           <div className="flex items-center gap-4">
-            <div className="w-14 h-14 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
+            <div className="w-14 h-14 rounded-full bg-primary/20 flex items-center justify-center shrink-0">
               <Trophy className="w-7 h-7 text-primary" />
             </div>
             <div className="flex-1 min-w-0">

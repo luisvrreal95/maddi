@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Bell, Check, CheckCheck, Calendar, X, FileText, Camera, Wallet, AlertTriangle } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { formatDistanceToNow } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { useNotifications, Notification } from '@/hooks/useNotifications';
@@ -153,7 +153,7 @@ const NotificationBell: React.FC = () => {
                     )}
                     onClick={() => handleNotificationClick(notification)}
                   >
-                    <div className="flex-shrink-0 mt-0.5">
+                    <div className="shrink-0 mt-0.5">
                       {getNotificationIcon(notification.type)}
                     </div>
                     <div className="flex-1 min-w-0">
@@ -174,7 +174,7 @@ const NotificationBell: React.FC = () => {
                       </p>
                     </div>
                     {!notification.is_read && (
-                      <div className="flex-shrink-0">
+                      <div className="shrink-0">
                         <div className="w-2 h-2 bg-primary rounded-full" />
                       </div>
                     )}

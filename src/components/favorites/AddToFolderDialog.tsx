@@ -10,7 +10,7 @@ interface AddToFolderDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onSelectFolder: (folderId: string | null) => void;
-  currentFolderId?: string | null;
+  currentFolderId?: string | null | undefined;
 }
 
 const AddToFolderDialog: React.FC<AddToFolderDialogProps> = ({

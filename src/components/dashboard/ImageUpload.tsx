@@ -5,7 +5,7 @@ import { toast } from 'sonner';
 import { Upload, X, Loader2, Image as ImageIcon } from 'lucide-react';
 
 interface ImageUploadProps {
-  value?: string;
+  value?: string | undefined;
   onChange: (url: string) => void;
   userId: string;
 }
@@ -75,7 +75,7 @@ const ImageUpload: React.FC<ImageUploadProps> = ({ value, onChange, userId }) =>
       const url = new URL(value);
       const pathParts = url.pathname.split('/billboard-images/');
       if (pathParts.length > 1) {
-        const filePath = pathParts[1];
+        const filePath = pathParts[1] ?? '';
         await supabase.storage.from('billboard-images').remove([filePath]);
       }
     } catch (error) {

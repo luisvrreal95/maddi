@@ -1,5 +1,5 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import { useAuth } from '@/hooks/useAuth';
 import { Menu, Heart, MessageSquare, Settings, LogOut, User, LayoutDashboard, Calendar, UserPlus, Search, Star, BarChart3, Building2 } from 'lucide-react';
 import {
@@ -14,7 +14,7 @@ import { Button } from '@/components/ui/button';
 import MessageBadge from '@/components/chat/MessageBadge';
 
 interface UserMenuProps {
-  className?: string;
+  className?: string | undefined;
 }
 
 const UserMenu: React.FC<UserMenuProps> = ({ className }) => {

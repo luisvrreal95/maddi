@@ -4,8 +4,8 @@ interface SendEmailParams {
   email: string;
   type: string;
   recipientName: string;
-  userId?: string;
-  entityId?: string;
+  userId?: string | undefined;
+  entityId?: string | undefined;
   data: Record<string, string | number | boolean>;
 }
 

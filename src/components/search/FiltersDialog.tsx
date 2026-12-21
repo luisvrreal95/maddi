@@ -14,7 +14,7 @@ import { DateRange } from 'react-day-picker';
 interface FiltersDialogProps {
   onFiltersChange: (filters: Record<string, string[]>) => void;
   resultsCount: number;
-  onFiltersPreview?: (filters: Record<string, any>) => number;
+  onFiltersPreview?: ((filters: Record<string, any>) => number) | undefined;
 }
 
 const FiltersDialog: React.FC<FiltersDialogProps> = ({ onFiltersChange, resultsCount, onFiltersPreview }) => {
@@ -143,7 +143,7 @@ const FiltersDialog: React.FC<FiltersDialogProps> = ({ onFiltersChange, resultsC
           "px-4 py-2 rounded-full border text-sm font-medium",
           "transition-all duration-200 ease-out transform",
           isSelected 
-            ? 'border-primary bg-primary text-primary-foreground scale-105 shadow-sm' 
+            ? 'border-primary bg-primary text-primary-foreground scale-105 shadow-xs' 
             : 'border-border hover:border-muted-foreground/50 text-foreground hover:bg-muted/50'
         )}
       >
@@ -166,7 +166,7 @@ const FiltersDialog: React.FC<FiltersDialogProps> = ({ onFiltersChange, resultsC
         </Button>
       </DialogTrigger>
       <DialogContent className="theme-light bg-background max-w-2xl max-h-[85vh] flex flex-col data-[state=open]:animate-enter data-[state=closed]:animate-exit">
-        <DialogHeader className="border-b border-border pb-4 flex-shrink-0">
+        <DialogHeader className="border-b border-border pb-4 shrink-0">
           <DialogTitle className="text-center text-lg font-semibold">Filtros</DialogTitle>
         </DialogHeader>
 
@@ -204,7 +204,7 @@ const FiltersDialog: React.FC<FiltersDialogProps> = ({ onFiltersChange, resultsC
                 <Calendar
                   initialFocus
                   mode="range"
-                  defaultMonth={dateRange?.from}
+                  {...(dateRange?.from ? { defaultMonth: dateRange.from } : {})}
                   selected={dateRange}
                   onSelect={setDateRange}
                   numberOfMonths={2}
@@ -323,7 +323,7 @@ const FiltersDialog: React.FC<FiltersDialogProps> = ({ onFiltersChange, resultsC
                     const value = Math.min(Number(e.target.value), priceRange[1]);
                     setPriceRange([value, priceRange[1]]);
                   }}
-                  className="w-full border border-border rounded-lg px-3 py-2 mt-1 bg-background text-foreground focus:ring-2 focus:ring-primary focus:border-primary outline-none"
+                  className="w-full border border-border rounded-lg px-3 py-2 mt-1 bg-background text-foreground focus:ring-2 focus:ring-primary focus:border-primary outline-hidden"
                   min={0}
                   max={priceRange[1]}
                 />
@@ -337,7 +337,7 @@ const FiltersDialog: React.FC<FiltersDialogProps> = ({ onFiltersChange, resultsC
                     const value = Math.max(Number(e.target.value), priceRange[0]);
                     setPriceRange([priceRange[0], value]);
                   }}
-                  className="w-full border border-border rounded-lg px-3 py-2 mt-1 bg-background text-foreground focus:ring-2 focus:ring-primary focus:border-primary outline-none"
+                  className="w-full border border-border rounded-lg px-3 py-2 mt-1 bg-background text-foreground focus:ring-2 focus:ring-primary focus:border-primary outline-hidden"
                   min={priceRange[0]}
                   max={200000}
                 />
@@ -387,7 +387,7 @@ const FiltersDialog: React.FC<FiltersDialogProps> = ({ onFiltersChange, resultsC
         </div>
 
         {/* Footer - Fixed at bottom */}
-        <div className="flex items-center justify-between pt-4 border-t border-border bg-background flex-shrink-0 -mx-6 px-6 -mb-6 pb-6 mt-auto">
+        <div className="flex items-center justify-between pt-4 border-t border-border bg-background shrink-0 -mx-6 px-6 -mb-6 pb-6 mt-auto">
           <Button 
             variant="ghost" 
             onClick={clearFilters}

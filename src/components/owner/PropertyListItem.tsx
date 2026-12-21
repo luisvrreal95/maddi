@@ -11,10 +11,10 @@ import {
 
 interface PropertyListItemProps {
   billboard: Billboard;
-  onClick?: () => void;
-  onEdit?: () => void;
-  onDelete?: () => void;
-  onPause?: () => void;
+  onClick?: (() => void) | undefined;
+  onEdit?: (() => void) | undefined;
+  onDelete?: (() => void) | undefined;
+  onPause?: (() => void) | undefined;
 }
 
 const PropertyListItem: React.FC<PropertyListItemProps> = ({ 
@@ -32,7 +32,7 @@ const PropertyListItem: React.FC<PropertyListItemProps> = ({
     >
       <div className="flex items-center gap-4">
         {/* Image */}
-        <div className="w-16 h-16 rounded-lg overflow-hidden flex-shrink-0 bg-muted relative">
+        <div className="w-16 h-16 rounded-lg overflow-hidden shrink-0 bg-muted relative">
           {billboard.image_url ? (
             <>
               <img src={billboard.image_url} alt={billboard.title} className="w-full h-full object-cover" />
@@ -64,7 +64,7 @@ const PropertyListItem: React.FC<PropertyListItemProps> = ({
             </span>
           </div>
           <p className="text-white/50 text-sm truncate flex items-center gap-1">
-            <MapPin className="w-3 h-3 flex-shrink-0" />
+            <MapPin className="w-3 h-3 shrink-0" />
             {billboard.address}, {billboard.city}
           </p>
           <div className="flex items-center gap-4 mt-1.5 text-xs text-muted-foreground">
@@ -81,7 +81,7 @@ const PropertyListItem: React.FC<PropertyListItemProps> = ({
         </div>
         
         {/* Price */}
-        <div className="text-right flex-shrink-0">
+        <div className="text-right shrink-0">
           <div className="flex items-baseline gap-1">
             <span className="text-xl font-bold text-primary">
               ${billboard.price_per_month.toLocaleString()}

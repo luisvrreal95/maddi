@@ -8,7 +8,7 @@ interface MultiImageUploadProps {
   value: string[];
   onChange: (urls: string[]) => void;
   userId: string;
-  maxImages?: number;
+  maxImages?: number | undefined;
 }
 
 const MultiImageUpload: React.FC<MultiImageUploadProps> = ({ 
@@ -92,14 +92,14 @@ const MultiImageUpload: React.FC<MultiImageUploadProps> = ({
   };
 
   const handleRemove = async (index: number) => {
-    const urlToRemove = value[index];
+    const urlToRemove = value[index] ?? '';
     
     try {
       // Extract path from URL
       const url = new URL(urlToRemove);
       const pathParts = url.pathname.split('/billboard-images/');
       if (pathParts.length > 1) {
-        const filePath = pathParts[1];
+        const filePath = pathParts[1] ?? '';
         await supabase.storage.from('billboard-images').remove([filePath]);
       }
     } catch (error) {

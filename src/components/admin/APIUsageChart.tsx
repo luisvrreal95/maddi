@@ -32,15 +32,15 @@ const API_COLORS: Record<string, string> = {
 const chartConfig = {
   tomtom: {
     label: "TomTom",
-    color: API_COLORS.tomtom,
+    color: API_COLORS["tomtom"] ?? "",
   },
   mapbox: {
     label: "Mapbox",
-    color: API_COLORS.mapbox,
+    color: API_COLORS["mapbox"] ?? "",
   },
   inegi: {
     label: "INEGI",
-    color: API_COLORS.inegi,
+    color: API_COLORS["inegi"] ?? "",
   },
 } satisfies ChartConfig;
 
@@ -93,7 +93,7 @@ const APIUsageChart = () => {
           screenCounts[screen] = (screenCounts[screen] || 0) + 1;
 
           // Daily counts
-          const day = format(new Date(log.request_timestamp), 'yyyy-MM-dd');
+          const day = format(new Date(log.request_timestamp ?? ''), 'yyyy-MM-dd');
           if (!dailyCounts[day]) {
             dailyCounts[day] = { tomtom: 0, mapbox: 0, inegi: 0 };
           }
@@ -265,21 +265,21 @@ const APIUsageChart = () => {
                 <Line 
                   type="monotone" 
                   dataKey="tomtom" 
-                  stroke={API_COLORS.tomtom} 
+                  stroke={API_COLORS["tomtom"]} 
                   strokeWidth={2}
                   dot={false}
                 />
                 <Line 
                   type="monotone" 
                   dataKey="mapbox" 
-                  stroke={API_COLORS.mapbox} 
+                  stroke={API_COLORS["mapbox"]} 
                   strokeWidth={2}
                   dot={false}
                 />
                 <Line 
                   type="monotone" 
                   dataKey="inegi" 
-                  stroke={API_COLORS.inegi} 
+                  stroke={API_COLORS["inegi"]} 
                   strokeWidth={2}
                   dot={false}
                 />

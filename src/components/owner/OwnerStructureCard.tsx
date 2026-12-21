@@ -9,7 +9,7 @@ export interface BookingRange { billboard_id: string; start_date: string; end_da
 export interface Structure { key: string; title: string; address: string; city: string; faces: Billboard[] }
 
 export type FaceStatus = 'paused' | 'rented' | 'available' | 'inactive';
-export const faceStatus = (b: Billboard, bookings: BookingRange[]): { status: FaceStatus; until?: Date } => {
+export const faceStatus = (b: Billboard, bookings: BookingRange[]): { status: FaceStatus; until?: Date | undefined } => {
   if (!b.is_available && b.pause_reason === 'owner') return { status: 'paused' };
   const today = new Date(); today.setHours(0, 0, 0, 0);
   const active = bookings.filter(x => x.billboard_id === b.id && new Date(x.start_date) <= today && new Date(x.end_date) >= today);
@@ -53,7 +53,7 @@ interface Props {
   bookings: BookingRange[];
   onOpenFace: (b: Billboard) => void;
   onEdit: (b: Billboard) => void;
-  onSetFacing?: (f: Billboard, s: Structure) => void;
+  onSetFacing?: ((f: Billboard, s: Structure) => void) | undefined;
   onPause: (b: Billboard) => void;
   onDelete: (b: Billboard) => void;
   onCalendar: (b: Billboard) => void;
@@ -61,7 +61,7 @@ interface Props {
 }
 
 const OwnerStructureCard: React.FC<Props> = ({ structure, bookings, onOpenFace, onEdit, onSetFacing, onPause, onDelete, onCalendar, onAddFace }) => {
-  const img = structure.faces[0].image_urls?.[0] || structure.faces[0].image_url;
+  const img = structure.faces[0]?.image_urls?.[0] || structure.faces[0]?.image_url;
   return (
     <div className="bg-card border border-border rounded-3xl overflow-hidden">
       <div className="relative h-36 bg-secondary">

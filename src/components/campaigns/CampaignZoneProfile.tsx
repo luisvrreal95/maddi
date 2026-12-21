@@ -5,9 +5,9 @@ import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 
 interface CampaignZoneProfileProps {
-  socioeconomicLevel?: string | null;
-  commercialEnvironment?: string | null;
-  nearbyBusinessesCount?: number | null;
+  socioeconomicLevel?: string | null | undefined;
+  commercialEnvironment?: string | null | undefined;
+  nearbyBusinessesCount?: number | null | undefined;
 }
 
 function getNSEPosition(level: string): number {
@@ -116,7 +116,7 @@ const CampaignZoneProfile: React.FC<CampaignZoneProfileProps> = ({
 
       {/* Disclaimer */}
       <div className="flex items-start gap-2 mt-4 p-3 bg-muted/50 rounded-lg">
-        <Info className="w-4 h-4 text-muted-foreground flex-shrink-0 mt-0.5" />
+        <Info className="w-4 h-4 text-muted-foreground shrink-0 mt-0.5" />
         <p className="text-xs text-muted-foreground">
           Estimaciones basadas en actividad económica · Fuente: INEGI (DENUE)
         </p>

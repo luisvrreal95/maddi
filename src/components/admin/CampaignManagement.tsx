@@ -48,7 +48,7 @@ interface Campaign {
     id: string;
     commission_amount: number;
     owner_payout: number;
-    payment_status: string;
+    payment_status: string | null;
   } | null;
 }
 
@@ -143,7 +143,7 @@ const CampaignManagement = () => {
         if (campaign?.commission) {
           const { error } = await supabase
             .from('platform_commissions')
-            .update({ payment_status: 'paid', payment_date: new Date().toISOString().split('T')[0] })
+            .update({ payment_status: 'paid', payment_date: new Date().toISOString().split('T')[0] ?? null })
             .eq('id', campaign.commission.id);
           if (error) throw error;
         }
@@ -191,7 +191,7 @@ const CampaignManagement = () => {
     return <Badge variant={config.variant}>{config.label}</Badge>;
   };
 
-  const getPaymentBadge = (status: string | undefined) => {
+  const getPaymentBadge = (status: string | null | undefined) => {
     if (!status) return <Badge variant="outline">Sin comisión</Badge>;
     const variants: Record<string, { variant: "default" | "secondary" | "destructive" | "outline"; label: string }> = {
       pending: { variant: 'secondary', label: 'Pendiente' },

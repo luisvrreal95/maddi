@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import {
   LayoutDashboard,
   Users,
@@ -29,7 +29,7 @@ const superAdminTabs = [
 interface AdminHeaderProps {
   activeTab: string;
   onTabChange: (tab: string) => void;
-  isSuperAdmin?: boolean;
+  isSuperAdmin?: boolean | undefined;
 }
 
 const AdminHeader = ({ activeTab, onTabChange, isSuperAdmin = false }: AdminHeaderProps) => {

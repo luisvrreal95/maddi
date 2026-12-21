@@ -41,10 +41,10 @@ interface TrafficAnalyticsPublicProps {
 }
 
 interface TrafficDataRecord {
-  estimated_daily_impressions: number;
-  recorded_at: string;
-  confidence: number;
-  free_flow_speed: number;
+  estimated_daily_impressions: number | null;
+  recorded_at: string | null;
+  confidence: number | null;
+  free_flow_speed: number | null;
 }
 
 // Generate simulated hourly traffic data based on road type with peak highlighting
@@ -174,7 +174,7 @@ export const TrafficAnalyticsPublic: React.FC<TrafficAnalyticsPublicProps> = ({
           setDataSource('live');
           
           // Use latest impressions from traffic_data if available
-          if (data[0].estimated_daily_impressions) {
+          if (data[0]?.estimated_daily_impressions) {
             setDailyImpressions(data[0].estimated_daily_impressions);
           }
           

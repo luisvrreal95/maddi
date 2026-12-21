@@ -117,8 +117,8 @@ const AdvertisingSection: React.FC = () => {
             return (
               <div
                 key={index}
-                className={`flex-shrink-0 transition-all duration-500 ${
-                  isBlurred ? 'opacity-50 blur-sm grayscale' : 'opacity-100'
+                className={`shrink-0 transition-all duration-500 ${
+                  isBlurred ? 'opacity-50 blur-xs grayscale' : 'opacity-100'
                 }`}
                 style={{ width: '450px' }}
               >

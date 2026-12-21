@@ -16,7 +16,7 @@ import {
 
 interface ZoneIndicatorProps {
   pointsOfInterest: string[] | null;
-  className?: string;
+  className?: string | undefined;
 }
 
 interface ZoneInfo {
@@ -148,7 +148,10 @@ function classifyPOIs(pois: string[]): ZoneInfo[] {
   const classifiedZones = Object.entries(zoneScores)
     .sort(([, a], [, b]) => b - a)
     .slice(0, 3) // Top 3 zones
-    .map(([key]) => ZONE_CLASSIFICATIONS[key].zone);
+    .flatMap(([key]) => {
+      const zone = ZONE_CLASSIFICATIONS[key]?.zone;
+      return zone ? [zone] : [];
+    });
 
   return classifiedZones;
 }

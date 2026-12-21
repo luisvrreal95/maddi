@@ -39,7 +39,7 @@ const EvidenceTodoBanner: React.FC<Props> = ({ role, onOpen }) => {
   return (
     <div className="mb-6 rounded-2xl border border-primary/30 bg-primary/5 p-4 md:p-5">
       <div className="flex items-start gap-3">
-        <div className="w-10 h-10 rounded-xl bg-primary/15 flex items-center justify-center flex-shrink-0">
+        <div className="w-10 h-10 rounded-xl bg-primary/15 flex items-center justify-center shrink-0">
           {owner ? <Camera className="w-5 h-5 text-primary" /> : <ShieldCheck className="w-5 h-5 text-primary" />}
         </div>
         <div className="flex-1 min-w-0">
@@ -57,7 +57,7 @@ const EvidenceTodoBanner: React.FC<Props> = ({ role, onOpen }) => {
                   <p className="text-sm font-medium text-foreground truncate">{t.title}</p>
                   <p className="text-xs text-muted-foreground">{rowLabel(t)}</p>
                 </div>
-                <Button size="sm" onClick={() => onOpen(t.id)} className="flex-shrink-0">
+                <Button size="sm" onClick={() => onOpen(t.id)} className="shrink-0">
                   {owner ? (t.payout_status === 'disputed' ? 'Ver reporte' : 'Subir evidencia') : 'Revisar fotos'}
                   <ChevronRight className="w-4 h-4 ml-1" />
                 </Button>

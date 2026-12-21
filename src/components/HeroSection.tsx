@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import { MapPin, CalendarDays, Search, Loader2, Store, Building2, Navigation } from 'lucide-react';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
@@ -34,7 +34,7 @@ const HeroSection: React.FC<{ available?: Billboard[] }> = ({ available = [] }) 
   const [isLoading, setIsLoading] = useState(false);
   const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null);
   const [selectedCoords, setSelectedCoords] = useState<{ lat: number; lng: number } | null>(null);
-  const debounceRef = useRef<ReturnType<typeof setTimeout>>();
+  const debounceRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const inputRef = useRef<HTMLInputElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const geoRequestedRef = useRef(false);
@@ -202,7 +202,7 @@ const HeroSection: React.FC<{ available?: Billboard[] }> = ({ available = [] }) 
             {/* Location field */}
             <div className="flex-1 relative">
               <div className="flex items-center gap-3 px-5 py-4 max-sm:px-4 max-sm:py-3 ">
-                <MapPin className="w-5 h-5 text-muted-foreground flex-shrink-0" />
+                <MapPin className="w-5 h-5 text-muted-foreground shrink-0" />
                 <div className="flex-1">
                   <label className="text-muted-foreground text-xs font-medium">Ubicación</label>
                   <input
@@ -212,7 +212,7 @@ const HeroSection: React.FC<{ available?: Billboard[] }> = ({ available = [] }) 
                     onChange={(e) => { setLocation(e.target.value); setSelectedCoords(null); }}
                     onFocus={() => { requestGeolocation(); if (suggestions.length > 0) setShowSuggestions(true); }}
                     placeholder="Plaza, colonia o dirección"
-                    className="w-full bg-transparent text-foreground text-base outline-none placeholder:text-muted-foreground mt-0.5"
+                    className="w-full bg-transparent text-foreground text-base outline-hidden placeholder:text-muted-foreground mt-0.5"
                   />
                 </div>
                 {isLoading && <Loader2 className="w-4 h-4 text-muted-foreground animate-spin" />}
@@ -243,7 +243,7 @@ const HeroSection: React.FC<{ available?: Billboard[] }> = ({ available = [] }) 
                         <p className="text-foreground text-sm truncate">{s.displayName || s.name}</p>
                         <p className="text-muted-foreground text-xs truncate">{s.displayContext || s.address}</p>
                       </div>
-                      <span className="text-muted-foreground text-xs bg-white/5 px-2 py-0.5 rounded-full flex-shrink-0">
+                      <span className="text-muted-foreground text-xs bg-white/5 px-2 py-0.5 rounded-full shrink-0">
                         {getTypeLabel(s.type, s)}
                       </span>
                       {s.distance && (
@@ -264,7 +264,7 @@ const HeroSection: React.FC<{ available?: Billboard[] }> = ({ available = [] }) 
               <Popover>
                 <PopoverTrigger asChild>
                   <button className="w-full flex items-center gap-3 px-5 py-4 text-left ">
-                    <CalendarDays className="w-5 h-5 text-muted-foreground flex-shrink-0" />
+                    <CalendarDays className="w-5 h-5 text-muted-foreground shrink-0" />
                     <div className="flex-1">
                       <label className="text-muted-foreground text-xs font-medium">Fechas</label>
                       <p className={cn("text-base mt-0.5", dateRange?.from ? "text-foreground" : "text-muted-foreground")}>

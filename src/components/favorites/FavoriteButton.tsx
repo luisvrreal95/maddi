@@ -8,9 +8,9 @@ import AddToFolderDialog from './AddToFolderDialog';
 
 interface FavoriteButtonProps {
   billboardId: string;
-  className?: string;
-  variant?: 'icon' | 'button';
-  showFolderDialog?: boolean;
+  className?: string | undefined;
+  variant?: 'icon' | 'button' | undefined;
+  showFolderDialog?: boolean | undefined;
 }
 
 const FavoriteButton: React.FC<FavoriteButtonProps> = ({ 

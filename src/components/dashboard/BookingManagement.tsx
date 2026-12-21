@@ -9,7 +9,7 @@ import {
   ArrowLeft
 } from 'lucide-react';
 import { toast } from 'sonner';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { differenceInDays, format, isAfter, isBefore } from 'date-fns';
 import { es } from 'date-fns/locale';
 import EvidencePanel from '@/components/booking/EvidencePanel';
@@ -34,10 +34,10 @@ interface Booking {
   notes: string | null;
   ad_design_url: string | null;
   created_at: string;
-  payment_status?: string;
-  stripe_payment_intent_id?: string | null;
-  billboard?: { title: string; address: string; city: string; image_url?: string | null; };
-  profile?: { full_name: string; company_name: string | null; };
+  payment_status?: string | undefined;
+  stripe_payment_intent_id?: string | null | undefined;
+  billboard?: { title: string; address: string; city: string; image_url?: string | null; } | undefined;
+  profile?: { full_name: string; company_name: string | null; } | undefined;
 }
 
 type Tab = 'pending' | 'approved' | 'past';
@@ -81,6 +81,7 @@ const BookingManagement: React.FC = () => {
             .subscribe();
           return () => { supabase.removeChannel(channel); };
         }
+        return undefined;
       };
       setupRealtimeSubscription();
     }
@@ -105,7 +106,7 @@ const BookingManagement: React.FC = () => {
   const fetchBookings = async () => {
     try {
       const { data: billboards, error: billboardsError } = await supabase
-        .from('billboards').select('id').eq('owner_id', user?.id);
+        .from('billboards').select('id').eq('owner_id', user?.id ?? '');
       if (billboardsError) throw billboardsError;
       if (!billboards || billboards.length === 0) { setBookings([]); setIsLoading(false); return; }
       const billboardIds = billboards.map(b => b.id);
@@ -499,9 +500,9 @@ const BookingManagement: React.FC = () => {
                 <div className="flex gap-3 md:gap-4 p-3 md:p-4">
                   {/* Billboard thumbnail */}
                   {booking.billboard?.image_url ? (
-                    <img src={booking.billboard.image_url} alt="" className="w-14 h-14 md:w-20 md:h-20 rounded-xl object-cover flex-shrink-0" />
+                    <img src={booking.billboard.image_url} alt="" className="w-14 h-14 md:w-20 md:h-20 rounded-xl object-cover shrink-0" />
                   ) : (
-                    <div className="w-14 h-14 md:w-20 md:h-20 rounded-xl bg-muted flex items-center justify-center flex-shrink-0">
+                    <div className="w-14 h-14 md:w-20 md:h-20 rounded-xl bg-muted flex items-center justify-center shrink-0">
                       <MapPin className="w-5 h-5 md:w-6 md:h-6 text-white/20" />
                     </div>
                   )}
@@ -514,7 +515,7 @@ const BookingManagement: React.FC = () => {
                           {booking.profile?.company_name || booking.profile?.full_name} · {days} días
                         </p>
                       </div>
-                      <ChevronRight className="w-4 h-4 text-white/20 group-hover:text-muted-foreground flex-shrink-0 mt-1 transition-colors" />
+                      <ChevronRight className="w-4 h-4 text-white/20 group-hover:text-muted-foreground shrink-0 mt-1 transition-colors" />
                     </div>
                     
                     <div className="flex items-center justify-between mt-2">

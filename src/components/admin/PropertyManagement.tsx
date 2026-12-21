@@ -19,7 +19,7 @@ import {
 import { Eye, Trash2, Loader2, MapPin, ExternalLink, AlertTriangle, ImageIcon, Plus, X } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 import { toast } from "sonner";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, Link } from "@/lib/router-compat";
 
 interface Property {
   id: string;
@@ -264,15 +264,15 @@ const PropertyManagement = () => {
         const updatedImages = [...currentImages, ...newUrls];
         const { error } = await supabase
           .from('billboards')
-          .update({ image_url: updatedImages[0], image_urls: updatedImages })
+          .update({ image_url: updatedImages[0] ?? null, image_urls: updatedImages })
           .eq('id', property.id);
 
         if (error) throw error;
 
         // Update local state
-        const updatedProperty = { ...property, image_url: updatedImages[0], image_urls: updatedImages };
+        const updatedProperty = { ...property, image_url: updatedImages[0] ?? null, image_urls: updatedImages };
         setImageDialog({ open: true, property: updatedProperty });
-        setProperties(prev => prev.map(p => p.id === property.id ? { ...p, image_url: updatedImages[0], image_urls: updatedImages } : p));
+        setProperties(prev => prev.map(p => p.id === property.id ? { ...p, image_url: updatedImages[0] ?? null, image_urls: updatedImages } : p));
         toast.success("Éxito", { description: `${newUrls.length} imagen(es) subida(s)` });
       }
     } catch (error) {
@@ -290,13 +290,14 @@ const PropertyManagement = () => {
 
     const currentImages = getPropertyImages(property);
     const urlToRemove = currentImages[index];
+    if (!urlToRemove) return;
 
     // Delete from storage
     try {
       const url = new URL(urlToRemove);
       const pathParts = url.pathname.split('/billboard-images/');
       if (pathParts.length > 1) {
-        const filePath = decodeURIComponent(pathParts[1]);
+        const filePath = decodeURIComponent(pathParts[1] ?? '');
         await supabase.storage.from('billboard-images').remove([filePath]);
       }
     } catch (err) {

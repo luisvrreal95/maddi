@@ -4,11 +4,11 @@ import { useFavorites } from '@/hooks/useFavorites';
 import { useAuth } from '@/hooks/useAuth';
 import AddToFolderDialog from '@/components/favorites/AddToFolderDialog';
 import { toast } from 'sonner';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 
 interface FavoriteHeartButtonProps {
   billboardId: string;
-  className?: string;
+  className?: string | undefined;
 }
 
 const FavoriteHeartButton: React.FC<FavoriteHeartButtonProps> = ({ billboardId, className = '' }) => {

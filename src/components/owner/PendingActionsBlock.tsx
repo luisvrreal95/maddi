@@ -1,5 +1,5 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import { AlertTriangle, Calendar, MessageSquare, Clock, ChevronRight } from 'lucide-react';
 import { format, differenceInDays } from 'date-fns';
 import { es } from 'date-fns/locale';
@@ -10,22 +10,22 @@ interface PendingAction {
   title: string;
   subtitle: string;
   link: string;
-  urgent?: boolean;
+  urgent?: boolean | undefined;
 }
 
 interface PendingActionsBlockProps {
   pendingBookings: Array<{
     id: string;
     billboard_id: string;
-    billboard?: { title: string };
+    billboard?: { title: string } | undefined;
     created_at: string;
     business_id: string;
-    profile?: { full_name: string; company_name?: string };
+    profile?: { full_name: string; company_name?: string } | undefined;
   }>;
   expiringBookings: Array<{
     id: string;
     billboard_id: string;
-    billboard?: { title: string };
+    billboard?: { title: string } | undefined;
     end_date: string;
     business_id: string;
   }>;
@@ -122,14 +122,14 @@ const PendingActionsBlock: React.FC<PendingActionsBlockProps> = ({
               action.urgent ? 'border-yellow-500/30' : 'border-white/5'
             } rounded-xl p-4 flex items-center gap-4 hover:bg-white/5 transition-colors group text-left`}
           >
-            <div className="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center flex-shrink-0">
+            <div className="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center shrink-0">
               {getIcon(action.type)}
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-white font-medium">{action.title}</p>
               <p className="text-white/50 text-sm truncate">{action.subtitle}</p>
             </div>
-            <ChevronRight className="w-5 h-5 text-muted-foreground group-hover:text-white/60 transition-colors flex-shrink-0" />
+            <ChevronRight className="w-5 h-5 text-muted-foreground group-hover:text-white/60 transition-colors shrink-0" />
           </button>
         ))}
       </div>

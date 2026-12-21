@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import { MapPin, Eye, Clock, Maximize, Check, Star, Store, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import FavoriteHeartButton from './FavoriteHeartButton';
@@ -12,8 +12,8 @@ interface OwnerInfo {
 }
 
 interface INEGIData {
-  socioeconomicLevel?: string;
-  nearbyBusinessesCount?: number;
+  socioeconomicLevel?: string | undefined;
+  nearbyBusinessesCount?: number | undefined;
 }
 
 interface SearchResultCardProps {
@@ -28,21 +28,21 @@ interface SearchResultCardProps {
     size: string;
     status: string;
     availability: string;
-    owner?: OwnerInfo;
-    averageRating?: number;
-    totalReviews?: number;
-    imageUrl?: string | null;
-    imageUrls?: string[] | null;
-    faceLabel?: string;
-    facing?: string | null;
-    siblings?: Array<{ id: string; faceLabel?: string; price: string }>;
+    owner?: OwnerInfo | undefined;
+    averageRating?: number | undefined;
+    totalReviews?: number | undefined;
+    imageUrl?: string | null | undefined;
+    imageUrls?: string[] | null | undefined;
+    faceLabel?: string | undefined;
+    facing?: string | null | undefined;
+    siblings?: Array<{ id: string; faceLabel?: string | undefined; price: string }> | undefined;
   };
   isSelected: boolean;
   onClick: () => void;
-  isInCompare?: boolean;
-  onToggleCompare?: (id: string) => void;
-  inegiData?: INEGIData;
-  onFaceChange?: (id: string) => void;
+  isInCompare?: boolean | undefined;
+  onToggleCompare?: ((id: string) => void) | undefined;
+  inegiData?: INEGIData | undefined;
+  onFaceChange?: ((id: string) => void) | undefined;
 }
 
 const SearchResultCard: React.FC<SearchResultCardProps> = ({ 
@@ -112,13 +112,13 @@ const SearchResultCard: React.FC<SearchResultCardProps> = ({
             <>
               <button
                 onClick={handlePrevImage}
-                className="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-card/80 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-card"
+                className="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-card/80 backdrop-blur-xs flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-card"
               >
                 <ChevronLeft className="w-4 h-4 text-foreground" />
               </button>
               <button
                 onClick={handleNextImage}
-                className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-card/80 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-card"
+                className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-card/80 backdrop-blur-xs flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-card"
               >
                 <ChevronRight className="w-4 h-4 text-foreground" />
               </button>
@@ -171,7 +171,7 @@ const SearchResultCard: React.FC<SearchResultCardProps> = ({
           {onToggleCompare && (
             <button
               onClick={handleCompareToggle}
-              className={`flex-shrink-0 w-6 h-6 rounded border-2 mr-3 flex items-center justify-center transition-all ${
+              className={`shrink-0 w-6 h-6 rounded border-2 mr-3 flex items-center justify-center transition-all ${
                 isInCompare 
                   ? 'bg-primary border-primary' 
                   : 'border-muted-foreground/30 hover:border-primary'
@@ -184,7 +184,7 @@ const SearchResultCard: React.FC<SearchResultCardProps> = ({
           <div className="flex-1 min-w-0 pr-3">
             <h3 className="text-foreground font-bold text-lg">{property.name}</h3>
             <div className="flex items-center gap-1 text-muted-foreground text-sm mt-1">
-              <MapPin className="w-4 h-4 flex-shrink-0" />
+              <MapPin className="w-4 h-4 shrink-0" />
               <span className="line-clamp-1">{property.address}</span>
             </div>
             {/* Rating Badge — prominent */}
@@ -204,7 +204,7 @@ const SearchResultCard: React.FC<SearchResultCardProps> = ({
               </span>
             )}
           </div>
-          <div className="flex items-center gap-2 flex-shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
             {allImages.length === 0 && <FavoriteHeartButton billboardId={property.id} />}
             <div className="flex items-center gap-1">
               <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />

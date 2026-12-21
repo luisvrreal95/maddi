@@ -1,5 +1,5 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import { MapPin, Monitor, Square, Footprints } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import type { HomeBillboards } from '@/hooks/useHomeBillboards';
@@ -23,7 +23,7 @@ const Eyebrow: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 );
 
 const shortAddress = (b: Billboard) => {
-  const raw = (b.address || '').split(' · ')[0];
+  const raw = (b.address || '').split(' · ')[0] ?? '';
   const cleaned = raw
     .replace(/,?\s*\b\d{5}\b/g, '')
     .replace(/,\s*(Baja California|B\.?C\.?N?\.?|BCN|México|Mexico)\b/gi, '')

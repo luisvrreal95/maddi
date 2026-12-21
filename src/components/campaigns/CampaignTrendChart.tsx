@@ -10,7 +10,7 @@ interface CampaignTrendChartProps {
   startDate: string;
   endDate: string;
   dailyImpressions: number;
-  isActive?: boolean;
+  isActive?: boolean | undefined;
 }
 
 const CampaignTrendChart: React.FC<CampaignTrendChartProps> = ({

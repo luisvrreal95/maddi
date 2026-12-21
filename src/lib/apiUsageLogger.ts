@@ -7,10 +7,10 @@ import { supabase } from "@/integrations/supabase/client";
 export function logAPIUsage(params: {
   api_name: string;          // tomtom | mapbox | inegi
   endpoint_type: string;     // traffic_flow | category_search | poi_overview | search | geocode | tile | demographics
-  billboard_id?: string;
-  source_screen?: string;    // billboard_detail | search | owner_dashboard | admin
-  response_status?: number;
-  latency_ms?: number;
+  billboard_id?: string | undefined;
+  source_screen?: string | undefined;    // billboard_detail | search | owner_dashboard | admin
+  response_status?: number | undefined;
+  latency_ms?: number | undefined;
 }) {
   supabase.from('api_usage_logs').insert({
     api_name: params.api_name,

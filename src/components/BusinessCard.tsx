@@ -5,7 +5,7 @@ interface BusinessCardProps {
   title: string;
   description: string;
   callToAction: string;
-  onRegister?: () => void;
+  onRegister?: (() => void) | undefined;
 }
 
 const BusinessCard: React.FC<BusinessCardProps> = ({

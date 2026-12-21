@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/hooks/useAuth';
@@ -8,9 +8,9 @@ import { supabase } from '@/integrations/supabase/client';
 interface Step {
   icon: string;
   title: string;
-  action?: string;
-  to?: string;
-  description?: string;
+  action?: string | undefined;
+  to?: string | undefined;
+  description?: string | undefined;
 }
 
 const OnboardingModal: React.FC = () => {

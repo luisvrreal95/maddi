@@ -6,10 +6,10 @@
  */
 export interface FaceKeyInput {
   id: string;
-  owner_id?: string | null;
+  owner_id?: string | null | undefined;
   latitude: number | string;
   longitude: number | string;
-  structure_id?: string | null;
+  structure_id?: string | null | undefined;
 }
 
 export const structureKey = (b: FaceKeyInput): string =>

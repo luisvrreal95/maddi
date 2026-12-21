@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, Link } from '@/lib/router-compat';
 import { useAuth } from '@/hooks/useAuth';
 import { useUserReviews, useOwnerReceivedReviews, Review, ReceivedReview } from '@/hooks/useReviews';
 import { supabase } from '@/integrations/supabase/client';
@@ -45,8 +45,8 @@ const StarRating = ({
   size = 'md',
 }: {
   rating: number;
-  onRatingChange?: (r: number) => void;
-  size?: 'sm' | 'md';
+  onRatingChange?: ((r: number) => void) | undefined;
+  size?: 'sm' | 'md' | undefined;
 }) => {
   const sizeClass = size === 'sm' ? 'w-4 h-4' : 'w-6 h-6';
   return (
@@ -292,7 +292,7 @@ const ReviewsPage: React.FC = () => {
           {/* Stats banner */}
           {ownerStats.totalReviews > 0 ? (
             <div className="bg-card border border-border rounded-xl px-6 py-4 mb-8 flex items-center gap-3">
-              <Star className="w-5 h-5 fill-primary text-primary flex-shrink-0" />
+              <Star className="w-5 h-5 fill-primary text-primary shrink-0" />
               <p className="text-foreground font-semibold">
                 {ownerStats.averageRating.toFixed(1)} promedio
                 <span className="text-muted-foreground font-normal ml-2">
@@ -320,7 +320,7 @@ const ReviewsPage: React.FC = () => {
               {ownerReviews.map((review: ReceivedReview) => (
                 <div key={review.id} className="bg-card border border-border rounded-xl p-4">
                   <div className="flex items-start gap-4">
-                    <div className="w-16 h-16 rounded-lg bg-secondary flex items-center justify-center overflow-hidden flex-shrink-0">
+                    <div className="w-16 h-16 rounded-lg bg-secondary flex items-center justify-center overflow-hidden shrink-0">
                       {review.billboard.image_url ? (
                         <img src={review.billboard.image_url} alt="" className="w-full h-full object-cover" />
                       ) : (
@@ -380,7 +380,7 @@ const ReviewsPage: React.FC = () => {
         {/* Business stats summary (Gap C) */}
         {reviews.length > 0 && (
           <div className="bg-card border border-border rounded-xl px-6 py-4 mb-8 flex items-center gap-3">
-            <Star className="w-5 h-5 fill-primary text-primary flex-shrink-0" />
+            <Star className="w-5 h-5 fill-primary text-primary shrink-0" />
             <p className="text-foreground font-semibold">
               Has escrito {reviews.length} {reviews.length === 1 ? 'reseña' : 'reseñas'}
               <span className="text-muted-foreground font-normal ml-2">
@@ -402,7 +402,7 @@ const ReviewsPage: React.FC = () => {
                   key={booking.id}
                   className="bg-card border border-border rounded-xl p-4 flex items-center gap-4"
                 >
-                  <div className="w-16 h-16 rounded-lg bg-secondary flex items-center justify-center overflow-hidden flex-shrink-0">
+                  <div className="w-16 h-16 rounded-lg bg-secondary flex items-center justify-center overflow-hidden shrink-0">
                     {booking.billboard.image_url ? (
                       <img src={booking.billboard.image_url} alt="" className="w-full h-full object-cover" />
                     ) : (
@@ -447,7 +447,7 @@ const ReviewsPage: React.FC = () => {
               {reviews.map((review) => (
                 <div key={review.id} className="bg-card border border-border rounded-xl p-4">
                   <div className="flex items-start gap-4">
-                    <div className="w-16 h-16 rounded-lg bg-secondary flex items-center justify-center overflow-hidden flex-shrink-0">
+                    <div className="w-16 h-16 rounded-lg bg-secondary flex items-center justify-center overflow-hidden shrink-0">
                       {review.billboard?.image_url ? (
                         <img src={review.billboard.image_url} alt="" className="w-full h-full object-cover" />
                       ) : (

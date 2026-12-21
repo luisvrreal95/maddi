@@ -15,9 +15,9 @@ type AdminRole = "admin" | "super_admin";
 type AdminUserRow = {
   id: string;
   user_id: string;
-  role?: AdminRole;
-  email?: string | null;
-  created_at?: string | null;
+  role?: AdminRole | undefined;
+  email?: string | null | undefined;
+  created_at?: string | null | undefined;
 };
 
 type InvitationRow = {
@@ -61,8 +61,8 @@ const AdminSettings = ({ isSuperAdmin }: AdminSettingsProps) => {
         .from("admin_users")
         .select("id, user_id, role, email, created_at")
         .order("created_at", { ascending: false }) as any)) as {
-        data?: AdminUserRow[];
-        error?: any;
+        data?: AdminUserRow[] | undefined;
+        error?: any | undefined;
       };
 
       if (error) throw error;
@@ -84,8 +84,8 @@ const AdminSettings = ({ isSuperAdmin }: AdminSettingsProps) => {
         .from("admin_invitations")
         .select("id, email, role, expires_at, accepted_at, created_at")
         .order("created_at", { ascending: false }) as any)) as {
-        data?: InvitationRow[];
-        error?: any;
+        data?: InvitationRow[] | undefined;
+        error?: any | undefined;
       };
 
       if (error) throw error;

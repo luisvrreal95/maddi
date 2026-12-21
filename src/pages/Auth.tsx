@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate, Link, useSearchParams } from 'react-router-dom';
+import { useNavigate, Link, useSearchParams } from '@/lib/router-compat';
 import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
@@ -98,24 +98,24 @@ const Auth: React.FC = () => {
     
     const emailResult = emailSchema.safeParse(email);
     if (!emailResult.success) {
-      newErrors.email = emailResult.error.errors[0].message;
+      newErrors["email"] = emailResult.error.errors[0]?.message ?? '';
     }
 
     const passwordResult = passwordSchema.safeParse(password);
     if (!passwordResult.success) {
-      newErrors.password = passwordResult.error.errors[0].message;
+      newErrors["password"] = passwordResult.error.errors[0]?.message ?? '';
     }
 
     if (mode === 'signup') {
       const nameResult = nameSchema.safeParse(fullName);
       if (!nameResult.success) {
-        newErrors.fullName = nameResult.error.errors[0].message;
+        newErrors["fullName"] = nameResult.error.errors[0]?.message ?? '';
       }
       if (!selectedType) {
-        newErrors.type = 'Selecciona un tipo de cuenta';
+        newErrors["type"] = 'Selecciona un tipo de cuenta';
       }
       if (password !== confirmPassword) {
-        newErrors.confirmPassword = 'Las contraseñas no coinciden';
+        newErrors["confirmPassword"] = 'Las contraseñas no coinciden';
       }
     }
 
@@ -218,7 +218,7 @@ const Auth: React.FC = () => {
           <p className="text-primary font-semibold text-xl mb-8">{registeredEmail}</p>
           <div className="bg-muted rounded-xl p-6 border border-white/10 mb-6">
             <div className="flex items-start gap-3 text-left">
-              <CheckCircle className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
+              <CheckCircle className="w-5 h-5 text-primary mt-0.5 shrink-0" />
               <div>
                 <p className="text-white font-medium mb-1">Haz clic en el enlace del correo</p>
                 <p className="text-white/50 text-sm">
@@ -332,7 +332,7 @@ const Auth: React.FC = () => {
                       </button>
                     )}
                   </div>
-                  {errors.type && <p className="text-red-400 text-sm">{errors.type}</p>}
+                  {errors["type"] && <p className="text-red-400 text-sm">{errors["type"]}</p>}
                 </div>
 
                 <div className="space-y-2">
@@ -345,7 +345,7 @@ const Auth: React.FC = () => {
                     placeholder="Juan Pérez"
                     className="bg-white/5 border-white/10 text-white placeholder:text-muted-foreground h-12 rounded-xl focus:border-primary focus:ring-primary/20"
                   />
-                  {errors.fullName && <p className="text-red-400 text-sm">{errors.fullName}</p>}
+                  {errors["fullName"] && <p className="text-red-400 text-sm">{errors["fullName"]}</p>}
                 </div>
 
                 {/* Company name for owners */}
@@ -377,7 +377,7 @@ const Auth: React.FC = () => {
                 placeholder="tu@email.com"
                 className="bg-white/5 border-white/10 text-white placeholder:text-muted-foreground h-12 rounded-xl focus:border-primary focus:ring-primary/20"
               />
-              {errors.email && <p className="text-red-400 text-sm">{errors.email}</p>}
+              {errors["email"] && <p className="text-red-400 text-sm">{errors["email"]}</p>}
             </div>
 
             <div className="space-y-2">
@@ -399,7 +399,7 @@ const Auth: React.FC = () => {
                   {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                 </button>
               </div>
-              {errors.password && <p className="text-red-400 text-sm">{errors.password}</p>}
+              {errors["password"] && <p className="text-red-400 text-sm">{errors["password"]}</p>}
               {mode === 'login' && (
                 <button
                   type="button"
@@ -433,7 +433,7 @@ const Auth: React.FC = () => {
                       {showConfirmPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                     </button>
                   </div>
-                  {errors.confirmPassword && <p className="text-red-400 text-sm">{errors.confirmPassword}</p>}
+                  {errors["confirmPassword"] && <p className="text-red-400 text-sm">{errors["confirmPassword"]}</p>}
                 </div>
 
                 {selectedType === 'owner' && (

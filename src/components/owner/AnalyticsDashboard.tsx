@@ -38,7 +38,7 @@ import {
 interface AnalyticsDashboardProps {
   billboards: Billboard[];
   userId: string;
-  onViewDashboard?: (billboard: Billboard) => void;
+  onViewDashboard?: ((billboard: Billboard) => void) | undefined;
 }
 
 interface Booking {
@@ -351,7 +351,7 @@ const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({ billboards, use
                     ~{((mostViewedBillboard.daily_impressions || 0) / 1000).toFixed(0)}K vistas/día
                   </p>
                 </div>
-                <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center flex-shrink-0">
+                <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center shrink-0">
                   <MapPin className="w-6 h-6 text-white/60" />
                 </div>
               </div>
@@ -489,7 +489,7 @@ const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({ billboards, use
                       <tr key={billboard.id} className="border-b border-white/5 hover:bg-white/5">
                         <td className="py-4 px-4">
                           <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 rounded-lg bg-muted overflow-hidden flex-shrink-0">
+                            <div className="w-10 h-10 rounded-lg bg-muted overflow-hidden shrink-0">
                               {billboard.image_url ? (
                                 <img src={billboard.image_url} alt={billboard.title} className="w-full h-full object-cover" />
                               ) : (
@@ -520,7 +520,7 @@ const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({ billboards, use
                   <p className="text-white/60 text-sm mt-1">Revisa el perfil demográfico, tráfico y zona comercial de tus espectaculares</p>
                 </div>
                 <Button
-                  onClick={() => onViewDashboard(billboards[0])}
+                  onClick={() => { const first = billboards[0]; if (first) onViewDashboard(first); }}
                   variant="outline"
                   className="border-blue-500/30 text-blue-400 hover:bg-blue-500/10"
                 >

@@ -7,7 +7,7 @@ interface OwnerPropertyCardProps {
   billboard: Billboard;
   onEdit: () => void;
   onDelete: () => void;
-  onPause?: () => void;
+  onPause?: (() => void) | undefined;
 }
 
 interface TrafficData {
@@ -102,8 +102,8 @@ const OwnerPropertyCard: React.FC<OwnerPropertyCardProps> = ({ billboard, onEdit
           .limit(2);
 
         if (!error && data && data.length >= 2) {
-          const current = data[0].estimated_daily_impressions || 0;
-          const previous = data[1].estimated_daily_impressions || 0;
+          const current = data[0]?.estimated_daily_impressions || 0;
+          const previous = data[1]?.estimated_daily_impressions || 0;
           if (previous > 0) {
             const change = ((current - previous) / previous) * 100;
             setImpressionChange(change);
@@ -147,7 +147,7 @@ const OwnerPropertyCard: React.FC<OwnerPropertyCardProps> = ({ billboard, onEdit
         </div>
       )}
       {/* Image - Always show with fixed height */}
-      <div className="relative mb-4 rounded-xl overflow-hidden h-40 flex-shrink-0">
+      <div className="relative mb-4 rounded-xl overflow-hidden h-40 shrink-0">
         {billboard.image_url ? (
           <>
             <img src={billboard.image_url} alt={billboard.title} className="w-full h-full object-cover" />

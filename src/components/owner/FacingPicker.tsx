@@ -11,7 +11,7 @@ interface FacingPickerProps {
   value: string | null;
   onChange: (key: string) => void;
   /** Cara ya existente (se muestra en gris como referencia) */
-  otherFace?: { label: string; facing: string | null };
+  otherFace?: { label: string; facing: string | null } | undefined;
   currentLabel: string;
 }
 
@@ -58,7 +58,7 @@ const FacingPicker: React.FC<FacingPickerProps> = ({ latitude, longitude, mapbox
         <circle r="9" fill="#111" />
         <circle r="3.5" fill="#9BFF43" />
       </svg>
-      <div className="absolute right-3 bottom-3 flex flex-col rounded-xl overflow-hidden border border-[#CBD6CF] bg-white shadow-sm">
+      <div className="absolute right-3 bottom-3 flex flex-col rounded-xl overflow-hidden border border-[#CBD6CF] bg-white shadow-xs">
         <button type="button" aria-label="Acercar" onClick={() => map.current?.zoomIn({ duration: 250 })} className="w-9 h-9 text-lg font-semibold text-[#111] hover:bg-[#EEF3F0]">+</button>
         <button type="button" aria-label="Alejar" onClick={() => map.current?.zoomOut({ duration: 250 })} className="w-9 h-9 text-lg font-semibold text-[#111] border-t border-[#CBD6CF] hover:bg-[#EEF3F0]">−</button>
       </div>
@@ -76,7 +76,7 @@ const FacingPicker: React.FC<FacingPickerProps> = ({ latitude, longitude, mapbox
             aria-label={`Mira al ${f.label}`}
             aria-pressed={selected}
             className={cn(
-              'absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-2 font-bold flex items-center justify-center transition-all shadow-sm',
+              'absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-2 font-bold flex items-center justify-center transition-all shadow-xs',
               selected
                 ? 'w-10 h-10 text-xs bg-[#9BFF43] border-[#111] text-[#111] ring-4 ring-[#9BFF43]/40'
                 : isOther
