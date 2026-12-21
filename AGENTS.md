@@ -7,3 +7,5 @@
 - Server logic stays in Lovable Cloud functions under `supabase/functions/`, called with `supabase.functions.invoke`. Why: the web app and the mobile app share the same endpoints.
 - Colour tokens are HSL channel triplets read as `hsl(var(--token))`, mapped to utilities in `@theme inline`. Why: `.theme-light` / `.theme-dark` scopes override the same variables per route.
 - `react-day-picker` stays on v8 and `date-fns` on v3. Why: the calendar component and click-click range selection are written for that API.
+- The phone app lives in `expo/` and reads or writes data only through operations declared with `apiHandlers` in `src/routes/api/public/`, called from the generated `expo/lib/api.gen.ts`. Why: installed app builds keep working when tables change.
+- The phone app is dark in both appearances and sets type through `expo/lib/fonts.ts` (a Poppins family per weight, never `fontWeight`). Why: React Native picks a custom font's weight by family name.

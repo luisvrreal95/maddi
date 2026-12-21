@@ -20,15 +20,17 @@ const variantStyles = {
 };
 
 const textVariantStyles = {
-  default: "font-semibold text-primary-foreground",
-  tinted: "font-semibold text-primary",
+  default: "text-primary-foreground",
+  tinted: "text-primary",
   ghost: "text-primary",
 };
 
 export function Button({ variant = "default", children, className, ...props }: ButtonProps) {
   return (
     <Pressable accessibilityRole="button" className={cn(baseStyles, variantStyles[variant], className)} {...props}>
-      <Text className={textVariantStyles[variant]}>{children}</Text>
+      <Text weight={variant === "ghost" ? "medium" : "semibold"} className={textVariantStyles[variant]}>
+        {children}
+      </Text>
     </Pressable>
   );
 }

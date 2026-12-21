@@ -30,6 +30,9 @@ import { Route as BillboardIdRouteImport } from './routes/billboard/$id'
 import { Route as OwnerIndexRouteImport } from './routes/owner/index'
 import { Route as OwnerAddPropertyRouteImport } from './routes/owner/add-property'
 import { Route as ProfileUserIdRouteImport } from './routes/profile/$userId'
+import { Route as ApiPublicBillboardsRouteImport } from './routes/api/public/billboards'
+import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
+import { Route as ApiPublicBillboardsIdRouteImport } from './routes/api/public/billboards.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -136,6 +139,21 @@ const ProfileUserIdRoute = ProfileUserIdRouteImport.update({
   path: '/profile/$userId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicBillboardsRoute = ApiPublicBillboardsRouteImport.update({
+  id: '/api/public/billboards',
+  path: '/api/public/billboards',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
+  id: '/api/public/version',
+  path: '/api/public/version',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicBillboardsIdRoute = ApiPublicBillboardsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicBillboardsRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -159,6 +177,9 @@ export interface FileRoutesByFullPath {
   '/profile/$userId': typeof ProfileUserIdRoute
   '/admin/': typeof AdminIndexRoute
   '/owner/': typeof OwnerIndexRoute
+  '/api/public/billboards': typeof ApiPublicBillboardsRouteWithChildren
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/billboards/$id': typeof ApiPublicBillboardsIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -182,6 +203,9 @@ export interface FileRoutesByTo {
   '/profile/$userId': typeof ProfileUserIdRoute
   '/admin': typeof AdminIndexRoute
   '/owner': typeof OwnerIndexRoute
+  '/api/public/billboards': typeof ApiPublicBillboardsRouteWithChildren
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/billboards/$id': typeof ApiPublicBillboardsIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -206,6 +230,9 @@ export interface FileRoutesById {
   '/profile/$userId': typeof ProfileUserIdRoute
   '/admin/': typeof AdminIndexRoute
   '/owner/': typeof OwnerIndexRoute
+  '/api/public/billboards': typeof ApiPublicBillboardsRouteWithChildren
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/billboards/$id': typeof ApiPublicBillboardsIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -231,6 +258,9 @@ export interface FileRouteTypes {
     | '/profile/$userId'
     | '/admin/'
     | '/owner/'
+    | '/api/public/billboards'
+    | '/api/public/version'
+    | '/api/public/billboards/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -254,6 +284,9 @@ export interface FileRouteTypes {
     | '/profile/$userId'
     | '/admin'
     | '/owner'
+    | '/api/public/billboards'
+    | '/api/public/version'
+    | '/api/public/billboards/$id'
   id:
     | '__root__'
     | '/'
@@ -277,6 +310,9 @@ export interface FileRouteTypes {
     | '/profile/$userId'
     | '/admin/'
     | '/owner/'
+    | '/api/public/billboards'
+    | '/api/public/version'
+    | '/api/public/billboards/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -301,6 +337,8 @@ export interface RootRouteChildren {
   ProfileUserIdRoute: typeof ProfileUserIdRoute
   AdminIndexRoute: typeof AdminIndexRoute
   OwnerIndexRoute: typeof OwnerIndexRoute
+  ApiPublicBillboardsRoute: typeof ApiPublicBillboardsRouteWithChildren
+  ApiPublicVersionRoute: typeof ApiPublicVersionRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -452,8 +490,40 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProfileUserIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/billboards': {
+      id: '/api/public/billboards'
+      path: '/api/public/billboards'
+      fullPath: '/api/public/billboards'
+      preLoaderRoute: typeof ApiPublicBillboardsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/version': {
+      id: '/api/public/version'
+      path: '/api/public/version'
+      fullPath: '/api/public/version'
+      preLoaderRoute: typeof ApiPublicVersionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/billboards/$id': {
+      id: '/api/public/billboards/$id'
+      path: '/$id'
+      fullPath: '/api/public/billboards/$id'
+      preLoaderRoute: typeof ApiPublicBillboardsIdRouteImport
+      parentRoute: typeof ApiPublicBillboardsRoute
+    }
   }
 }
+
+interface ApiPublicBillboardsRouteChildren {
+  ApiPublicBillboardsIdRoute: typeof ApiPublicBillboardsIdRoute
+}
+
+const ApiPublicBillboardsRouteChildren: ApiPublicBillboardsRouteChildren = {
+  ApiPublicBillboardsIdRoute: ApiPublicBillboardsIdRoute,
+}
+
+const ApiPublicBillboardsRouteWithChildren =
+  ApiPublicBillboardsRoute._addFileChildren(ApiPublicBillboardsRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -477,6 +547,8 @@ const rootRouteChildren: RootRouteChildren = {
   ProfileUserIdRoute: ProfileUserIdRoute,
   AdminIndexRoute: AdminIndexRoute,
   OwnerIndexRoute: OwnerIndexRoute,
+  ApiPublicBillboardsRoute: ApiPublicBillboardsRouteWithChildren,
+  ApiPublicVersionRoute: ApiPublicVersionRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
