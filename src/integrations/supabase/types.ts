@@ -25,6 +25,7 @@ export type Database = {
           role: string
           token: string
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string | null
           created_at?: string
@@ -57,6 +58,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           email?: string | null
@@ -90,6 +92,7 @@ export type Database = {
           source_screen: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           api_name: string
           billboard_id?: string | null
@@ -150,13 +153,11 @@ export type Database = {
           points_of_interest: string[] | null
           price_per_month: number
           state: string
-          structure_id: string | null
-          face_label: string | null
-          facing: string | null
           title: string
           updated_at: string
           width_m: number
         }
+        ComputedFields: never
         Insert: {
           address: string
           billboard_type?: string
@@ -182,9 +183,6 @@ export type Database = {
           points_of_interest?: string[] | null
           price_per_month: number
           state: string
-          structure_id?: string | null
-          face_label?: string | null
-          facing?: string | null
           title: string
           updated_at?: string
           width_m: number
@@ -214,9 +212,6 @@ export type Database = {
           points_of_interest?: string[] | null
           price_per_month?: number
           state?: string
-          structure_id?: string | null
-          face_label?: string | null
-          facing?: string | null
           title?: string
           updated_at?: string
           width_m?: number
@@ -232,6 +227,7 @@ export type Database = {
           reason: string | null
           start_date: string
         }
+        ComputedFields: never
         Insert: {
           billboard_id: string
           created_at?: string
@@ -272,6 +268,7 @@ export type Database = {
           total_price: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ad_design_url?: string | null
           billboard_id: string
@@ -316,6 +313,7 @@ export type Database = {
           message: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -341,6 +339,7 @@ export type Database = {
           last_message_at: string
           owner_id: string
         }
+        ComputedFields: never
         Insert: {
           billboard_id: string
           business_id: string
@@ -381,6 +380,7 @@ export type Database = {
           user_id: string
           width_px: number
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -421,6 +421,7 @@ export type Database = {
           type: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           entity_id?: string | null
@@ -456,6 +457,7 @@ export type Database = {
           status: string
           template_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error_message?: string | null
@@ -488,6 +490,7 @@ export type Database = {
           transactional_email_ttl_minutes: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           auth_email_ttl_minutes?: number
           batch_size?: number
@@ -516,6 +519,7 @@ export type Database = {
           token: string
           used_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -540,6 +544,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -564,6 +569,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           billboard_id: string
           created_at?: string
@@ -610,6 +616,7 @@ export type Database = {
           raw_denue_data: Json | null
           socioeconomic_level: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_summary?: string | null
           audience_profile?: string | null
@@ -657,6 +664,7 @@ export type Database = {
           is_read: boolean
           sender_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           conversation_id: string
@@ -695,6 +703,7 @@ export type Database = {
           type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -747,6 +756,7 @@ export type Database = {
           total_amount: number
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           booking_id: string
           commission_amount: number
@@ -786,7 +796,7 @@ export type Database = {
           billboard_id: string
           computed_at: string
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           expires_at: string
           id: string
           lat: number
@@ -794,11 +804,12 @@ export type Database = {
           radius: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           billboard_id: string
           computed_at?: string
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           expires_at?: string
           id?: string
           lat: number
@@ -810,7 +821,7 @@ export type Database = {
           billboard_id?: string
           computed_at?: string
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           expires_at?: string
           id?: string
           lat?: number
@@ -839,6 +850,7 @@ export type Database = {
           start_date: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           billboard_id: string
           created_at?: string
@@ -890,6 +902,7 @@ export type Database = {
           verification_status: string | null
           verification_submitted_at: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           company_name?: string | null
@@ -943,6 +956,7 @@ export type Database = {
           rating: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           billboard_id: string
           booking_id: string
@@ -990,6 +1004,7 @@ export type Database = {
           source: string
           traffic_daily_estimate: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1033,6 +1048,7 @@ export type Database = {
           zone_category: string | null
           zone_multiplier: number | null
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           cpm_base?: number | null
@@ -1087,6 +1103,7 @@ export type Database = {
           metadata: Json | null
           reason: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -1113,6 +1130,7 @@ export type Database = {
           id: string
           recorded_at: string | null
         }
+        ComputedFields: never
         Insert: {
           billboard_id: string
           confidence?: number | null
@@ -1148,6 +1166,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1175,6 +1194,7 @@ export type Database = {
           updated_at: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           address_proof_url?: string | null
           created_at?: string | null
@@ -1210,7 +1230,10 @@ export type Database = {
         Args: { message_id: number; queue_name: string }
         Returns: boolean
       }
-      email_queue_dispatch: { Args: never; Returns: undefined }
+      email_queue_dispatch: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       enqueue_email: {
         Args: { payload: Json; queue_name: string }
         Returns: number
