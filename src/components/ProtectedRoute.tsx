@@ -1,7 +1,19 @@
-import { ReactNode } from "react";
-import { Navigate, useLocation } from "@/lib/router-compat";
+import { ReactNode, useEffect, useRef } from "react";
+import { useLocation, useNavigate } from "@/lib/router-compat";
 import { useAuth } from "@/hooks/useAuth";
 import LoadingState from "@/components/ui/LoadingState";
+
+// Redirects once per target, like react-router's <Navigate>: the router's own Navigate
+// re-navigates on every render, which loops while the auth state is still settling.
+const Navigate = ({ to }: { to: string; replace?: boolean }) => {
+  const navigate = useNavigate();
+  // Keep the first target: the location changes while this redirect is still on screen.
+  const target = useRef(to);
+  useEffect(() => {
+    navigate(target.current, { replace: true });
+  }, [navigate]);
+  return null;
+};
 
 const ProtectedRoute = ({
   children,
