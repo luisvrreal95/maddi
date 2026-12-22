@@ -1,16 +1,18 @@
 import { Image } from "expo-image";
-import { useLocalSearchParams } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { SymbolView } from "expo-symbols";
 import { useCallback, useEffect, useState } from "react";
 import { FlatList, Linking, Platform, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { HeaderActions } from "@/components/native";
 import { Button } from "@/components/ui/Button";
 import { Text } from "@/components/ui/Text";
 import { useToast } from "@/components/ui/Toast";
 import { ZoomTarget } from "@/components/ui/ZoomLink";
 import { Viewfinder } from "@/components/Viewfinder";
-import { ApiError, getBillboard } from "@/lib/api.gen";
+import { useAccount } from "@/lib/account";
+import { ApiError, getBillboard, startConversation } from "@/lib/api.gen";
 import { recallBillboard, rememberBillboards, type Billboard } from "@/lib/billboards-store";
 import { formatMeters, formatPrice, groupThousands, illuminationLabel, typeLabel } from "@/lib/format";
 import { readable } from "@/lib/layout";
@@ -48,6 +50,8 @@ export default function BillboardScreen() {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const toast = useToast();
+  const { session, account, favoriteIds, toggleFavorite } = useAccount();
+  const [opening, setOpening] = useState(false);
   const [billboard, setBillboard] = useState<Billboard | undefined>(() => recallBillboard(id));
   const [failure, setFailure] = useState<"missing" | "error" | null>(null);
   const [page, setPage] = useState(0);
@@ -77,6 +81,45 @@ export default function BillboardScreen() {
       toast.show({ message: "No pudimos abrir el mapa en este dispositivo" });
     }
   }, [billboard, toast]);
+
+  // Guests and businesses can save, write and reserve; an owner's account only browses.
+  const canAct = !session || account?.role === "business" || (Boolean(account) && !account?.role && !account?.isAdmin);
+  const saved = billboard ? favoriteIds.has(billboard.id) : false;
+
+  const needAccount = (): boolean => {
+    if (session && account?.role === "business") return false;
+    // A new account first says how it will use Maddi, in Cuenta.
+    if (session) router.navigate("/account");
+    else router.push("/sign-in");
+    return true;
+  };
+
+  const save = async () => {
+    if (!billboard || needAccount()) return;
+    const ok = await toggleFavorite(billboard.id);
+    if (!ok) toast.show({ message: "No pudimos actualizar tus favoritos" });
+  };
+
+  const message = async () => {
+    if (!billboard || needAccount() || opening) return;
+    setOpening(true);
+    try {
+      const { id: conversationId } = await startConversation({ billboardId: billboard.id });
+      router.push({
+        pathname: "/chat/[id]",
+        params: { id: conversationId, ...(billboard.ownerName ? { name: billboard.ownerName } : null) },
+      });
+    } catch {
+      toast.show({ message: "No pudimos abrir el chat. Inténtalo de nuevo." });
+    } finally {
+      setOpening(false);
+    }
+  };
+
+  const reserve = () => {
+    if (!billboard || needAccount()) return;
+    router.push({ pathname: "/reserve/[id]", params: { id: billboard.id } });
+  };
 
   if (!billboard) {
     return (
@@ -120,6 +163,18 @@ export default function BillboardScreen() {
 
   return (
     <View className="flex-1 bg-background">
+      {canAct ? (
+        <HeaderActions
+          tint={colors.primary}
+          actions={[
+            {
+              icon: saved ? "heart.fill" : "heart",
+              label: saved ? "Quitar de favoritos" : "Guardar en favoritos",
+              onPress: () => void save(),
+            },
+          ]}
+        />
+      ) : null}
       <ScrollView
         contentInsetAdjustmentBehavior="never"
         contentContainerStyle={{ paddingBottom: insets.bottom + ACTION_HEIGHT + space.inset + space.group }}
@@ -218,17 +273,53 @@ export default function BillboardScreen() {
         className="absolute bottom-0 left-0 right-0 bg-background px-margin pt-item"
         style={{ paddingBottom: insets.bottom + space.item, borderTopWidth: hairline, borderTopColor: colors.border }}
       >
-        <Pressable
-          accessibilityRole="button"
-          onPress={() => void openMap()}
-          className="flex-row items-center justify-center gap-stack rounded-control bg-primary active:opacity-80"
-          style={{ ...readable, minHeight: ACTION_HEIGHT }}
-        >
-          <SymbolView {...symbolProps("location.north")} size={20} tintColor={colors.primaryForeground} />
-          <Text weight="semibold" className="text-[17px] text-primary-foreground">
-            Cómo llegar
-          </Text>
-        </Pressable>
+        <View className="flex-row gap-stack" style={readable}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Cómo llegar"
+            onPress={() => void openMap()}
+            className={
+              canAct
+                ? "items-center justify-center rounded-control bg-secondary active:opacity-80"
+                : "flex-1 flex-row items-center justify-center gap-stack rounded-control bg-primary active:opacity-80"
+            }
+            style={{ minHeight: ACTION_HEIGHT, minWidth: ACTION_HEIGHT }}
+          >
+            <SymbolView
+              {...symbolProps("location.north")}
+              size={20}
+              tintColor={canAct ? colors.foreground : colors.primaryForeground}
+            />
+            {canAct ? null : (
+              <Text weight="semibold" className="text-[17px] text-primary-foreground">
+                Cómo llegar
+              </Text>
+            )}
+          </Pressable>
+          {canAct ? (
+            <>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Escribir al propietario"
+                onPress={() => void message()}
+                className="items-center justify-center rounded-control bg-secondary active:opacity-80"
+                style={{ minHeight: ACTION_HEIGHT, minWidth: ACTION_HEIGHT }}
+              >
+                <SymbolView {...symbolProps("bubble")} size={20} tintColor={colors.foreground} />
+              </Pressable>
+              <Pressable
+                accessibilityRole="button"
+                onPress={reserve}
+                className="flex-1 items-center justify-center rounded-control bg-primary active:opacity-80"
+                style={{ minHeight: ACTION_HEIGHT }}
+              >
+                <Text weight="semibold" className="text-[17px] text-primary-foreground">
+                  Solicitar reserva
+                </Text>
+              </Pressable>
+            </>
+          ) : null}
+        </View>
       </View>
     </View>
   );

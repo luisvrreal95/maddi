@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797897122115,
+      "tag": "0000_message_reports_and_user_blocks",
+      "breakpoints": true
+    }
+  ]
+}

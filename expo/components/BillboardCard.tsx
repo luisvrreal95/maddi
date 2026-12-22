@@ -11,14 +11,25 @@ import { hairline, radius, useThemeColors } from "@/lib/theme";
 
 import { Viewfinder } from "./Viewfinder";
 
-export function BillboardCard({ billboard }: { billboard: Billboard }) {
-  const colors = useThemeColors();
-  const photo = billboard.photos[0];
+/** `linked` is false for a billboard that has no public page, such as an owner's paused one. */
+export function BillboardCard({ billboard, linked = true }: { billboard: Billboard; linked?: boolean }) {
+  const body = <CardBody billboard={billboard} />;
+  if (!linked) return <View>{body}</View>;
   return (
     <ZoomLink
       href={{ pathname: "/billboard/[id]", params: { id: billboard.id } }}
       accessibilityLabel={`${billboard.title}, ${formatPrice(billboard.pricePerMonth)} al mes`}
     >
+      {body}
+    </ZoomLink>
+  );
+}
+
+function CardBody({ billboard }: { billboard: Billboard }) {
+  const colors = useThemeColors();
+  const photo = billboard.photos[0];
+  return (
+    <>
       <View
         className="bg-muted"
         style={{
@@ -77,6 +88,6 @@ export function BillboardCard({ billboard }: { billboard: Billboard }) {
           </View>
         ) : null}
       </View>
-    </ZoomLink>
+    </>
   );
 }

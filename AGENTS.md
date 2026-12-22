@@ -9,3 +9,4 @@
 - `react-day-picker` stays on v8 and `date-fns` on v3. Why: the calendar component and click-click range selection are written for that API.
 - The phone app lives in `expo/` and reads or writes data only through operations declared with `apiHandlers` in `src/routes/api/public/`, called from the generated `expo/lib/api.gen.ts`. Why: installed app builds keep working when tables change.
 - The phone app is dark in both appearances and sets type through `expo/lib/fonts.ts` (a Poppins family per weight, never `fontWeight`). Why: React Native picks a custom font's weight by family name.
+- Booking rules (days, cost, minimums, message length) live in `src/lib/booking-rules.ts` and the server applies them in `src/routes/api/public/bookings.ts`; the phone only previews the figure. Why: one place decides what a booking costs and allows.

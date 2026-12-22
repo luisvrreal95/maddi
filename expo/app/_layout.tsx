@@ -25,6 +25,7 @@ import { platformStackOptions } from "../components/native/stackOptions";
 import { OSBridge } from "../components/os/OSBridge";
 import { ExpandHost } from "../components/ui/ExpandCard";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
+import { AccountProvider } from "../lib/account";
 import { font } from "../lib/fonts";
 import { navigationThemes, useAppColorScheme, useThemeColors } from "../lib/theme";
 import { ToastHost } from "../components/ui/Toast";
@@ -99,6 +100,7 @@ export default function RootLayout() {
                 <OSBridge />
                 <StatusBar style="light" />
                 <LovableApiGate>
+                  <AccountProvider>
                   <ExpandHost>
                     <Stack
                       screenOptions={{
@@ -107,17 +109,22 @@ export default function RootLayout() {
                         contentStyle: { backgroundColor: colors.background },
                         headerShadowVisible: false,
                         headerTintColor: colors.primary,
+                        headerBackButtonDisplayMode: "minimal",
                         headerTitleStyle: { fontFamily: font.semibold, color: colors.foreground },
                         headerLargeTitleStyle: { fontFamily: font.bold, color: colors.foreground },
                         ...(Platform.OS === "web" ? { headerStyle: { backgroundColor: colors.background } } : null),
                       }}
                     >
-                      <Stack.Screen
-                        name="index"
-                        options={{ headerShown: true, title: "Explorar", headerLargeTitleEnabled: true }}
-                      />
+                      <Stack.Screen name="(tabs)" />
+                      <Stack.Screen name="sign-in" options={{ headerShown: true, title: "Tu cuenta", presentation: "modal" }} />
+                      <Stack.Screen name="reserve/[id]" options={{ headerShown: true, title: "Solicitar reserva" }} />
+                      <Stack.Screen name="chat/[id]" options={{ headerShown: true, title: "Chat" }} />
+                      <Stack.Screen name="my-billboards" options={{ headerShown: true, title: "Mis espectaculares" }} />
+                      <Stack.Screen name="blocked-users" options={{ headerShown: true, title: "Personas bloqueadas" }} />
+                      <Stack.Screen name="privacy" options={{ headerShown: true, title: "Privacidad" }} />
                     </Stack>
                   </ExpandHost>
+                  </AccountProvider>
                 </LovableApiGate>
                 <ToastHost />
               </ThemeProvider>

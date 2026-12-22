@@ -21,12 +21,20 @@ export const Billboard = z.object({
   description: z.string().nullable(),
   pointsOfInterest: z.array(z.string()),
   minCampaignDays: z.number().nullable(),
+  // Days between today and the earliest start an owner accepts; null means Maddi's default of 7.
+  minAdvanceBookingDays: z.number().nullable(),
   // Company name first, then the person's name; null when the owner chose to stay anonymous.
   ownerName: z.string().nullable(),
 });
 
+// The owner's own view of a billboard, paused ones included.
+export const OwnBillboard = Billboard.extend({
+  isAvailable: z.boolean(),
+  pauseReason: z.string().nullable(),
+});
+
 export const BILLBOARD_COLUMNS =
-  "id, owner_id, title, address, city, state, latitude, longitude, width_m, height_m, billboard_type, illumination, is_digital, faces, daily_impressions, price_per_month, image_url, image_urls, description, points_of_interest, min_campaign_days, created_at";
+  "id, owner_id, title, address, city, state, latitude, longitude, width_m, height_m, billboard_type, illumination, is_digital, faces, daily_impressions, price_per_month, image_url, image_urls, description, points_of_interest, min_campaign_days, min_advance_booking_days, created_at";
 
 export interface BillboardRow {
   id: string;
@@ -50,6 +58,7 @@ export interface BillboardRow {
   description: string | null;
   points_of_interest: string[] | null;
   min_campaign_days: number | null;
+  min_advance_booking_days: number | null;
 }
 
 export interface OwnerRow {
@@ -87,6 +96,7 @@ export function toBillboard(row: BillboardRow, owner: OwnerRow | undefined): z.i
     description: row.description,
     pointsOfInterest: row.points_of_interest ?? [],
     minCampaignDays: row.min_campaign_days,
+    minAdvanceBookingDays: row.min_advance_booking_days,
     ownerName: ownerDisplayName(owner),
   };
 }

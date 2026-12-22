@@ -1,15 +1,17 @@
-import { Stack } from "expo-router";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { FlatList, RefreshControl, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { BillboardCard } from "@/components/BillboardCard";
-import { Button } from "@/components/ui/Button";
-import { Text } from "@/components/ui/Text";
+import { KeyboardScreen } from "@/components/KeyboardScreen";
+import { Notice } from "@/components/Notice";
+import { ScreenTitle } from "@/components/ScreenTitle";
+import { Input } from "@/components/ui/Input";
 import { listBillboards } from "@/lib/api.gen";
 import { rememberBillboards, type Billboard } from "@/lib/billboards-store";
 import { readable } from "@/lib/layout";
 import { BackendUnavailableError } from "@/lib/lovable-api";
+import { font } from "@/lib/fonts";
+import { useTabScreenPadding } from "@/lib/tab-screen";
 import { radius, space, useThemeColors } from "@/lib/theme";
 
 type Status = "loading" | "ready" | "error" | "unavailable";
@@ -17,7 +19,10 @@ type Status = "loading" | "ready" | "error" | "unavailable";
 function CardSkeleton() {
   return (
     <View>
-      <View className="bg-muted" style={{ aspectRatio: 4 / 3, borderRadius: radius.card }} />
+      <View
+        className="bg-muted"
+        style={{ aspectRatio: 4 / 3, borderRadius: radius.card }}
+      />
       <View className="mt-item h-[18px] w-2/3 rounded-control bg-muted" />
       <View className="mt-stack h-[14px] w-5/6 rounded-control bg-muted" />
       <View className="mt-item h-[24px] w-1/3 rounded-control bg-muted" />
@@ -27,7 +32,7 @@ function CardSkeleton() {
 
 export default function ExploreScreen() {
   const colors = useThemeColors();
-  const insets = useSafeAreaInsets();
+  const padding = useTabScreenPadding();
   const [search, setSearch] = useState("");
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState<Status>("loading");
@@ -52,7 +57,9 @@ export default function ExploreScreen() {
       setStatus("ready");
     } catch (error) {
       if (request !== latest.current) return;
-      setStatus(error instanceof BackendUnavailableError ? "unavailable" : "error");
+      setStatus(
+        error instanceof BackendUnavailableError ? "unavailable" : "error",
+      );
     }
   }, []);
 
@@ -66,18 +73,6 @@ export default function ExploreScreen() {
     setRefreshing(false);
   }, [load, query]);
 
-  const screenOptions = useMemo(
-    () => ({
-      headerSearchBarOptions: {
-        placeholder: "Calle, zona o ciudad",
-        hideWhenScrolling: false,
-        onChangeText: (event: { nativeEvent: { text: string } }) => setSearch(event.nativeEvent.text),
-        onCancelButtonPress: () => setSearch(""),
-      },
-    }),
-    [],
-  );
-
   const empty =
     status === "loading" ? (
       <View style={{ gap: space.group }}>
@@ -85,63 +80,69 @@ export default function ExploreScreen() {
         <CardSkeleton />
       </View>
     ) : status === "error" ? (
-      <View className="items-center gap-item py-pause">
-        <Text weight="semibold" className="text-center text-[17px]">
-          No pudimos cargar los espectaculares
-        </Text>
-        <Text className="text-center text-[15px] text-muted-foreground">Revisa tu conexión e inténtalo de nuevo.</Text>
-        <Button className="mt-stack" onPress={() => void load(query, false)}>
-          Reintentar
-        </Button>
-      </View>
+      <Notice
+        title="No pudimos cargar los espectaculares"
+        body="Revisa tu conexión e inténtalo de nuevo."
+        action={{ label: "Reintentar", onPress: () => void load(query, false) }}
+      />
     ) : status === "unavailable" ? (
-      <View className="items-center gap-item py-pause">
-        <Text weight="semibold" className="text-center text-[17px]">
-          Los espectaculares no están disponibles aquí
-        </Text>
-        <Text className="text-center text-[15px] text-muted-foreground">
-          Esta vista no tiene conexión con Maddi. Ábrela desde el proyecto principal.
-        </Text>
-      </View>
+      <Notice
+        title="Los espectaculares no están disponibles aquí"
+        body="Esta vista no tiene conexión con Maddi. Ábrela desde el proyecto principal."
+      />
     ) : query ? (
-      <View className="items-center gap-item py-pause">
-        <Text weight="semibold" className="text-center text-[17px]">
-          Sin resultados para “{query}”
-        </Text>
-        <Text className="text-center text-[15px] text-muted-foreground">Prueba con otra calle, zona o ciudad.</Text>
-      </View>
+      <Notice
+        title={`Sin resultados para “${query}”`}
+        body="Prueba con otra calle, zona o ciudad."
+      />
     ) : (
-      <View className="items-center gap-item py-pause">
-        <Text weight="semibold" className="text-center text-[17px]">
-          Aún no hay espectaculares disponibles
-        </Text>
-        <Text className="text-center text-[15px] text-muted-foreground">
-          Aquí aparecerán en cuanto los propietarios los publiquen.
-        </Text>
-      </View>
+      <Notice
+        title="Aún no hay espectaculares disponibles"
+        body="Aquí aparecerán en cuanto los propietarios los publiquen."
+      />
     );
 
   return (
-    <>
-      <Stack.Screen options={screenOptions} />
+    <KeyboardScreen>
       <FlatList
         data={status === "ready" ? billboards : []}
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => <BillboardCard billboard={item} />}
+        ListHeaderComponent={
+          <View style={{ gap: space.item }}>
+            <ScreenTitle>Explorar</ScreenTitle>
+            <Input
+              value={search}
+              onChangeText={setSearch}
+              placeholder="Calle, zona o ciudad"
+              placeholderTextColor={colors.mutedForeground}
+              accessibilityLabel="Buscar espectaculares"
+              returnKeyType="search"
+              autoCorrect={false}
+              clearButtonMode="while-editing"
+              style={{ fontFamily: font.regular }}
+            />
+          </View>
+        }
         ListEmptyComponent={empty}
         contentInsetAdjustmentBehavior="automatic"
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.primary} />}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={onRefresh}
+            tintColor={colors.primary}
+          />
+        }
         style={{ backgroundColor: colors.background }}
         contentContainerStyle={{
           ...readable,
           gap: space.group,
           paddingHorizontal: space.margin,
-          paddingTop: space.inset,
-          paddingBottom: insets.bottom + space.group,
+          ...padding,
         }}
       />
-    </>
+    </KeyboardScreen>
   );
 }

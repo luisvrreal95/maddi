@@ -3,6 +3,339 @@
   "unknownEnumValue": "__unknown__",
   "operations": [
     {
+      "name": "addFavorite",
+      "method": "POST",
+      "path": "/api/public/favorites",
+      "file": "src/routes/api/public/favorites.ts",
+      "summary": "Saves a billboard. Only business accounts keep favourites.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "billboardId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          }
+        },
+        "required": [
+          "billboardId"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "billboardId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "billboardId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "blockUser",
+      "method": "POST",
+      "path": "/api/public/blocks",
+      "file": "src/routes/api/public/blocks.ts",
+      "summary": "Hides a person's chats from the caller and stops the caller from writing to them.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          }
+        },
+        "required": [
+          "userId"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "blocked": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "blocked"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "createBooking",
+      "method": "POST",
+      "path": "/api/public/bookings",
+      "file": "src/routes/api/public/bookings.ts",
+      "summary": "A business asks an owner for a campaign on a billboard. The owner approves or rejects it.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "billboardId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          },
+          "startDate": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "endDate": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "today": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        },
+        "required": [
+          "billboardId",
+          "startDate",
+          "endDate",
+          "message",
+          "today"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "billboardId": {
+            "type": "string"
+          },
+          "billboardTitle": {
+            "type": "string"
+          },
+          "billboardPhoto": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "startDate": {
+            "type": "string"
+          },
+          "endDate": {
+            "type": "string"
+          },
+          "days": {
+            "type": "number"
+          },
+          "totalPrice": {
+            "type": "number"
+          },
+          "status": {
+            "type": "string"
+          },
+          "message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "requestedByMe": {
+            "type": "boolean"
+          },
+          "counterpartName": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-]\\d{2}:\\d{2})))$"
+          }
+        },
+        "required": [
+          "id",
+          "billboardId",
+          "billboardTitle",
+          "billboardPhoto",
+          "startDate",
+          "endDate",
+          "days",
+          "totalPrice",
+          "status",
+          "message",
+          "requestedByMe",
+          "counterpartName",
+          "createdAt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "decideBooking",
+      "method": "PATCH",
+      "path": "/api/public/bookings/$id",
+      "file": "src/routes/api/public/bookings.$id.ts",
+      "summary": "Moves a pending request: the business cancels it; the billboard's owner approves or rejects it.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "cancel",
+              "approve",
+              "reject"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "action"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "billboardId": {
+            "type": "string"
+          },
+          "billboardTitle": {
+            "type": "string"
+          },
+          "billboardPhoto": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "startDate": {
+            "type": "string"
+          },
+          "endDate": {
+            "type": "string"
+          },
+          "days": {
+            "type": "number"
+          },
+          "totalPrice": {
+            "type": "number"
+          },
+          "status": {
+            "type": "string"
+          },
+          "message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "requestedByMe": {
+            "type": "boolean"
+          },
+          "counterpartName": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-]\\d{2}:\\d{2})))$"
+          }
+        },
+        "required": [
+          "id",
+          "billboardId",
+          "billboardTitle",
+          "billboardPhoto",
+          "startDate",
+          "endDate",
+          "days",
+          "totalPrice",
+          "status",
+          "message",
+          "requestedByMe",
+          "counterpartName",
+          "createdAt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "deleteMyAccount",
+      "method": "DELETE",
+      "path": "/api/public/me",
+      "file": "src/routes/api/public/me.ts",
+      "summary": "Deletes the account with its billboards, bookings, favourites and conversations. Cannot be undone.",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "deleted": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "deleted"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "getBillboard",
       "method": "GET",
       "path": "/api/public/billboards/$id",
@@ -111,6 +444,16 @@
               }
             ]
           },
+          "minAdvanceBookingDays": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "ownerName": {
             "anyOf": [
               {
@@ -142,7 +485,94 @@
           "description",
           "pointsOfInterest",
           "minCampaignDays",
+          "minAdvanceBookingDays",
           "ownerName"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getLinks",
+      "method": "GET",
+      "path": "/api/public/links",
+      "file": "src/routes/api/public/links.ts",
+      "summary": "Pages of the Maddi website the app opens in the browser.",
+      "public": true,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "privacyUrl": {
+            "type": "string"
+          },
+          "termsUrl": {
+            "type": "string"
+          },
+          "contactUrl": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "privacyUrl",
+          "termsUrl",
+          "contactUrl"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getMyAccount",
+      "method": "GET",
+      "path": "/api/public/me",
+      "file": "src/routes/api/public/me.ts",
+      "summary": "The signed-in person's name and how they use Maddi.",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string"
+          },
+          "fullName": {
+            "type": "string"
+          },
+          "companyName": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "role": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "owner",
+                  "business"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "isAdmin": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "userId",
+          "fullName",
+          "companyName",
+          "role",
+          "isAdmin"
         ],
         "additionalProperties": false
       }
@@ -257,6 +687,16 @@
                     }
                   ]
                 },
+                "minAdvanceBookingDays": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
                 "ownerName": {
                   "anyOf": [
                     {
@@ -288,6 +728,7 @@
                 "description",
                 "pointsOfInterest",
                 "minCampaignDays",
+                "minAdvanceBookingDays",
                 "ownerName"
               ],
               "additionalProperties": false
@@ -299,16 +740,987 @@
         ],
         "additionalProperties": false
       }
+    },
+    {
+      "name": "listBlockedUsers",
+      "method": "GET",
+      "path": "/api/public/blocks",
+      "file": "src/routes/api/public/blocks.ts",
+      "summary": "The people the caller blocked.",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "users": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "userId": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "userId",
+                "name"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "users"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listBookings",
+      "method": "GET",
+      "path": "/api/public/bookings",
+      "file": "src/routes/api/public/bookings.ts",
+      "summary": "The caller's booking requests and the requests on the caller's billboards, newest first.",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "bookings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "billboardId": {
+                  "type": "string"
+                },
+                "billboardTitle": {
+                  "type": "string"
+                },
+                "billboardPhoto": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "startDate": {
+                  "type": "string"
+                },
+                "endDate": {
+                  "type": "string"
+                },
+                "days": {
+                  "type": "number"
+                },
+                "totalPrice": {
+                  "type": "number"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "message": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "requestedByMe": {
+                  "type": "boolean"
+                },
+                "counterpartName": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "createdAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-]\\d{2}:\\d{2})))$"
+                }
+              },
+              "required": [
+                "id",
+                "billboardId",
+                "billboardTitle",
+                "billboardPhoto",
+                "startDate",
+                "endDate",
+                "days",
+                "totalPrice",
+                "status",
+                "message",
+                "requestedByMe",
+                "counterpartName",
+                "createdAt"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "bookings"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listConversations",
+      "method": "GET",
+      "path": "/api/public/conversations",
+      "file": "src/routes/api/public/conversations.ts",
+      "summary": "The caller's chats, latest first, without people the caller blocked.",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "conversations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "billboardId": {
+                  "type": "string"
+                },
+                "billboardTitle": {
+                  "type": "string"
+                },
+                "billboardPhoto": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "otherUserId": {
+                  "type": "string"
+                },
+                "otherName": {
+                  "type": "string"
+                },
+                "lastMessage": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "lastMessageAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-]\\d{2}:\\d{2})))$"
+                },
+                "unread": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "id",
+                "billboardId",
+                "billboardTitle",
+                "billboardPhoto",
+                "otherUserId",
+                "otherName",
+                "lastMessage",
+                "lastMessageAt",
+                "unread"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "conversations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listFavorites",
+      "method": "GET",
+      "path": "/api/public/favorites",
+      "file": "src/routes/api/public/favorites.ts",
+      "summary": "The billboards the signed-in business saved, most recent first.",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "billboards": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "address": {
+                  "type": "string"
+                },
+                "city": {
+                  "type": "string"
+                },
+                "state": {
+                  "type": "string"
+                },
+                "latitude": {
+                  "type": "number"
+                },
+                "longitude": {
+                  "type": "number"
+                },
+                "widthM": {
+                  "type": "number"
+                },
+                "heightM": {
+                  "type": "number"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "illumination": {
+                  "type": "string"
+                },
+                "isDigital": {
+                  "type": "boolean"
+                },
+                "faces": {
+                  "type": "number"
+                },
+                "dailyImpressions": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "pricePerMonth": {
+                  "type": "number"
+                },
+                "photos": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "description": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "pointsOfInterest": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minCampaignDays": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "minAdvanceBookingDays": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "ownerName": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "address",
+                "city",
+                "state",
+                "latitude",
+                "longitude",
+                "widthM",
+                "heightM",
+                "type",
+                "illumination",
+                "isDigital",
+                "faces",
+                "dailyImpressions",
+                "pricePerMonth",
+                "photos",
+                "description",
+                "pointsOfInterest",
+                "minCampaignDays",
+                "minAdvanceBookingDays",
+                "ownerName"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "billboards"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listMessages",
+      "method": "GET",
+      "path": "/api/public/conversations/$id/messages",
+      "file": "src/routes/api/public/conversations.$id.messages.ts",
+      "summary": "The latest messages of one chat, oldest first, and marks the other person's as read.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "messages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "mine": {
+                  "type": "boolean"
+                },
+                "text": {
+                  "type": "string"
+                },
+                "booking": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "billboardTitle": {
+                          "type": "string"
+                        },
+                        "startDate": {
+                          "type": "string"
+                        },
+                        "endDate": {
+                          "type": "string"
+                        },
+                        "totalPrice": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "billboardTitle",
+                        "startDate",
+                        "endDate",
+                        "totalPrice"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "createdAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-]\\d{2}:\\d{2})))$"
+                }
+              },
+              "required": [
+                "id",
+                "mine",
+                "text",
+                "booking",
+                "createdAt"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "messages"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listMyBillboards",
+      "method": "GET",
+      "path": "/api/public/my-billboards",
+      "file": "src/routes/api/public/my-billboards.ts",
+      "summary": "The signed-in owner's billboards, paused ones included.",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "billboards": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "address": {
+                  "type": "string"
+                },
+                "city": {
+                  "type": "string"
+                },
+                "state": {
+                  "type": "string"
+                },
+                "latitude": {
+                  "type": "number"
+                },
+                "longitude": {
+                  "type": "number"
+                },
+                "widthM": {
+                  "type": "number"
+                },
+                "heightM": {
+                  "type": "number"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "illumination": {
+                  "type": "string"
+                },
+                "isDigital": {
+                  "type": "boolean"
+                },
+                "faces": {
+                  "type": "number"
+                },
+                "dailyImpressions": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "pricePerMonth": {
+                  "type": "number"
+                },
+                "photos": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "description": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "pointsOfInterest": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minCampaignDays": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "minAdvanceBookingDays": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "ownerName": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "isAvailable": {
+                  "type": "boolean"
+                },
+                "pauseReason": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "address",
+                "city",
+                "state",
+                "latitude",
+                "longitude",
+                "widthM",
+                "heightM",
+                "type",
+                "illumination",
+                "isDigital",
+                "faces",
+                "dailyImpressions",
+                "pricePerMonth",
+                "photos",
+                "description",
+                "pointsOfInterest",
+                "minCampaignDays",
+                "minAdvanceBookingDays",
+                "ownerName",
+                "isAvailable",
+                "pauseReason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "billboards"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "removeFavorite",
+      "method": "DELETE",
+      "path": "/api/public/favorites/$billboardId",
+      "file": "src/routes/api/public/favorites.$billboardId.ts",
+      "summary": "Removes a billboard from the signed-in person's favourites.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "billboardId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          }
+        },
+        "required": [
+          "billboardId"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "billboardId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "billboardId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "reportMessage",
+      "method": "POST",
+      "path": "/api/public/message-reports",
+      "file": "src/routes/api/public/message-reports.ts",
+      "summary": "Reports a message of one of the caller's chats to Maddi's team.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "messageId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "messageId"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "reported": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "reported"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "sendMessage",
+      "method": "POST",
+      "path": "/api/public/conversations/$id/messages",
+      "file": "src/routes/api/public/conversations.$id.messages.ts",
+      "summary": "Sends a text message in one of the caller's chats.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "id",
+          "text"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "mine": {
+            "type": "boolean"
+          },
+          "text": {
+            "type": "string"
+          },
+          "booking": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "billboardTitle": {
+                    "type": "string"
+                  },
+                  "startDate": {
+                    "type": "string"
+                  },
+                  "endDate": {
+                    "type": "string"
+                  },
+                  "totalPrice": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "billboardTitle",
+                  "startDate",
+                  "endDate",
+                  "totalPrice"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-]\\d{2}:\\d{2})))$"
+          }
+        },
+        "required": [
+          "id",
+          "mine",
+          "text",
+          "booking",
+          "createdAt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "setUpMyAccount",
+      "method": "POST",
+      "path": "/api/public/me",
+      "file": "src/routes/api/public/me.ts",
+      "summary": "Creates the profile and the role of a new account. An existing role never changes.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "owner",
+              "business"
+            ]
+          },
+          "fullName": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "companyName": {
+            "type": "string",
+            "maxLength": 120
+          }
+        },
+        "required": [
+          "role"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string"
+          },
+          "fullName": {
+            "type": "string"
+          },
+          "companyName": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "role": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "owner",
+                  "business"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "isAdmin": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "userId",
+          "fullName",
+          "companyName",
+          "role",
+          "isAdmin"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "startConversation",
+      "method": "POST",
+      "path": "/api/public/conversations",
+      "file": "src/routes/api/public/conversations.ts",
+      "summary": "Opens the chat between the signed-in business and a billboard's owner, or returns the one they have.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "billboardId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          }
+        },
+        "required": [
+          "billboardId"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "unblockUser",
+      "method": "DELETE",
+      "path": "/api/public/blocks/$userId",
+      "file": "src/routes/api/public/blocks.$userId.ts",
+      "summary": "Removes a block the caller set.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          }
+        },
+        "required": [
+          "userId"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "blocked": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "blocked"
+        ],
+        "additionalProperties": false
+      }
     }
   ],
   "sources": {
     "expo/lib/lovable-api-version.ts": "sha256:bbc28bb4d07a1e7199dd69f190bbfaac8cdd318c897aebaf1647153f5536ce16",
+    "src/integrations/supabase/client.server.ts": "sha256:56ec7f9ac40ccdf96d8aba4f7fe33a586590ac63420b81e6cd5dc1e4777ee28e",
     "src/lib/api-auth.server.ts": "sha256:d021271dc0a50f3a082f494753c2dd8256bb6a0cfd2b501dc6c5830a55d4ea14",
     "src/lib/api-route.ts": "sha256:329612f84a59df70d8ffd91640bb35d99fb8adaab52d1a785ce5b2f804d4ad9c",
-    "src/lib/api-schemas/billboard.ts": "sha256:25b74c77c37e89d85c2c955057d05500f1d86607b083ce5fc9c3d14a3ba28acd",
+    "src/lib/api-schemas/account.ts": "sha256:02ef764e8a6f560d2cae6bb24c7b60d8c486c0bfef8e07e7a914425c26d73be7",
+    "src/lib/api-schemas/billboard.ts": "sha256:7f1a3c32bb628376b7dee1d5586f90c5395b63e7958b2a938240cfa5a6edacae",
+    "src/lib/api-schemas/booking.ts": "sha256:8fc2fa6f5496e3a5aed5405380c4afe24c501d369fff66a5aab6ced20d9535e9",
+    "src/lib/api-schemas/chat.ts": "sha256:ba2d29cd4788d685fc7a16225b9a715766a421de4496742f2064111cdd7e542e",
+    "src/lib/booking-rules.ts": "sha256:7d2b549c29d661e27b3ba56514efbda62637655ce2131539142bccff764990be",
+    "src/lib/bookings.server.ts": "sha256:0325c54e7471b85cc4719384ecddcbd281325588cdaf34d54ac5a0a0008f0111",
     "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
     "src/routes/api/public/billboards.$id.ts": "sha256:ddfd3fcb5a6d9911b18f3c8b2508f9bf0d4bf7cc34502e8855b49bb6b7f5deb4",
     "src/routes/api/public/billboards.ts": "sha256:1152c946028ac380a744cab81b91ab1f68a8918363ea933972ae8ec2ce13c6ff",
+    "src/routes/api/public/blocks.$userId.ts": "sha256:b575376191777b5a7506122edfba23a0311ac505b866ac09a9691fcf21a7e378",
+    "src/routes/api/public/blocks.ts": "sha256:4ca12214b29e98829388b34dbd0d9e55f2e1328dac8e07f025297fd9b71a6326",
+    "src/routes/api/public/bookings.$id.ts": "sha256:3d4faca758d591f9e5534344e9b9540294e32306a1e360a3c34731e13c64305b",
+    "src/routes/api/public/bookings.ts": "sha256:3fc36cb50c40bb9cbc69d43ea0a731789def20439dadcbe064a34f367fd34a44",
+    "src/routes/api/public/conversations.$id.messages.ts": "sha256:35369cc3607526285700be7a54fcfb64f9654fef9d56b2d514436142dfc0e2d0",
+    "src/routes/api/public/conversations.ts": "sha256:2be173033343c694bf2c50f00bb9e6966c0074a4c3a99e0ca4ab090655239a8c",
+    "src/routes/api/public/favorites.$billboardId.ts": "sha256:61c312f62479007ebb2d205943b68b5c03a56544c647924267cb5902c4639d78",
+    "src/routes/api/public/favorites.ts": "sha256:6d920e9b127ec5b92774cac666db19119dd399ab1b0c35f1de1bdb0e43dac5e7",
+    "src/routes/api/public/links.ts": "sha256:acf6f29afeb6d9c9b1b2b12233f5937a519d7b0d6b80db3a30dc342c32381ef3",
+    "src/routes/api/public/me.ts": "sha256:bfd4e023856c94c3d9caeda9bd9c5793cd2b4557b87fb15d819cd911df69bbd3",
+    "src/routes/api/public/message-reports.ts": "sha256:c8a06d68aefc07d88a69890fc0f14537279353ffeb25b659faff8a75fe050955",
+    "src/routes/api/public/my-billboards.ts": "sha256:525f02128de6a8e1d3e66804906a8ac30f239dd52c89eb146b1c106f1f59f04c",
     "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b"
   }
 }

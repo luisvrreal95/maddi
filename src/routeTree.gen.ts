@@ -31,8 +31,20 @@ import { Route as OwnerIndexRouteImport } from './routes/owner/index'
 import { Route as OwnerAddPropertyRouteImport } from './routes/owner/add-property'
 import { Route as ProfileUserIdRouteImport } from './routes/profile/$userId'
 import { Route as ApiPublicBillboardsRouteImport } from './routes/api/public/billboards'
+import { Route as ApiPublicBlocksRouteImport } from './routes/api/public/blocks'
+import { Route as ApiPublicBookingsRouteImport } from './routes/api/public/bookings'
+import { Route as ApiPublicConversationsRouteImport } from './routes/api/public/conversations'
+import { Route as ApiPublicFavoritesRouteImport } from './routes/api/public/favorites'
+import { Route as ApiPublicLinksRouteImport } from './routes/api/public/links'
+import { Route as ApiPublicMeRouteImport } from './routes/api/public/me'
+import { Route as ApiPublicMessageReportsRouteImport } from './routes/api/public/message-reports'
+import { Route as ApiPublicMyBillboardsRouteImport } from './routes/api/public/my-billboards'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
 import { Route as ApiPublicBillboardsIdRouteImport } from './routes/api/public/billboards.$id'
+import { Route as ApiPublicBlocksUserIdRouteImport } from './routes/api/public/blocks.$userId'
+import { Route as ApiPublicBookingsIdRouteImport } from './routes/api/public/bookings.$id'
+import { Route as ApiPublicFavoritesBillboardIdRouteImport } from './routes/api/public/favorites.$billboardId'
+import { Route as ApiPublicConversationsIdMessagesRouteImport } from './routes/api/public/conversations.$id.messages'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -144,6 +156,46 @@ const ApiPublicBillboardsRoute = ApiPublicBillboardsRouteImport.update({
   path: '/api/public/billboards',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicBlocksRoute = ApiPublicBlocksRouteImport.update({
+  id: '/api/public/blocks',
+  path: '/api/public/blocks',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicBookingsRoute = ApiPublicBookingsRouteImport.update({
+  id: '/api/public/bookings',
+  path: '/api/public/bookings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicConversationsRoute = ApiPublicConversationsRouteImport.update({
+  id: '/api/public/conversations',
+  path: '/api/public/conversations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicFavoritesRoute = ApiPublicFavoritesRouteImport.update({
+  id: '/api/public/favorites',
+  path: '/api/public/favorites',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicLinksRoute = ApiPublicLinksRouteImport.update({
+  id: '/api/public/links',
+  path: '/api/public/links',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMeRoute = ApiPublicMeRouteImport.update({
+  id: '/api/public/me',
+  path: '/api/public/me',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMessageReportsRoute = ApiPublicMessageReportsRouteImport.update({
+  id: '/api/public/message-reports',
+  path: '/api/public/message-reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMyBillboardsRoute = ApiPublicMyBillboardsRouteImport.update({
+  id: '/api/public/my-billboards',
+  path: '/api/public/my-billboards',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
   id: '/api/public/version',
   path: '/api/public/version',
@@ -154,6 +206,28 @@ const ApiPublicBillboardsIdRoute = ApiPublicBillboardsIdRouteImport.update({
   path: '/$id',
   getParentRoute: () => ApiPublicBillboardsRoute,
 } as any)
+const ApiPublicBlocksUserIdRoute = ApiPublicBlocksUserIdRouteImport.update({
+  id: '/$userId',
+  path: '/$userId',
+  getParentRoute: () => ApiPublicBlocksRoute,
+} as any)
+const ApiPublicBookingsIdRoute = ApiPublicBookingsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicBookingsRoute,
+} as any)
+const ApiPublicFavoritesBillboardIdRoute =
+  ApiPublicFavoritesBillboardIdRouteImport.update({
+    id: '/$billboardId',
+    path: '/$billboardId',
+    getParentRoute: () => ApiPublicFavoritesRoute,
+  } as any)
+const ApiPublicConversationsIdMessagesRoute =
+  ApiPublicConversationsIdMessagesRouteImport.update({
+    id: '/$id/messages',
+    path: '/$id/messages',
+    getParentRoute: () => ApiPublicConversationsRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -178,8 +252,20 @@ export interface FileRoutesByFullPath {
   '/admin/': typeof AdminIndexRoute
   '/owner/': typeof OwnerIndexRoute
   '/api/public/billboards': typeof ApiPublicBillboardsRouteWithChildren
+  '/api/public/blocks': typeof ApiPublicBlocksRouteWithChildren
+  '/api/public/bookings': typeof ApiPublicBookingsRouteWithChildren
+  '/api/public/conversations': typeof ApiPublicConversationsRouteWithChildren
+  '/api/public/favorites': typeof ApiPublicFavoritesRouteWithChildren
+  '/api/public/links': typeof ApiPublicLinksRoute
+  '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/message-reports': typeof ApiPublicMessageReportsRoute
+  '/api/public/my-billboards': typeof ApiPublicMyBillboardsRoute
   '/api/public/version': typeof ApiPublicVersionRoute
   '/api/public/billboards/$id': typeof ApiPublicBillboardsIdRoute
+  '/api/public/blocks/$userId': typeof ApiPublicBlocksUserIdRoute
+  '/api/public/bookings/$id': typeof ApiPublicBookingsIdRoute
+  '/api/public/favorites/$billboardId': typeof ApiPublicFavoritesBillboardIdRoute
+  '/api/public/conversations/$id/messages': typeof ApiPublicConversationsIdMessagesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -204,8 +290,20 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminIndexRoute
   '/owner': typeof OwnerIndexRoute
   '/api/public/billboards': typeof ApiPublicBillboardsRouteWithChildren
+  '/api/public/blocks': typeof ApiPublicBlocksRouteWithChildren
+  '/api/public/bookings': typeof ApiPublicBookingsRouteWithChildren
+  '/api/public/conversations': typeof ApiPublicConversationsRouteWithChildren
+  '/api/public/favorites': typeof ApiPublicFavoritesRouteWithChildren
+  '/api/public/links': typeof ApiPublicLinksRoute
+  '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/message-reports': typeof ApiPublicMessageReportsRoute
+  '/api/public/my-billboards': typeof ApiPublicMyBillboardsRoute
   '/api/public/version': typeof ApiPublicVersionRoute
   '/api/public/billboards/$id': typeof ApiPublicBillboardsIdRoute
+  '/api/public/blocks/$userId': typeof ApiPublicBlocksUserIdRoute
+  '/api/public/bookings/$id': typeof ApiPublicBookingsIdRoute
+  '/api/public/favorites/$billboardId': typeof ApiPublicFavoritesBillboardIdRoute
+  '/api/public/conversations/$id/messages': typeof ApiPublicConversationsIdMessagesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -231,8 +329,20 @@ export interface FileRoutesById {
   '/admin/': typeof AdminIndexRoute
   '/owner/': typeof OwnerIndexRoute
   '/api/public/billboards': typeof ApiPublicBillboardsRouteWithChildren
+  '/api/public/blocks': typeof ApiPublicBlocksRouteWithChildren
+  '/api/public/bookings': typeof ApiPublicBookingsRouteWithChildren
+  '/api/public/conversations': typeof ApiPublicConversationsRouteWithChildren
+  '/api/public/favorites': typeof ApiPublicFavoritesRouteWithChildren
+  '/api/public/links': typeof ApiPublicLinksRoute
+  '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/message-reports': typeof ApiPublicMessageReportsRoute
+  '/api/public/my-billboards': typeof ApiPublicMyBillboardsRoute
   '/api/public/version': typeof ApiPublicVersionRoute
   '/api/public/billboards/$id': typeof ApiPublicBillboardsIdRoute
+  '/api/public/blocks/$userId': typeof ApiPublicBlocksUserIdRoute
+  '/api/public/bookings/$id': typeof ApiPublicBookingsIdRoute
+  '/api/public/favorites/$billboardId': typeof ApiPublicFavoritesBillboardIdRoute
+  '/api/public/conversations/$id/messages': typeof ApiPublicConversationsIdMessagesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -259,8 +369,20 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/owner/'
     | '/api/public/billboards'
+    | '/api/public/blocks'
+    | '/api/public/bookings'
+    | '/api/public/conversations'
+    | '/api/public/favorites'
+    | '/api/public/links'
+    | '/api/public/me'
+    | '/api/public/message-reports'
+    | '/api/public/my-billboards'
     | '/api/public/version'
     | '/api/public/billboards/$id'
+    | '/api/public/blocks/$userId'
+    | '/api/public/bookings/$id'
+    | '/api/public/favorites/$billboardId'
+    | '/api/public/conversations/$id/messages'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -285,8 +407,20 @@ export interface FileRouteTypes {
     | '/admin'
     | '/owner'
     | '/api/public/billboards'
+    | '/api/public/blocks'
+    | '/api/public/bookings'
+    | '/api/public/conversations'
+    | '/api/public/favorites'
+    | '/api/public/links'
+    | '/api/public/me'
+    | '/api/public/message-reports'
+    | '/api/public/my-billboards'
     | '/api/public/version'
     | '/api/public/billboards/$id'
+    | '/api/public/blocks/$userId'
+    | '/api/public/bookings/$id'
+    | '/api/public/favorites/$billboardId'
+    | '/api/public/conversations/$id/messages'
   id:
     | '__root__'
     | '/'
@@ -311,8 +445,20 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/owner/'
     | '/api/public/billboards'
+    | '/api/public/blocks'
+    | '/api/public/bookings'
+    | '/api/public/conversations'
+    | '/api/public/favorites'
+    | '/api/public/links'
+    | '/api/public/me'
+    | '/api/public/message-reports'
+    | '/api/public/my-billboards'
     | '/api/public/version'
     | '/api/public/billboards/$id'
+    | '/api/public/blocks/$userId'
+    | '/api/public/bookings/$id'
+    | '/api/public/favorites/$billboardId'
+    | '/api/public/conversations/$id/messages'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -338,6 +484,14 @@ export interface RootRouteChildren {
   AdminIndexRoute: typeof AdminIndexRoute
   OwnerIndexRoute: typeof OwnerIndexRoute
   ApiPublicBillboardsRoute: typeof ApiPublicBillboardsRouteWithChildren
+  ApiPublicBlocksRoute: typeof ApiPublicBlocksRouteWithChildren
+  ApiPublicBookingsRoute: typeof ApiPublicBookingsRouteWithChildren
+  ApiPublicConversationsRoute: typeof ApiPublicConversationsRouteWithChildren
+  ApiPublicFavoritesRoute: typeof ApiPublicFavoritesRouteWithChildren
+  ApiPublicLinksRoute: typeof ApiPublicLinksRoute
+  ApiPublicMeRoute: typeof ApiPublicMeRoute
+  ApiPublicMessageReportsRoute: typeof ApiPublicMessageReportsRoute
+  ApiPublicMyBillboardsRoute: typeof ApiPublicMyBillboardsRoute
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
 }
 
@@ -497,6 +651,62 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicBillboardsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/blocks': {
+      id: '/api/public/blocks'
+      path: '/api/public/blocks'
+      fullPath: '/api/public/blocks'
+      preLoaderRoute: typeof ApiPublicBlocksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/bookings': {
+      id: '/api/public/bookings'
+      path: '/api/public/bookings'
+      fullPath: '/api/public/bookings'
+      preLoaderRoute: typeof ApiPublicBookingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/conversations': {
+      id: '/api/public/conversations'
+      path: '/api/public/conversations'
+      fullPath: '/api/public/conversations'
+      preLoaderRoute: typeof ApiPublicConversationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/favorites': {
+      id: '/api/public/favorites'
+      path: '/api/public/favorites'
+      fullPath: '/api/public/favorites'
+      preLoaderRoute: typeof ApiPublicFavoritesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/links': {
+      id: '/api/public/links'
+      path: '/api/public/links'
+      fullPath: '/api/public/links'
+      preLoaderRoute: typeof ApiPublicLinksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/me': {
+      id: '/api/public/me'
+      path: '/api/public/me'
+      fullPath: '/api/public/me'
+      preLoaderRoute: typeof ApiPublicMeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/message-reports': {
+      id: '/api/public/message-reports'
+      path: '/api/public/message-reports'
+      fullPath: '/api/public/message-reports'
+      preLoaderRoute: typeof ApiPublicMessageReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/my-billboards': {
+      id: '/api/public/my-billboards'
+      path: '/api/public/my-billboards'
+      fullPath: '/api/public/my-billboards'
+      preLoaderRoute: typeof ApiPublicMyBillboardsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/version': {
       id: '/api/public/version'
       path: '/api/public/version'
@@ -511,6 +721,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicBillboardsIdRouteImport
       parentRoute: typeof ApiPublicBillboardsRoute
     }
+    '/api/public/blocks/$userId': {
+      id: '/api/public/blocks/$userId'
+      path: '/$userId'
+      fullPath: '/api/public/blocks/$userId'
+      preLoaderRoute: typeof ApiPublicBlocksUserIdRouteImport
+      parentRoute: typeof ApiPublicBlocksRoute
+    }
+    '/api/public/bookings/$id': {
+      id: '/api/public/bookings/$id'
+      path: '/$id'
+      fullPath: '/api/public/bookings/$id'
+      preLoaderRoute: typeof ApiPublicBookingsIdRouteImport
+      parentRoute: typeof ApiPublicBookingsRoute
+    }
+    '/api/public/favorites/$billboardId': {
+      id: '/api/public/favorites/$billboardId'
+      path: '/$billboardId'
+      fullPath: '/api/public/favorites/$billboardId'
+      preLoaderRoute: typeof ApiPublicFavoritesBillboardIdRouteImport
+      parentRoute: typeof ApiPublicFavoritesRoute
+    }
+    '/api/public/conversations/$id/messages': {
+      id: '/api/public/conversations/$id/messages'
+      path: '/$id/messages'
+      fullPath: '/api/public/conversations/$id/messages'
+      preLoaderRoute: typeof ApiPublicConversationsIdMessagesRouteImport
+      parentRoute: typeof ApiPublicConversationsRoute
+    }
   }
 }
 
@@ -524,6 +762,55 @@ const ApiPublicBillboardsRouteChildren: ApiPublicBillboardsRouteChildren = {
 
 const ApiPublicBillboardsRouteWithChildren =
   ApiPublicBillboardsRoute._addFileChildren(ApiPublicBillboardsRouteChildren)
+
+interface ApiPublicBlocksRouteChildren {
+  ApiPublicBlocksUserIdRoute: typeof ApiPublicBlocksUserIdRoute
+}
+
+const ApiPublicBlocksRouteChildren: ApiPublicBlocksRouteChildren = {
+  ApiPublicBlocksUserIdRoute: ApiPublicBlocksUserIdRoute,
+}
+
+const ApiPublicBlocksRouteWithChildren = ApiPublicBlocksRoute._addFileChildren(
+  ApiPublicBlocksRouteChildren,
+)
+
+interface ApiPublicBookingsRouteChildren {
+  ApiPublicBookingsIdRoute: typeof ApiPublicBookingsIdRoute
+}
+
+const ApiPublicBookingsRouteChildren: ApiPublicBookingsRouteChildren = {
+  ApiPublicBookingsIdRoute: ApiPublicBookingsIdRoute,
+}
+
+const ApiPublicBookingsRouteWithChildren =
+  ApiPublicBookingsRoute._addFileChildren(ApiPublicBookingsRouteChildren)
+
+interface ApiPublicConversationsRouteChildren {
+  ApiPublicConversationsIdMessagesRoute: typeof ApiPublicConversationsIdMessagesRoute
+}
+
+const ApiPublicConversationsRouteChildren: ApiPublicConversationsRouteChildren =
+  {
+    ApiPublicConversationsIdMessagesRoute:
+      ApiPublicConversationsIdMessagesRoute,
+  }
+
+const ApiPublicConversationsRouteWithChildren =
+  ApiPublicConversationsRoute._addFileChildren(
+    ApiPublicConversationsRouteChildren,
+  )
+
+interface ApiPublicFavoritesRouteChildren {
+  ApiPublicFavoritesBillboardIdRoute: typeof ApiPublicFavoritesBillboardIdRoute
+}
+
+const ApiPublicFavoritesRouteChildren: ApiPublicFavoritesRouteChildren = {
+  ApiPublicFavoritesBillboardIdRoute: ApiPublicFavoritesBillboardIdRoute,
+}
+
+const ApiPublicFavoritesRouteWithChildren =
+  ApiPublicFavoritesRoute._addFileChildren(ApiPublicFavoritesRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -548,6 +835,14 @@ const rootRouteChildren: RootRouteChildren = {
   AdminIndexRoute: AdminIndexRoute,
   OwnerIndexRoute: OwnerIndexRoute,
   ApiPublicBillboardsRoute: ApiPublicBillboardsRouteWithChildren,
+  ApiPublicBlocksRoute: ApiPublicBlocksRouteWithChildren,
+  ApiPublicBookingsRoute: ApiPublicBookingsRouteWithChildren,
+  ApiPublicConversationsRoute: ApiPublicConversationsRouteWithChildren,
+  ApiPublicFavoritesRoute: ApiPublicFavoritesRouteWithChildren,
+  ApiPublicLinksRoute: ApiPublicLinksRoute,
+  ApiPublicMeRoute: ApiPublicMeRoute,
+  ApiPublicMessageReportsRoute: ApiPublicMessageReportsRoute,
+  ApiPublicMyBillboardsRoute: ApiPublicMyBillboardsRoute,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
 }
 export const routeTree = rootRouteImport
