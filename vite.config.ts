@@ -9,10 +9,17 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
-import { apiContractPlugin } from "./scripts/api-contract";
+import { existsSync } from "node:fs";
+
+// scripts/ is gitignored, so clones outside Lovable (Vercel) don't have the API contract generator.
+// Its output (expo/lib/api.gen.ts, api-contract.json) is committed, so the build can skip it there.
+const contractModule = "./scripts/api-contract";
+const contractPlugins = existsSync(new URL(`${contractModule}.ts`, import.meta.url))
+  ? [(await import(/* @vite-ignore */ `${contractModule}.ts`)).apiContractPlugin()]
+  : [];
 
 export default defineConfig({
-  vite: { plugins: [apiContractPlugin()] },
+  vite: { plugins: contractPlugins },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this

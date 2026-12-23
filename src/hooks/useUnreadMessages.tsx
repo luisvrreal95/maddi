@@ -49,7 +49,7 @@ export const useUnreadMessages = () => {
 
     // Subscribe to new messages
     const channel = supabase
-      .channel('unread-messages')
+      .channel(`unread-messages-${crypto.randomUUID()}`)
       .on(
         'postgres_changes',
         {

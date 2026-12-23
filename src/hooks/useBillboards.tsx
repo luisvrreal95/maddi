@@ -145,7 +145,7 @@ export function useBillboards(filters?: BillboardFilters) {
   // Subscribe to realtime updates
   useEffect(() => {
     const channel = supabase
-      .channel('billboards-realtime')
+      .channel(`billboards-realtime-${crypto.randomUUID()}`)
       .on(
         'postgres_changes',
         {
