@@ -433,7 +433,12 @@ export default function BillboardFormScreen() {
             <View className="flex-row flex-wrap gap-stack">
               {photos.map((photo, index) => (
                 <View key={photo} style={{ width: 104, height: 104, borderRadius: radius.control, overflow: "hidden" }} className="bg-muted">
-                  <Image source={{ uri: photo }} style={{ width: "100%", height: "100%" }} contentFit="cover" accessible={false} />
+                  <Image
+                    source={{ uri: photo }}
+                    style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%" }}
+                    contentFit="cover"
+                    accessible={false}
+                  />
                   <Pressable
                     accessibilityRole="button"
                     accessibilityLabel={`Quitar foto ${index + 1}`}
@@ -457,7 +462,7 @@ export default function BillboardFormScreen() {
           ) : photos.length < MAX_PHOTOS ? (
             <View className="flex-row flex-wrap gap-stack">
               <Button variant="tinted" className="flex-1" onPress={() => void addPhotos("library")}>
-                Elegir de la galería
+                Elegir fotos
               </Button>
               <Button variant="tinted" className="flex-1" onPress={() => void addPhotos("camera")}>
                 Tomar foto

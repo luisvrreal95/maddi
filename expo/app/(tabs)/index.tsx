@@ -59,7 +59,12 @@ function MapPreview({ billboard }: { billboard: Billboard }) {
     >
       <View className="bg-muted" style={{ width: 72, height: 72, borderRadius: radius.control, overflow: "hidden" }}>
         {photo ? (
-          <Image source={{ uri: photo }} style={{ width: "100%", height: "100%" }} contentFit="cover" accessible={false} />
+          <Image
+            source={{ uri: photo }}
+            style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%" }}
+            contentFit="cover"
+            accessible={false}
+          />
         ) : null}
       </View>
       <View className="flex-1 gap-inline">
