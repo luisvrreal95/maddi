@@ -33,6 +33,27 @@ export const OwnBillboard = Billboard.extend({
   pauseReason: z.string().nullable(),
 });
 
+// What an owner sends to publish a billboard; editing sends only the fields that change.
+export const BillboardFields = z.object({
+  title: z.string().trim().min(1).max(120),
+  pricePerMonth: z.number().positive().max(100_000_000),
+  address: z.string().trim().min(1).max(300),
+  city: z.string().trim().max(120),
+  state: z.string().trim().max(120),
+  latitude: z.number().min(-90).max(90),
+  longitude: z.number().min(-180).max(180),
+  widthM: z.number().positive().max(1000),
+  heightM: z.number().positive().max(1000),
+  type: z.string().trim().min(1).max(40),
+  isDigital: z.boolean(),
+  illuminated: z.boolean(),
+  photos: z.array(z.url().max(600)).max(12),
+  pointsOfInterest: z.array(z.string().trim().min(1).max(60)).max(20),
+  minCampaignDays: z.number().int().min(1).max(730),
+  minAdvanceBookingDays: z.number().int().min(0).max(365),
+  isAvailable: z.boolean(),
+});
+
 export const BILLBOARD_COLUMNS =
   "id, owner_id, title, address, city, state, latitude, longitude, width_m, height_m, billboard_type, illumination, is_digital, faces, daily_impressions, price_per_month, image_url, image_urls, description, points_of_interest, min_campaign_days, min_advance_booking_days, created_at";
 

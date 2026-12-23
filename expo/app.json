@@ -29,7 +29,21 @@
       "expo-web-browser",
       "expo-image",
       "expo-font",
-      "expo-secure-store"
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Maddi usa tus fotos para que elijas las imágenes de los espectaculares que publicas.",
+          "cameraPermission": "Maddi usa la cámara para que tomes fotos de los espectaculares que publicas.",
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Maddi usa tu ubicación para colocar en el mapa el espectacular que estás publicando."
+        }
+      ]
     ],
     "android": {
       "package": "app.maddi.s4srvb"

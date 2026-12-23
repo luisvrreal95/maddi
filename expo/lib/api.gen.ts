@@ -57,6 +57,63 @@ export function blockUser(input: BlockUserInput): Promise<BlockUserOutput> {
   return api.post<BlockUserOutput>(`/api/public/blocks`, input);
 }
 
+export interface CreateBillboardInput {
+  title: string;
+  pricePerMonth: number;
+  address: string;
+  city: string;
+  state: string;
+  latitude: number;
+  longitude: number;
+  widthM: number;
+  heightM: number;
+  type: string;
+  isDigital: boolean;
+  illuminated: boolean;
+  /**
+   * @maxItems 12
+   */
+  photos: string[];
+  /**
+   * @maxItems 20
+   */
+  pointsOfInterest: string[];
+  minCampaignDays: number;
+  minAdvanceBookingDays: number;
+  isAvailable: boolean;
+  relationship: "owner" | "admin" | "broker";
+  authorizationConfirmed: boolean;
+}
+export interface CreateBillboardOutput {
+  id: string;
+  title: string;
+  address: string;
+  city: string;
+  state: string;
+  latitude: number;
+  longitude: number;
+  widthM: number;
+  heightM: number;
+  type: string;
+  illumination: string;
+  isDigital: boolean;
+  faces: number;
+  dailyImpressions: number | null;
+  pricePerMonth: number;
+  photos: string[];
+  description: string | null;
+  pointsOfInterest: string[];
+  minCampaignDays: number | null;
+  minAdvanceBookingDays: number | null;
+  ownerName: string | null;
+  isAvailable: boolean;
+  pauseReason: string | null;
+}
+/** Publishes a billboard for the signed-in owner and asks for its traffic estimate. */
+export function createBillboard(input: CreateBillboardInput): Promise<CreateBillboardOutput> {
+  return api.post<CreateBillboardOutput>(`/api/public/my-billboards`, input);
+}
+
 export interface CreateBookingInput {
   billboardId: string;
   startDate: string;
@@ -157,6 +214,14 @@ export interface GetLinksOutput {
 /** Pages of the Maddi website the app opens in the browser. */
 export function getLinks(): Promise<GetLinksOutput> {
   return api.get<GetLinksOutput>(`/api/public/links`);
+}
+
+export interface GetMapConfigOutput {
+  mapboxToken: string;
+}
+/** The public map key the app draws its maps with. */
+export function getMapConfig(): Promise<GetMapConfigOutput> {
+  return api.get<GetMapConfigOutput>(`/api/public/map-config`);
 }
 
 export interface GetMyAccountOutput {
@@ -364,6 +429,28 @@ export function reportMessage(input: ReportMessageInput): Promise<ReportMessageO
   return api.post<ReportMessageOutput>(`/api/public/message-reports`, input);
 }
 
+export interface SearchPlacesInput {
+  q: string;
+  latitude?: number;
+  longitude?: number;
+}
+export interface SearchPlacesOutput {
+  places: {
+    id: string;
+    name: string;
+    context: string;
+    address: string;
+    city: string;
+    state: string;
+    latitude: number;
+    longitude: number;
+  }[];
+}
+/** Addresses and places in Mexico that match the text, nearest to the given point first. */
+export function searchPlaces(input: SearchPlacesInput): Promise<SearchPlacesOutput> {
+  return api.get<SearchPlacesOutput>(`/api/public/places` + "?input=" + encodeURIComponent(JSON.stringify(input)));
+}
+
 export interface SendMessageInput {
   id: string;
   text: string;
@@ -414,6 +501,18 @@ export function startConversation(input: StartConversationInput): Promise<StartC
   return api.post<StartConversationOutput>(`/api/public/conversations`, input);
 }
 
+export interface SuggestNearbyPlacesInput {
+  latitude: number;
+  longitude: number;
+}
+export interface SuggestNearbyPlacesOutput {
+  places: string[];
+}
+/** Which kinds of places are within 500 m of a point, to pre-tick them when publishing. */
+export function suggestNearbyPlaces(input: SuggestNearbyPlacesInput): Promise<SuggestNearbyPlacesOutput> {
+  return api.get<SuggestNearbyPlacesOutput>(`/api/public/nearby-places` + "?input=" + encodeURIComponent(JSON.stringify(input)));
+}
+
 export interface UnblockUserInput {
   userId: string;
 }
@@ -424,4 +523,73 @@ export interface UnblockUserOutput {
 export function unblockUser(input: UnblockUserInput): Promise<UnblockUserOutput> {
   const { userId, ...rest } = input;
   return api.delete<UnblockUserOutput>(`/api/public/blocks/${encodeURIComponent(String(userId))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
+}
+
+export interface UpdateBillboardInput {
+  title?: string;
+  pricePerMonth?: number;
+  address?: string;
+  city?: string;
+  state?: string;
+  latitude?: number;
+  longitude?: number;
+  widthM?: number;
+  heightM?: number;
+  type?: string;
+  isDigital?: boolean;
+  illuminated?: boolean;
+  /**
+   * @maxItems 12
+   */
+  photos?: string[];
+  /**
+   * @maxItems 20
+   */
+  pointsOfInterest?: string[];
+  minCampaignDays?: number;
+  minAdvanceBookingDays?: number;
+  isAvailable?: boolean;
+  id: string;
+}
+export interface UpdateBillboardOutput {
+  id: string;
+  title: string;
+  address: string;
+  city: string;
+  state: string;
+  latitude: number;
+  longitude: number;
+  widthM: number;
+  heightM: number;
+  type: string;
+  illumination: string;
+  isDigital: boolean;
+  faces: number;
+  dailyImpressions: number | null;
+  pricePerMonth: number;
+  photos: string[];
+  description: string | null;
+  pointsOfInterest: string[];
+  minCampaignDays: number | null;
+  minAdvanceBookingDays: number | null;
+  ownerName: string | null;
+  isAvailable: boolean;
+  pauseReason: string | null;
+}
+/** Changes the signed-in owner's billboard; pausing and resuming it is isAvailable. */
+export function updateBillboard(input: UpdateBillboardInput): Promise<UpdateBillboardOutput> {
+  const { id, ...rest } = input;
+  return api.patch<UpdateBillboardOutput>(`/api/public/my-billboards/${encodeURIComponent(String(id))}`, rest);
+}
+
+export interface UploadBillboardPhotoInput {
+  base64: string;
+  mimeType: string;
+}
+export interface UploadBillboardPhotoOutput {
+  url: string;
+}
+/** Stores one photo of the signed-in owner's billboard and returns its address. */
+export function uploadBillboardPhoto(input: UploadBillboardPhotoInput): Promise<UploadBillboardPhotoOutput> {
+  return api.post<UploadBillboardPhotoOutput>(`/api/public/billboard-photos`, input);
 }

@@ -8,4 +8,9 @@
 - [ ] Probar en la app, con una cuenta de anunciante y una de propietario, favoritos, una solicitud de reserva y el chat — espera cuentas de prueba: hacerlo con las reales enviaría correos a propietarios reales.
 - [ ] Publicar el proyecto antes de generar la app para las tiendas, para que la app instalada encuentre sus datos — espera tu decisión de publicar.
 - [ ] Iniciar sesión con Apple junto a Google (la revisión del App Store lo espera) — espera tu decisión: hoy la regla de Maddi es solo Google.
-- [ ] Publicar y editar espectaculares desde la app (fotos, ubicación, tráfico) — hoy se hace desde el sitio.
+- [ ] Publicar y editar espectaculares desde la app (fotos, ubicación, tráfico) y mapa en Explorar.
+- [ ] Bloquear fechas de cada espectacular desde la app.
+- [ ] Verificación de propietario desde la app (subir identificación oficial).
+- [ ] Estadísticas en la app (impresiones y rendimiento de espectaculares y campañas).
+- [ ] Subir el diseño del anuncio desde la app.
+- [ ] Revisar qué más del sitio falta en la app (pagos, etc.) — el usuario pidió todo lo que se puede hacer en la web.

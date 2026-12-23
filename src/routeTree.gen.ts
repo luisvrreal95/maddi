@@ -30,20 +30,25 @@ import { Route as BillboardIdRouteImport } from './routes/billboard/$id'
 import { Route as OwnerIndexRouteImport } from './routes/owner/index'
 import { Route as OwnerAddPropertyRouteImport } from './routes/owner/add-property'
 import { Route as ProfileUserIdRouteImport } from './routes/profile/$userId'
+import { Route as ApiPublicBillboardPhotosRouteImport } from './routes/api/public/billboard-photos'
 import { Route as ApiPublicBillboardsRouteImport } from './routes/api/public/billboards'
 import { Route as ApiPublicBlocksRouteImport } from './routes/api/public/blocks'
 import { Route as ApiPublicBookingsRouteImport } from './routes/api/public/bookings'
 import { Route as ApiPublicConversationsRouteImport } from './routes/api/public/conversations'
 import { Route as ApiPublicFavoritesRouteImport } from './routes/api/public/favorites'
 import { Route as ApiPublicLinksRouteImport } from './routes/api/public/links'
+import { Route as ApiPublicMapConfigRouteImport } from './routes/api/public/map-config'
 import { Route as ApiPublicMeRouteImport } from './routes/api/public/me'
 import { Route as ApiPublicMessageReportsRouteImport } from './routes/api/public/message-reports'
 import { Route as ApiPublicMyBillboardsRouteImport } from './routes/api/public/my-billboards'
+import { Route as ApiPublicNearbyPlacesRouteImport } from './routes/api/public/nearby-places'
+import { Route as ApiPublicPlacesRouteImport } from './routes/api/public/places'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
 import { Route as ApiPublicBillboardsIdRouteImport } from './routes/api/public/billboards.$id'
 import { Route as ApiPublicBlocksUserIdRouteImport } from './routes/api/public/blocks.$userId'
 import { Route as ApiPublicBookingsIdRouteImport } from './routes/api/public/bookings.$id'
 import { Route as ApiPublicFavoritesBillboardIdRouteImport } from './routes/api/public/favorites.$billboardId'
+import { Route as ApiPublicMyBillboardsIdRouteImport } from './routes/api/public/my-billboards.$id'
 import { Route as ApiPublicConversationsIdMessagesRouteImport } from './routes/api/public/conversations.$id.messages'
 
 const IndexRoute = IndexRouteImport.update({
@@ -151,6 +156,12 @@ const ProfileUserIdRoute = ProfileUserIdRouteImport.update({
   path: '/profile/$userId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicBillboardPhotosRoute =
+  ApiPublicBillboardPhotosRouteImport.update({
+    id: '/api/public/billboard-photos',
+    path: '/api/public/billboard-photos',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicBillboardsRoute = ApiPublicBillboardsRouteImport.update({
   id: '/api/public/billboards',
   path: '/api/public/billboards',
@@ -181,6 +192,11 @@ const ApiPublicLinksRoute = ApiPublicLinksRouteImport.update({
   path: '/api/public/links',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicMapConfigRoute = ApiPublicMapConfigRouteImport.update({
+  id: '/api/public/map-config',
+  path: '/api/public/map-config',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicMeRoute = ApiPublicMeRouteImport.update({
   id: '/api/public/me',
   path: '/api/public/me',
@@ -194,6 +210,16 @@ const ApiPublicMessageReportsRoute = ApiPublicMessageReportsRouteImport.update({
 const ApiPublicMyBillboardsRoute = ApiPublicMyBillboardsRouteImport.update({
   id: '/api/public/my-billboards',
   path: '/api/public/my-billboards',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicNearbyPlacesRoute = ApiPublicNearbyPlacesRouteImport.update({
+  id: '/api/public/nearby-places',
+  path: '/api/public/nearby-places',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicPlacesRoute = ApiPublicPlacesRouteImport.update({
+  id: '/api/public/places',
+  path: '/api/public/places',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
@@ -222,6 +248,11 @@ const ApiPublicFavoritesBillboardIdRoute =
     path: '/$billboardId',
     getParentRoute: () => ApiPublicFavoritesRoute,
   } as any)
+const ApiPublicMyBillboardsIdRoute = ApiPublicMyBillboardsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicMyBillboardsRoute,
+} as any)
 const ApiPublicConversationsIdMessagesRoute =
   ApiPublicConversationsIdMessagesRouteImport.update({
     id: '/$id/messages',
@@ -251,20 +282,25 @@ export interface FileRoutesByFullPath {
   '/profile/$userId': typeof ProfileUserIdRoute
   '/admin/': typeof AdminIndexRoute
   '/owner/': typeof OwnerIndexRoute
+  '/api/public/billboard-photos': typeof ApiPublicBillboardPhotosRoute
   '/api/public/billboards': typeof ApiPublicBillboardsRouteWithChildren
   '/api/public/blocks': typeof ApiPublicBlocksRouteWithChildren
   '/api/public/bookings': typeof ApiPublicBookingsRouteWithChildren
   '/api/public/conversations': typeof ApiPublicConversationsRouteWithChildren
   '/api/public/favorites': typeof ApiPublicFavoritesRouteWithChildren
   '/api/public/links': typeof ApiPublicLinksRoute
+  '/api/public/map-config': typeof ApiPublicMapConfigRoute
   '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/message-reports': typeof ApiPublicMessageReportsRoute
-  '/api/public/my-billboards': typeof ApiPublicMyBillboardsRoute
+  '/api/public/my-billboards': typeof ApiPublicMyBillboardsRouteWithChildren
+  '/api/public/nearby-places': typeof ApiPublicNearbyPlacesRoute
+  '/api/public/places': typeof ApiPublicPlacesRoute
   '/api/public/version': typeof ApiPublicVersionRoute
   '/api/public/billboards/$id': typeof ApiPublicBillboardsIdRoute
   '/api/public/blocks/$userId': typeof ApiPublicBlocksUserIdRoute
   '/api/public/bookings/$id': typeof ApiPublicBookingsIdRoute
   '/api/public/favorites/$billboardId': typeof ApiPublicFavoritesBillboardIdRoute
+  '/api/public/my-billboards/$id': typeof ApiPublicMyBillboardsIdRoute
   '/api/public/conversations/$id/messages': typeof ApiPublicConversationsIdMessagesRoute
 }
 export interface FileRoutesByTo {
@@ -289,20 +325,25 @@ export interface FileRoutesByTo {
   '/profile/$userId': typeof ProfileUserIdRoute
   '/admin': typeof AdminIndexRoute
   '/owner': typeof OwnerIndexRoute
+  '/api/public/billboard-photos': typeof ApiPublicBillboardPhotosRoute
   '/api/public/billboards': typeof ApiPublicBillboardsRouteWithChildren
   '/api/public/blocks': typeof ApiPublicBlocksRouteWithChildren
   '/api/public/bookings': typeof ApiPublicBookingsRouteWithChildren
   '/api/public/conversations': typeof ApiPublicConversationsRouteWithChildren
   '/api/public/favorites': typeof ApiPublicFavoritesRouteWithChildren
   '/api/public/links': typeof ApiPublicLinksRoute
+  '/api/public/map-config': typeof ApiPublicMapConfigRoute
   '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/message-reports': typeof ApiPublicMessageReportsRoute
-  '/api/public/my-billboards': typeof ApiPublicMyBillboardsRoute
+  '/api/public/my-billboards': typeof ApiPublicMyBillboardsRouteWithChildren
+  '/api/public/nearby-places': typeof ApiPublicNearbyPlacesRoute
+  '/api/public/places': typeof ApiPublicPlacesRoute
   '/api/public/version': typeof ApiPublicVersionRoute
   '/api/public/billboards/$id': typeof ApiPublicBillboardsIdRoute
   '/api/public/blocks/$userId': typeof ApiPublicBlocksUserIdRoute
   '/api/public/bookings/$id': typeof ApiPublicBookingsIdRoute
   '/api/public/favorites/$billboardId': typeof ApiPublicFavoritesBillboardIdRoute
+  '/api/public/my-billboards/$id': typeof ApiPublicMyBillboardsIdRoute
   '/api/public/conversations/$id/messages': typeof ApiPublicConversationsIdMessagesRoute
 }
 export interface FileRoutesById {
@@ -328,20 +369,25 @@ export interface FileRoutesById {
   '/profile/$userId': typeof ProfileUserIdRoute
   '/admin/': typeof AdminIndexRoute
   '/owner/': typeof OwnerIndexRoute
+  '/api/public/billboard-photos': typeof ApiPublicBillboardPhotosRoute
   '/api/public/billboards': typeof ApiPublicBillboardsRouteWithChildren
   '/api/public/blocks': typeof ApiPublicBlocksRouteWithChildren
   '/api/public/bookings': typeof ApiPublicBookingsRouteWithChildren
   '/api/public/conversations': typeof ApiPublicConversationsRouteWithChildren
   '/api/public/favorites': typeof ApiPublicFavoritesRouteWithChildren
   '/api/public/links': typeof ApiPublicLinksRoute
+  '/api/public/map-config': typeof ApiPublicMapConfigRoute
   '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/message-reports': typeof ApiPublicMessageReportsRoute
-  '/api/public/my-billboards': typeof ApiPublicMyBillboardsRoute
+  '/api/public/my-billboards': typeof ApiPublicMyBillboardsRouteWithChildren
+  '/api/public/nearby-places': typeof ApiPublicNearbyPlacesRoute
+  '/api/public/places': typeof ApiPublicPlacesRoute
   '/api/public/version': typeof ApiPublicVersionRoute
   '/api/public/billboards/$id': typeof ApiPublicBillboardsIdRoute
   '/api/public/blocks/$userId': typeof ApiPublicBlocksUserIdRoute
   '/api/public/bookings/$id': typeof ApiPublicBookingsIdRoute
   '/api/public/favorites/$billboardId': typeof ApiPublicFavoritesBillboardIdRoute
+  '/api/public/my-billboards/$id': typeof ApiPublicMyBillboardsIdRoute
   '/api/public/conversations/$id/messages': typeof ApiPublicConversationsIdMessagesRoute
 }
 export interface FileRouteTypes {
@@ -368,20 +414,25 @@ export interface FileRouteTypes {
     | '/profile/$userId'
     | '/admin/'
     | '/owner/'
+    | '/api/public/billboard-photos'
     | '/api/public/billboards'
     | '/api/public/blocks'
     | '/api/public/bookings'
     | '/api/public/conversations'
     | '/api/public/favorites'
     | '/api/public/links'
+    | '/api/public/map-config'
     | '/api/public/me'
     | '/api/public/message-reports'
     | '/api/public/my-billboards'
+    | '/api/public/nearby-places'
+    | '/api/public/places'
     | '/api/public/version'
     | '/api/public/billboards/$id'
     | '/api/public/blocks/$userId'
     | '/api/public/bookings/$id'
     | '/api/public/favorites/$billboardId'
+    | '/api/public/my-billboards/$id'
     | '/api/public/conversations/$id/messages'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -406,20 +457,25 @@ export interface FileRouteTypes {
     | '/profile/$userId'
     | '/admin'
     | '/owner'
+    | '/api/public/billboard-photos'
     | '/api/public/billboards'
     | '/api/public/blocks'
     | '/api/public/bookings'
     | '/api/public/conversations'
     | '/api/public/favorites'
     | '/api/public/links'
+    | '/api/public/map-config'
     | '/api/public/me'
     | '/api/public/message-reports'
     | '/api/public/my-billboards'
+    | '/api/public/nearby-places'
+    | '/api/public/places'
     | '/api/public/version'
     | '/api/public/billboards/$id'
     | '/api/public/blocks/$userId'
     | '/api/public/bookings/$id'
     | '/api/public/favorites/$billboardId'
+    | '/api/public/my-billboards/$id'
     | '/api/public/conversations/$id/messages'
   id:
     | '__root__'
@@ -444,20 +500,25 @@ export interface FileRouteTypes {
     | '/profile/$userId'
     | '/admin/'
     | '/owner/'
+    | '/api/public/billboard-photos'
     | '/api/public/billboards'
     | '/api/public/blocks'
     | '/api/public/bookings'
     | '/api/public/conversations'
     | '/api/public/favorites'
     | '/api/public/links'
+    | '/api/public/map-config'
     | '/api/public/me'
     | '/api/public/message-reports'
     | '/api/public/my-billboards'
+    | '/api/public/nearby-places'
+    | '/api/public/places'
     | '/api/public/version'
     | '/api/public/billboards/$id'
     | '/api/public/blocks/$userId'
     | '/api/public/bookings/$id'
     | '/api/public/favorites/$billboardId'
+    | '/api/public/my-billboards/$id'
     | '/api/public/conversations/$id/messages'
   fileRoutesById: FileRoutesById
 }
@@ -483,15 +544,19 @@ export interface RootRouteChildren {
   ProfileUserIdRoute: typeof ProfileUserIdRoute
   AdminIndexRoute: typeof AdminIndexRoute
   OwnerIndexRoute: typeof OwnerIndexRoute
+  ApiPublicBillboardPhotosRoute: typeof ApiPublicBillboardPhotosRoute
   ApiPublicBillboardsRoute: typeof ApiPublicBillboardsRouteWithChildren
   ApiPublicBlocksRoute: typeof ApiPublicBlocksRouteWithChildren
   ApiPublicBookingsRoute: typeof ApiPublicBookingsRouteWithChildren
   ApiPublicConversationsRoute: typeof ApiPublicConversationsRouteWithChildren
   ApiPublicFavoritesRoute: typeof ApiPublicFavoritesRouteWithChildren
   ApiPublicLinksRoute: typeof ApiPublicLinksRoute
+  ApiPublicMapConfigRoute: typeof ApiPublicMapConfigRoute
   ApiPublicMeRoute: typeof ApiPublicMeRoute
   ApiPublicMessageReportsRoute: typeof ApiPublicMessageReportsRoute
-  ApiPublicMyBillboardsRoute: typeof ApiPublicMyBillboardsRoute
+  ApiPublicMyBillboardsRoute: typeof ApiPublicMyBillboardsRouteWithChildren
+  ApiPublicNearbyPlacesRoute: typeof ApiPublicNearbyPlacesRoute
+  ApiPublicPlacesRoute: typeof ApiPublicPlacesRoute
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
 }
 
@@ -644,6 +709,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProfileUserIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/billboard-photos': {
+      id: '/api/public/billboard-photos'
+      path: '/api/public/billboard-photos'
+      fullPath: '/api/public/billboard-photos'
+      preLoaderRoute: typeof ApiPublicBillboardPhotosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/billboards': {
       id: '/api/public/billboards'
       path: '/api/public/billboards'
@@ -686,6 +758,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicLinksRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/map-config': {
+      id: '/api/public/map-config'
+      path: '/api/public/map-config'
+      fullPath: '/api/public/map-config'
+      preLoaderRoute: typeof ApiPublicMapConfigRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/me': {
       id: '/api/public/me'
       path: '/api/public/me'
@@ -705,6 +784,20 @@ declare module '@tanstack/react-router' {
       path: '/api/public/my-billboards'
       fullPath: '/api/public/my-billboards'
       preLoaderRoute: typeof ApiPublicMyBillboardsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/nearby-places': {
+      id: '/api/public/nearby-places'
+      path: '/api/public/nearby-places'
+      fullPath: '/api/public/nearby-places'
+      preLoaderRoute: typeof ApiPublicNearbyPlacesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/places': {
+      id: '/api/public/places'
+      path: '/api/public/places'
+      fullPath: '/api/public/places'
+      preLoaderRoute: typeof ApiPublicPlacesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/version': {
@@ -741,6 +834,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/api/public/favorites/$billboardId'
       preLoaderRoute: typeof ApiPublicFavoritesBillboardIdRouteImport
       parentRoute: typeof ApiPublicFavoritesRoute
+    }
+    '/api/public/my-billboards/$id': {
+      id: '/api/public/my-billboards/$id'
+      path: '/$id'
+      fullPath: '/api/public/my-billboards/$id'
+      preLoaderRoute: typeof ApiPublicMyBillboardsIdRouteImport
+      parentRoute: typeof ApiPublicMyBillboardsRoute
     }
     '/api/public/conversations/$id/messages': {
       id: '/api/public/conversations/$id/messages'
@@ -812,6 +912,19 @@ const ApiPublicFavoritesRouteChildren: ApiPublicFavoritesRouteChildren = {
 const ApiPublicFavoritesRouteWithChildren =
   ApiPublicFavoritesRoute._addFileChildren(ApiPublicFavoritesRouteChildren)
 
+interface ApiPublicMyBillboardsRouteChildren {
+  ApiPublicMyBillboardsIdRoute: typeof ApiPublicMyBillboardsIdRoute
+}
+
+const ApiPublicMyBillboardsRouteChildren: ApiPublicMyBillboardsRouteChildren = {
+  ApiPublicMyBillboardsIdRoute: ApiPublicMyBillboardsIdRoute,
+}
+
+const ApiPublicMyBillboardsRouteWithChildren =
+  ApiPublicMyBillboardsRoute._addFileChildren(
+    ApiPublicMyBillboardsRouteChildren,
+  )
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthRoute: AuthRoute,
@@ -834,15 +947,19 @@ const rootRouteChildren: RootRouteChildren = {
   ProfileUserIdRoute: ProfileUserIdRoute,
   AdminIndexRoute: AdminIndexRoute,
   OwnerIndexRoute: OwnerIndexRoute,
+  ApiPublicBillboardPhotosRoute: ApiPublicBillboardPhotosRoute,
   ApiPublicBillboardsRoute: ApiPublicBillboardsRouteWithChildren,
   ApiPublicBlocksRoute: ApiPublicBlocksRouteWithChildren,
   ApiPublicBookingsRoute: ApiPublicBookingsRouteWithChildren,
   ApiPublicConversationsRoute: ApiPublicConversationsRouteWithChildren,
   ApiPublicFavoritesRoute: ApiPublicFavoritesRouteWithChildren,
   ApiPublicLinksRoute: ApiPublicLinksRoute,
+  ApiPublicMapConfigRoute: ApiPublicMapConfigRoute,
   ApiPublicMeRoute: ApiPublicMeRoute,
   ApiPublicMessageReportsRoute: ApiPublicMessageReportsRoute,
-  ApiPublicMyBillboardsRoute: ApiPublicMyBillboardsRoute,
+  ApiPublicMyBillboardsRoute: ApiPublicMyBillboardsRouteWithChildren,
+  ApiPublicNearbyPlacesRoute: ApiPublicNearbyPlacesRoute,
+  ApiPublicPlacesRoute: ApiPublicPlacesRoute,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
 }
 export const routeTree = rootRouteImport

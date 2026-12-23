@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { FlatList, Linking, Platform, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { MaddiMap } from "@/components/MaddiMap";
 import { HeaderActions } from "@/components/native";
 import { Button } from "@/components/ui/Button";
 import { Text } from "@/components/ui/Text";
@@ -17,7 +18,7 @@ import { recallBillboard, rememberBillboards, type Billboard } from "@/lib/billb
 import { formatMeters, formatPrice, groupThousands, illuminationLabel, typeLabel } from "@/lib/format";
 import { readable } from "@/lib/layout";
 import { symbolProps } from "@/lib/symbols";
-import { hairline, space, useThemeColors } from "@/lib/theme";
+import { hairline, radius, space, useThemeColors } from "@/lib/theme";
 
 const ACTION_HEIGHT = 52;
 
@@ -252,6 +253,24 @@ export default function BillboardScreen() {
               <Text className="text-[15px] leading-[22px] text-muted-foreground">{billboard.description}</Text>
             </View>
           ) : null}
+
+          <View className="mt-group gap-item">
+            <Text weight="semibold" className="text-[17px]">
+              Ubicación
+            </Text>
+            <View
+              style={{ height: 200, borderRadius: radius.card, overflow: "hidden", borderWidth: hairline, borderColor: colors.border }}
+            >
+              <MaddiMap
+                center={{ latitude: billboard.latitude, longitude: billboard.longitude }}
+                zoom={14}
+                markers={[{ id: billboard.id, latitude: billboard.latitude, longitude: billboard.longitude, label: "" }]}
+                interactive={false}
+                accessibilityLabel={`Mapa de ${billboard.address}`}
+              />
+            </View>
+            <Text className="text-[15px] leading-[22px] text-muted-foreground">{billboard.address}</Text>
+          </View>
 
           {billboard.pointsOfInterest.length > 0 ? (
             <View className="mt-group gap-item">

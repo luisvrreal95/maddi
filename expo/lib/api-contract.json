@@ -73,6 +73,286 @@
       }
     },
     {
+      "name": "createBillboard",
+      "method": "POST",
+      "path": "/api/public/my-billboards",
+      "file": "src/routes/api/public/my-billboards.ts",
+      "summary": "Publishes a billboard for the signed-in owner and asks for its traffic estimate.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "pricePerMonth": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 100000000
+          },
+          "address": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "city": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "state": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "latitude": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "longitude": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          },
+          "widthM": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1000
+          },
+          "heightM": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1000
+          },
+          "type": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "isDigital": {
+            "type": "boolean"
+          },
+          "illuminated": {
+            "type": "boolean"
+          },
+          "photos": {
+            "maxItems": 12,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 600,
+              "format": "uri"
+            }
+          },
+          "pointsOfInterest": {
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60
+            }
+          },
+          "minCampaignDays": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 730
+          },
+          "minAdvanceBookingDays": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 365
+          },
+          "isAvailable": {
+            "type": "boolean"
+          },
+          "relationship": {
+            "type": "string",
+            "enum": [
+              "owner",
+              "admin",
+              "broker"
+            ]
+          },
+          "authorizationConfirmed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "title",
+          "pricePerMonth",
+          "address",
+          "city",
+          "state",
+          "latitude",
+          "longitude",
+          "widthM",
+          "heightM",
+          "type",
+          "isDigital",
+          "illuminated",
+          "photos",
+          "pointsOfInterest",
+          "minCampaignDays",
+          "minAdvanceBookingDays",
+          "isAvailable",
+          "relationship",
+          "authorizationConfirmed"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "address": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "latitude": {
+            "type": "number"
+          },
+          "longitude": {
+            "type": "number"
+          },
+          "widthM": {
+            "type": "number"
+          },
+          "heightM": {
+            "type": "number"
+          },
+          "type": {
+            "type": "string"
+          },
+          "illumination": {
+            "type": "string"
+          },
+          "isDigital": {
+            "type": "boolean"
+          },
+          "faces": {
+            "type": "number"
+          },
+          "dailyImpressions": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "pricePerMonth": {
+            "type": "number"
+          },
+          "photos": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "pointsOfInterest": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "minCampaignDays": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "minAdvanceBookingDays": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ownerName": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "isAvailable": {
+            "type": "boolean"
+          },
+          "pauseReason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "address",
+          "city",
+          "state",
+          "latitude",
+          "longitude",
+          "widthM",
+          "heightM",
+          "type",
+          "illumination",
+          "isDigital",
+          "faces",
+          "dailyImpressions",
+          "pricePerMonth",
+          "photos",
+          "description",
+          "pointsOfInterest",
+          "minCampaignDays",
+          "minAdvanceBookingDays",
+          "ownerName",
+          "isAvailable",
+          "pauseReason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "createBooking",
       "method": "POST",
       "path": "/api/public/bookings",
@@ -517,6 +797,28 @@
           "privacyUrl",
           "termsUrl",
           "contactUrl"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getMapConfig",
+      "method": "GET",
+      "path": "/api/public/map-config",
+      "file": "src/routes/api/public/map-config.ts",
+      "summary": "The public map key the app draws its maps with.",
+      "public": true,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "mapboxToken": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "mapboxToken"
         ],
         "additionalProperties": false
       }
@@ -1459,6 +1761,91 @@
       }
     },
     {
+      "name": "searchPlaces",
+      "method": "GET",
+      "path": "/api/public/places",
+      "file": "src/routes/api/public/places.ts",
+      "summary": "Addresses and places in Mexico that match the text, nearest to the given point first.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 120
+          },
+          "latitude": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "longitude": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          }
+        },
+        "required": [
+          "q"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "places": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "context": {
+                  "type": "string"
+                },
+                "address": {
+                  "type": "string"
+                },
+                "city": {
+                  "type": "string"
+                },
+                "state": {
+                  "type": "string"
+                },
+                "latitude": {
+                  "type": "number"
+                },
+                "longitude": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "context",
+                "address",
+                "city",
+                "state",
+                "latitude",
+                "longitude"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "places"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "sendMessage",
       "method": "POST",
       "path": "/api/public/conversations/$id/messages",
@@ -1660,6 +2047,50 @@
       }
     },
     {
+      "name": "suggestNearbyPlaces",
+      "method": "GET",
+      "path": "/api/public/nearby-places",
+      "file": "src/routes/api/public/nearby-places.ts",
+      "summary": "Which kinds of places are within 500 m of a point, to pre-tick them when publishing.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "latitude": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "longitude": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          }
+        },
+        "required": [
+          "latitude",
+          "longitude"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "places": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "places"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "unblockUser",
       "method": "DELETE",
       "path": "/api/public/blocks/$userId",
@@ -1693,6 +2124,302 @@
         ],
         "additionalProperties": false
       }
+    },
+    {
+      "name": "updateBillboard",
+      "method": "PATCH",
+      "path": "/api/public/my-billboards/$id",
+      "file": "src/routes/api/public/my-billboards.$id.ts",
+      "summary": "Changes the signed-in owner's billboard; pausing and resuming it is isAvailable.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "pricePerMonth": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 100000000
+          },
+          "address": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "city": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "state": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "latitude": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "longitude": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          },
+          "widthM": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1000
+          },
+          "heightM": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1000
+          },
+          "type": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "isDigital": {
+            "type": "boolean"
+          },
+          "illuminated": {
+            "type": "boolean"
+          },
+          "photos": {
+            "maxItems": 12,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 600,
+              "format": "uri"
+            }
+          },
+          "pointsOfInterest": {
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60
+            }
+          },
+          "minCampaignDays": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 730
+          },
+          "minAdvanceBookingDays": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 365
+          },
+          "isAvailable": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "address": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "latitude": {
+            "type": "number"
+          },
+          "longitude": {
+            "type": "number"
+          },
+          "widthM": {
+            "type": "number"
+          },
+          "heightM": {
+            "type": "number"
+          },
+          "type": {
+            "type": "string"
+          },
+          "illumination": {
+            "type": "string"
+          },
+          "isDigital": {
+            "type": "boolean"
+          },
+          "faces": {
+            "type": "number"
+          },
+          "dailyImpressions": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "pricePerMonth": {
+            "type": "number"
+          },
+          "photos": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "pointsOfInterest": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "minCampaignDays": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "minAdvanceBookingDays": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ownerName": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "isAvailable": {
+            "type": "boolean"
+          },
+          "pauseReason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "address",
+          "city",
+          "state",
+          "latitude",
+          "longitude",
+          "widthM",
+          "heightM",
+          "type",
+          "illumination",
+          "isDigital",
+          "faces",
+          "dailyImpressions",
+          "pricePerMonth",
+          "photos",
+          "description",
+          "pointsOfInterest",
+          "minCampaignDays",
+          "minAdvanceBookingDays",
+          "ownerName",
+          "isAvailable",
+          "pauseReason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "uploadBillboardPhoto",
+      "method": "POST",
+      "path": "/api/public/billboard-photos",
+      "file": "src/routes/api/public/billboard-photos.ts",
+      "summary": "Stores one photo of the signed-in owner's billboard and returns its address.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "base64": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 7200000
+          },
+          "mimeType": {
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        "required": [
+          "base64",
+          "mimeType"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "additionalProperties": false
+      }
     }
   ],
   "sources": {
@@ -1701,12 +2428,14 @@
     "src/lib/api-auth.server.ts": "sha256:d021271dc0a50f3a082f494753c2dd8256bb6a0cfd2b501dc6c5830a55d4ea14",
     "src/lib/api-route.ts": "sha256:329612f84a59df70d8ffd91640bb35d99fb8adaab52d1a785ce5b2f804d4ad9c",
     "src/lib/api-schemas/account.ts": "sha256:02ef764e8a6f560d2cae6bb24c7b60d8c486c0bfef8e07e7a914425c26d73be7",
-    "src/lib/api-schemas/billboard.ts": "sha256:7f1a3c32bb628376b7dee1d5586f90c5395b63e7958b2a938240cfa5a6edacae",
+    "src/lib/api-schemas/billboard.ts": "sha256:40b14efb53e800e179331f1f657bf94b06381706da7975e6127467de3a651387",
     "src/lib/api-schemas/booking.ts": "sha256:8fc2fa6f5496e3a5aed5405380c4afe24c501d369fff66a5aab6ced20d9535e9",
     "src/lib/api-schemas/chat.ts": "sha256:ba2d29cd4788d685fc7a16225b9a715766a421de4496742f2064111cdd7e542e",
+    "src/lib/billboard-rules.ts": "sha256:6f36486bded9de46c497def9bb94452f90959287cc8a615cfa721d01f8b4eaba",
     "src/lib/booking-rules.ts": "sha256:7d2b549c29d661e27b3ba56514efbda62637655ce2131539142bccff764990be",
     "src/lib/bookings.server.ts": "sha256:0325c54e7471b85cc4719384ecddcbd281325588cdaf34d54ac5a0a0008f0111",
     "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
+    "src/routes/api/public/billboard-photos.ts": "sha256:f93ea09aff46d5ce3b6ae3e156e1860161ab6aeacc8f3dffdc3f36d968ba2cf2",
     "src/routes/api/public/billboards.$id.ts": "sha256:ddfd3fcb5a6d9911b18f3c8b2508f9bf0d4bf7cc34502e8855b49bb6b7f5deb4",
     "src/routes/api/public/billboards.ts": "sha256:1152c946028ac380a744cab81b91ab1f68a8918363ea933972ae8ec2ce13c6ff",
     "src/routes/api/public/blocks.$userId.ts": "sha256:b575376191777b5a7506122edfba23a0311ac505b866ac09a9691fcf21a7e378",
@@ -1718,9 +2447,13 @@
     "src/routes/api/public/favorites.$billboardId.ts": "sha256:61c312f62479007ebb2d205943b68b5c03a56544c647924267cb5902c4639d78",
     "src/routes/api/public/favorites.ts": "sha256:6d920e9b127ec5b92774cac666db19119dd399ab1b0c35f1de1bdb0e43dac5e7",
     "src/routes/api/public/links.ts": "sha256:acf6f29afeb6d9c9b1b2b12233f5937a519d7b0d6b80db3a30dc342c32381ef3",
+    "src/routes/api/public/map-config.ts": "sha256:8973c82a6a63b57afab832b89c38eef23b6e32871c947c5cd273e143e2dcdf9f",
     "src/routes/api/public/me.ts": "sha256:bfd4e023856c94c3d9caeda9bd9c5793cd2b4557b87fb15d819cd911df69bbd3",
     "src/routes/api/public/message-reports.ts": "sha256:c8a06d68aefc07d88a69890fc0f14537279353ffeb25b659faff8a75fe050955",
-    "src/routes/api/public/my-billboards.ts": "sha256:525f02128de6a8e1d3e66804906a8ac30f239dd52c89eb146b1c106f1f59f04c",
+    "src/routes/api/public/my-billboards.$id.ts": "sha256:ec7d217b7a69614d73bf3564f3a91859b3763dbb33e6a69bb5b0e230e6db6c58",
+    "src/routes/api/public/my-billboards.ts": "sha256:48a9b069480b54f00e6b3b02d631fa4eb8ea436b85285854d3a92765a3de0f15",
+    "src/routes/api/public/nearby-places.ts": "sha256:47f5d0b483fa9a74ad2e03a7f2ea765c01c21c7e93c5f4c032ee42c0b498c26d",
+    "src/routes/api/public/places.ts": "sha256:183757d951f1b789b452205483104f15d55045f96e9affe2e1e7435b9ad36149",
     "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b"
   }
 }

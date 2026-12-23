@@ -17,6 +17,10 @@ const typeLabels: Record<string, string> = {
   pantalla_digital: "Pantalla digital",
   mural: "Mural",
   valla: "Valla",
+  mupi: "Mupi",
+  puente_peatonal: "Puente peatonal",
+  parabus: "Parabús",
+  totem: "Tótem",
 };
 
 const illuminationLabels: Record<string, string> = {
