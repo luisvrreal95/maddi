@@ -1,7 +1,9 @@
 import { Image } from "expo-image";
+import { router } from "expo-router";
 import { View } from "react-native";
 
 import { ConfirmButtons, type ConfirmAction } from "@/components/ConfirmButtons";
+import { Button } from "@/components/ui/Button";
 import { Text } from "@/components/ui/Text";
 import type { ListBookingsOutput } from "@/lib/api.gen";
 import { formatDateOnly } from "@/lib/dates";
@@ -99,6 +101,16 @@ export function BookingRow({
 
       {!booking.requestedByMe && booking.message ? (
         <Text className="text-[15px] leading-[22px] text-muted-foreground">“{booking.message}”</Text>
+      ) : null}
+
+      {booking.status === "pending" || booking.status === "approved" ? (
+        <Button
+          variant="tinted"
+          accessibilityLabel={`Diseño del anuncio de ${booking.billboardTitle}`}
+          onPress={() => router.push({ pathname: "/booking-design", params: { id: booking.id, title: booking.billboardTitle } })}
+        >
+          Diseño del anuncio
+        </Button>
       ) : null}
 
       {actions.length > 0 ? <ConfirmButtons actions={actions} /> : null}

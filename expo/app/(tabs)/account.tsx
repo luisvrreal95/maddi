@@ -139,6 +139,10 @@ export default function AccountScreen() {
             label="Mis espectaculares"
           />
         ) : null}
+        {account?.role === "owner" ? (
+          <LinkRow href="/verification" icon="doc.text" label="Verificación de identidad" />
+        ) : null}
+        {account?.role ? <LinkRow href="/stats" icon="chart.bar" label="Estadísticas" /> : null}
         {session ? (
           <LinkRow
             href="/blocked-users"

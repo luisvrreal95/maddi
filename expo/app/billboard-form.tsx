@@ -23,11 +23,12 @@ import {
   uploadBillboardPhoto,
   type SearchPlacesOutput,
 } from "@/lib/api.gen";
-import { ImagePicker, Location, UPDATE_NEEDED } from "@/lib/device";
+import { Location, UPDATE_NEEDED } from "@/lib/device";
 import { font } from "@/lib/fonts";
 import { typeLabel } from "@/lib/format";
 import { readable } from "@/lib/layout";
 import type { MapPoint } from "@/lib/map-html";
+import { pickPictures } from "@/lib/pick-pictures";
 import { symbolProps } from "@/lib/symbols";
 import { hairline, radius, space, useThemeColors } from "@/lib/theme";
 import { cn } from "@/lib/utils";
@@ -245,44 +246,23 @@ export default function BillboardFormScreen() {
   };
 
   const addPhotos = async (source: "library" | "camera") => {
-    if (!ImagePicker) return setProblem(UPDATE_NEEDED);
     const remaining = MAX_PHOTOS - photos.length;
     if (remaining <= 0) return setProblem(`Máximo ${MAX_PHOTOS} imágenes permitidas.`);
     setProblem(null);
-    try {
-      if (source === "camera") {
-        const permission = await ImagePicker.requestCameraPermissionsAsync();
-        if (!permission.granted) {
-          setProblem("Permite el acceso a la cámara en los ajustes del teléfono, o elige fotos de tu galería.");
-          return;
-        }
+    const picked = await pickPictures(source, remaining);
+    if ("problem" in picked) return setProblem(picked.problem);
+    if (picked.pictures.length === 0) return;
+    setUploading(true);
+    const added: string[] = [];
+    for (const picture of picked.pictures) {
+      try {
+        added.push((await uploadBillboardPhoto(picture)).url);
+      } catch (error) {
+        setProblem(apiReason(error) ?? "No pudimos subir una de las fotos. Inténtalo de nuevo.");
       }
-      const options = { mediaTypes: ["images" as const], quality: 0.6, base64: true };
-      const result =
-        source === "camera"
-          ? await ImagePicker.launchCameraAsync(options)
-          : await ImagePicker.launchImageLibraryAsync({ ...options, allowsMultipleSelection: true, selectionLimit: remaining });
-      if (result.canceled) return;
-      setUploading(true);
-      const added: string[] = [];
-      let refused: string | null = null;
-      for (const asset of result.assets.slice(0, remaining)) {
-        // Quick view hands the picture over inside its address instead of beside it.
-        const base64 = asset.base64 ?? (asset.uri.startsWith("data:") ? asset.uri.slice(asset.uri.indexOf(",") + 1) : null);
-        if (!base64) continue;
-        try {
-          added.push((await uploadBillboardPhoto({ base64, mimeType: asset.mimeType ?? "image/jpeg" })).url);
-        } catch (error) {
-          refused = apiReason(error) ?? "No pudimos subir una de las fotos. Inténtalo de nuevo.";
-        }
-      }
-      if (added.length > 0) setPhotos((current) => [...current, ...added].slice(0, MAX_PHOTOS));
-      if (refused) setProblem(refused);
-    } catch {
-      setProblem("No pudimos abrir tus fotos. Inténtalo de nuevo.");
-    } finally {
-      setUploading(false);
     }
+    if (added.length > 0) setPhotos((current) => [...current, ...added].slice(0, MAX_PHOTOS));
+    setUploading(false);
   };
 
   const submit = async () => {

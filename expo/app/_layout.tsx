@@ -121,6 +121,10 @@ export default function RootLayout() {
                       <Stack.Screen name="chat/[id]" options={{ headerShown: true, title: "Chat" }} />
                       <Stack.Screen name="my-billboards" options={{ headerShown: true, title: "Mis espectaculares" }} />
                       <Stack.Screen name="billboard-form" options={{ headerShown: true, title: "Publicar espectacular" }} />
+                      <Stack.Screen name="billboard-dates" options={{ headerShown: true, title: "Fechas bloqueadas" }} />
+                      <Stack.Screen name="verification" options={{ headerShown: true, title: "Verificación" }} />
+                      <Stack.Screen name="stats" options={{ headerShown: true, title: "Estadísticas" }} />
+                      <Stack.Screen name="booking-design" options={{ headerShown: true, title: "Diseño del anuncio" }} />
                       <Stack.Screen name="blocked-users" options={{ headerShown: true, title: "Personas bloqueadas" }} />
                       <Stack.Screen name="privacy" options={{ headerShown: true, title: "Privacidad" }} />
                     </Stack>

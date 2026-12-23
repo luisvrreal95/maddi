@@ -60,6 +60,14 @@ export default function MyBillboardsScreen() {
               Editar
             </Button>
             <Button
+              variant="tinted"
+              className="flex-1"
+              accessibilityLabel={`Fechas de ${item.title}`}
+              onPress={() => router.push({ pathname: "/billboard-dates", params: { id: item.id, title: item.title } })}
+            >
+              Fechas
+            </Button>
+            <Button
               variant="ghost"
               className="flex-1"
               accessibilityLabel={`${item.isAvailable ? "Pausar" : "Reactivar"} ${item.title}`}

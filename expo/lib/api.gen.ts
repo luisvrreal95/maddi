@@ -35,6 +35,20 @@ function _knownEnums(value: unknown, shape: EnumShape): unknown {
   return value;
 }
 
+export interface AddBookingDesignInput {
+  id: string;
+  base64: string;
+  mimeType: string;
+}
+export interface AddBookingDesignOutput {
+  count: number;
+}
+/** Adds one ad design to the signed-in business's pending booking. */
+export function addBookingDesign(input: AddBookingDesignInput): Promise<AddBookingDesignOutput> {
+  const { id, ...rest } = input;
+  return api.post<AddBookingDesignOutput>(`/api/public/bookings/${encodeURIComponent(String(id))}/designs`, rest);
+}
+
 export interface AddFavoriteInput {
   billboardId: string;
 }
@@ -44,6 +58,23 @@ export interface AddFavoriteOutput {
 /** Saves a billboard. Only business accounts keep favourites. */
 export function addFavorite(input: AddFavoriteInput): Promise<AddFavoriteOutput> {
   return api.post<AddFavoriteOutput>(`/api/public/favorites`, input);
+}
+
+export interface BlockDatesInput {
+  billboardId: string;
+  startDate: string;
+  endDate: string;
+  reason?: string;
+}
+export interface BlockDatesOutput {
+  id: string;
+  startDate: string;
+  endDate: string;
+  reason: string | null;
+}
+/** Takes a range of dates off the calendar of the signed-in owner's billboard. */
+export function blockDates(input: BlockDatesInput): Promise<BlockDatesOutput> {
+  return api.post<BlockDatesOutput>(`/api/public/blocked-dates`, input);
 }
 
 export interface BlockUserInput {
@@ -206,6 +237,19 @@ export function getBillboard(input: GetBillboardInput): Promise<GetBillboardOutp
   return api.get<GetBillboardOutput>(`/api/public/billboards/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
 }
 
+export interface GetBookingDesignsInput {
+  id: string;
+}
+export interface GetBookingDesignsOutput {
+  designs: string[];
+  canAdd: boolean;
+}
+/** The ad designs of a booking, for the business that requested it and the billboard's owner. */
+export function getBookingDesigns(input: GetBookingDesignsInput): Promise<GetBookingDesignsOutput> {
+  const { id, ...rest } = input;
+  return api.get<GetBookingDesignsOutput>(`/api/public/bookings/${encodeURIComponent(String(id))}/designs` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
+}
+
 export interface GetLinksOutput {
   privacyUrl: string;
   termsUrl: string;
@@ -234,6 +278,52 @@ export interface GetMyAccountOutput {
 /** The signed-in person's name and how they use Maddi. */
 export function getMyAccount(): Promise<GetMyAccountOutput> {
   return api.get<GetMyAccountOutput>(`/api/public/me`).then((data) => _knownEnums(data, {"props":{"role":{"anyOf":{"string":{"enum":["owner","business"]}}}}}) as GetMyAccountOutput);
+}
+
+export interface GetMyStatsInput {
+  today: string;
+}
+export interface GetMyStatsOutput {
+  owner: {
+    billboards: number;
+    availableBillboards: number;
+    activeCampaigns: number;
+    occupancyPercent: number;
+    pendingRequests: number;
+    dailyImpressions: number;
+    monthlyImpressions: number;
+    approvedCampaigns: number;
+    approvedValue: number;
+    top: {
+      id: string;
+      title: string;
+      dailyImpressions: number;
+      campaigns: number;
+    }[];
+  } | null;
+  business: {
+    startedCampaigns: number;
+    activeCampaigns: number;
+    scheduledCampaigns: number;
+    pendingRequests: number;
+    invested: number;
+    impressions: number;
+    activeDays: number;
+    costPerImpression: number | null;
+  } | null;
+}
+/** The signed-in person's figures: an owner's billboards and campaigns, a business's campaigns. */
+export function getMyStats(input: GetMyStatsInput): Promise<GetMyStatsOutput> {
+  return api.get<GetMyStatsOutput>(`/api/public/stats` + "?input=" + encodeURIComponent(JSON.stringify(input)));
+}
+
+export interface GetVerificationOutput {
+  status: string;
+  notes: string | null;
+}
+/** Where the signed-in owner's identity verification stands. */
+export function getVerification(): Promise<GetVerificationOutput> {
+  return api.get<GetVerificationOutput>(`/api/public/verification`);
 }
 
 export interface ListBillboardsInput {
@@ -267,6 +357,22 @@ export interface ListBillboardsOutput {
 /** Available billboards, newest first; anyone can browse them without an account. */
 export function listBillboards(input: ListBillboardsInput = {}): Promise<ListBillboardsOutput> {
   return api.get<ListBillboardsOutput>(`/api/public/billboards` + "?input=" + encodeURIComponent(JSON.stringify(input)));
+}
+
+export interface ListBlockedDatesInput {
+  billboardId: string;
+}
+export interface ListBlockedDatesOutput {
+  blocks: {
+    id: string;
+    startDate: string;
+    endDate: string;
+    reason: string | null;
+  }[];
+}
+/** The dates on which one of the signed-in owner's billboards cannot be booked, soonest first. */
+export function listBlockedDates(input: ListBlockedDatesInput): Promise<ListBlockedDatesOutput> {
+  return api.get<ListBlockedDatesOutput>(`/api/public/blocked-dates` + "?input=" + encodeURIComponent(JSON.stringify(input)));
 }
 
 export interface ListBlockedUsersOutput {
@@ -501,6 +607,21 @@ export function startConversation(input: StartConversationInput): Promise<StartC
   return api.post<StartConversationOutput>(`/api/public/conversations`, input);
 }
 
+export interface SubmitVerificationInput {
+  ineFrontPath: string;
+  ineBackPath: string;
+  addressProofPath?: string;
+  rfc?: string;
+}
+export interface SubmitVerificationOutput {
+  status: string;
+  notes: string | null;
+}
+/** Sends the signed-in owner's identity documents, uploaded before, for review. */
+export function submitVerification(input: SubmitVerificationInput): Promise<SubmitVerificationOutput> {
+  return api.post<SubmitVerificationOutput>(`/api/public/verification`, input);
+}
+
 export interface SuggestNearbyPlacesInput {
   latitude: number;
   longitude: number;
@@ -511,6 +632,18 @@ export interface SuggestNearbyPlacesOutput {
 /** Which kinds of places are within 500 m of a point, to pre-tick them when publishing. */
 export function suggestNearbyPlaces(input: SuggestNearbyPlacesInput): Promise<SuggestNearbyPlacesOutput> {
   return api.get<SuggestNearbyPlacesOutput>(`/api/public/nearby-places` + "?input=" + encodeURIComponent(JSON.stringify(input)));
+}
+
+export interface UnblockDatesInput {
+  id: string;
+}
+export interface UnblockDatesOutput {
+  id: string;
+}
+/** Puts a blocked range back on the calendar of the signed-in owner's billboard. */
+export function unblockDates(input: UnblockDatesInput): Promise<UnblockDatesOutput> {
+  const { id, ...rest } = input;
+  return api.delete<UnblockDatesOutput>(`/api/public/blocked-dates/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
 }
 
 export interface UnblockUserInput {
@@ -592,4 +725,17 @@ export interface UploadBillboardPhotoOutput {
 /** Stores one photo of the signed-in owner's billboard and returns its address. */
 export function uploadBillboardPhoto(input: UploadBillboardPhotoInput): Promise<UploadBillboardPhotoOutput> {
   return api.post<UploadBillboardPhotoOutput>(`/api/public/billboard-photos`, input);
+}
+
+export interface UploadVerificationDocumentInput {
+  kind: "ine-front" | "ine-back" | "address";
+  base64: string;
+  mimeType: string;
+}
+export interface UploadVerificationDocumentOutput {
+  path: string;
+}
+/** Stores one identity document of the signed-in owner in their private folder. */
+export function uploadVerificationDocument(input: UploadVerificationDocumentInput): Promise<UploadVerificationDocumentOutput> {
+  return api.post<UploadVerificationDocumentOutput>(`/api/public/verification-documents`, input);
 }

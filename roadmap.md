@@ -9,8 +9,9 @@
 - [ ] Publicar el proyecto antes de generar la app para las tiendas, para que la app instalada encuentre sus datos — espera tu decisión de publicar.
 - [ ] Iniciar sesión con Apple junto a Google (la revisión del App Store lo espera) — espera tu decisión: hoy la regla de Maddi es solo Google.
 - [x] Publicar y editar espectaculares desde la app (fotos, ubicación, tráfico), pausarlos y reactivarlos, y mapa en Explorar y en el detalle.
-- [ ] Bloquear fechas de cada espectacular desde la app.
-- [ ] Verificación de propietario desde la app (subir identificación oficial).
-- [ ] Estadísticas en la app (impresiones y rendimiento de espectaculares y campañas).
-- [ ] Subir el diseño del anuncio desde la app.
-- [ ] Revisar qué más del sitio falta en la app (pagos, etc.) — el usuario pidió todo lo que se puede hacer en la web.
+- [x] Bloquear fechas de cada espectacular desde la app.
+- [x] Verificación de propietario desde la app (subir identificación oficial).
+- [x] Estadísticas en la app (impresiones y rendimiento de espectaculares y campañas).
+- [x] Subir el diseño del anuncio desde la app.
+- [ ] Probar en la app con sesión iniciada las pantallas nuevas (publicar, fechas, verificación, estadísticas, diseño) — solo se probaron sus operaciones y que abren.
+- [ ] Lo que aún solo está en el sitio: pagos con tarjeta y cobros del propietario, editar perfil y avisos, analítica detallada de tráfico por espectacular, comparar espectaculares, eliminar un espectacular y el panel de administración.

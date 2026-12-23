@@ -2,14 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod/v4";
 
 import { apiError, apiHandlers, apiPost } from "@/lib/api-route";
-import { photoProblem } from "@/lib/billboard-rules";
-
-const EXTENSIONS: Record<string, string> = {
-  "image/jpeg": "jpg",
-  "image/png": "png",
-  "image/webp": "webp",
-  "image/heic": "heic",
-};
+import { readPicture } from "@/lib/uploads.server";
 
 export const Route = createFileRoute("/api/public/billboard-photos")({
   server: {
@@ -20,15 +13,7 @@ export const Route = createFileRoute("/api/public/billboard-photos")({
         input: z.object({ base64: z.string().min(1).max(7_200_000), mimeType: z.string().max(40) }),
         output: z.object({ url: z.string() }),
         handler: async ({ input, supabase, userId }) => {
-          let bytes: Uint8Array;
-          try {
-            bytes = Uint8Array.from(atob(input.base64), (character) => character.charCodeAt(0));
-          } catch {
-            throw apiError(400, "No pudimos leer la imagen.");
-          }
-          const problem = photoProblem(input.mimeType, bytes.byteLength);
-          if (problem) throw apiError(400, problem);
-          const extension = EXTENSIONS[input.mimeType] ?? "jpg";
+          const { bytes, extension } = readPicture(input.base64, input.mimeType);
           const path = `${userId}/${Date.now()}-${crypto.randomUUID().slice(0, 8)}.${extension}`;
           const { data, error } = await supabase.storage
             .from("billboard-images")
